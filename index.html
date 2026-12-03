@@ -298,6 +298,46 @@ svg.pareto .kum{fill:none;stroke:var(--biru);stroke-width:2}svg.pareto .kum-l{fi
 @media (max-width:759px){.pita-wa .pw-teks{flex-basis:100%}.pita-wa .btn{flex:1}}
 @media (min-width:760px){.pita-wa{left:auto;right:16px;width:min(528px,calc(100vw - var(--sisi,0px) - 32px));bottom:92px;margin:0}}
 .baris-dihubungi{display:flex;align-items:center;gap:8px;width:100%;background:var(--putih);border:1px solid var(--garis);border-radius:var(--r);padding:10px 14px;margin:0 0 10px;font:inherit;font-size:14px;color:var(--teks);text-align:left;cursor:pointer}
+/* 2.20 (Paket 2): pita target + Tagih */
+.tab-pk{position:sticky;top:-1px;z-index:3;display:flex;gap:2px;overflow-x:auto;background:var(--latar);margin:-4px -4px 10px;padding:4px 4px 0;border-bottom:1px solid var(--garis)}
+.tab-pk button{flex:1 0 auto;white-space:nowrap;font:inherit;font-size:14px;border:0;background:transparent;color:var(--pudar);padding:10px 7px;border-bottom:3px solid transparent;cursor:pointer;min-height:44px}
+.tab-pk button.on{color:var(--biru);font-weight:700;border-bottom-color:var(--biru)}
+.pk-tabs[data-aktif="ringkas"]>.pk-tab:not([data-tab="ringkas"]),.pk-tabs[data-aktif="tagihan"]>.pk-tab:not([data-tab="tagihan"]),.pk-tabs[data-aktif="kontak"]>.pk-tab:not([data-tab="kontak"]),
+.pk-tabs[data-aktif="riwayat"]>.pk-tab:not([data-tab="riwayat"]),.pk-tabs[data-aktif="terkait"]>.pk-tab:not([data-tab="terkait"]){display:none}
+.nav-pk{display:flex;align-items:center;gap:8px;margin:0 0 8px}.nav-pk .kecil{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nav-pk .btn{min-height:38px;padding:4px 12px}
+.pk-ringkas-kontak .kr-baris{display:flex;align-items:center;gap:8px;margin-top:4px}.pk-ringkas-kontak .tengah{flex:1;min-width:0;cursor:pointer}
+.pita-target{background:var(--biru);color:#fff;padding:12px 14px}
+.pita-target .pt-atas{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:14px}
+.pita-target .pt-target b{font-size:18px}
+.pita-target .pt-kurang{background:var(--merahL);color:#8F2B25;border-radius:999px;padding:2px 10px;font-weight:600;font-size:12.5px}
+.pita-target .pt-aman{color:#9BE6B8;font-weight:600;font-size:13px}.pita-target .pt-proyeksi{opacity:.85;font-size:13px}
+.pita-target .pt-status{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pita-target .pt-status button{font:inherit;font-size:12.5px;background:rgba(255,255,255,.13);color:#fff;border:0;border-radius:8px;padding:5px 9px;display:flex;align-items:center;gap:5px;min-height:34px;cursor:pointer}
+.pita-target .pt-status .d{width:8px;height:8px;border-radius:50%;display:inline-block}
+.pita-target .d-sudah{background:#5BD08A}.pita-target .d-belum{background:#8FB0F0}.pita-target .d-telat1{background:#F5CF8A}.pita-target .d-telat2{background:#F5A49C}
+.pita-target .pt-qr{margin-left:auto;border:1px solid rgba(255,255,255,.45)!important;background:transparent!important}
+.tg-judul{margin-top:14px}
+.tg-cepat{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin-bottom:8px}.tg-cepat .chip b{margin-left:3px;opacity:.85}
+.tg-alat{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.tg-kel{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--garis);border-radius:10px;padding:0 10px;min-height:42px;font-size:13px;color:var(--pudar)}
+.tg-kel select{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--teks);min-height:40px}
+.tg-saring{white-space:nowrap;min-height:42px}.tg-saring.on{border-color:var(--biru);color:var(--biru);background:var(--biruL)}
+.tg-aktif{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tg-tag{font:inherit;font-size:12.5px;background:var(--biruL);color:var(--biru);border:0;border-radius:6px;padding:5px 8px;cursor:pointer}
+.tg-orang .kepala{display:flex;align-items:center;gap:8px}.tg-orang .orang-ketuk{flex:1;min-width:0;cursor:pointer}
+.tg-orang .nama small{font-weight:400;color:var(--pudar)}.tg-orang.selesai{opacity:.8}
+.tg-orang .tg-pk{padding-left:0;padding-right:0}
+.tg-b{display:inline-block;font-size:11.5px;line-height:1.5;border-radius:5px;padding:0 6px;margin:2px 4px 0 0;font-weight:600;background:var(--latar);color:var(--pudar)}
+.tg-b.b-telat2,.tg-b.b-mig{background:var(--merahL);color:#8F2B25}.tg-b.b-telat1,.tg-b.b-kelas{background:var(--kuningL);color:#7A4D0C}
+.tg-b.b-belum{background:var(--belumL);color:#2F4C93}.tg-b.b-sudah{background:var(--hijauL);color:#1F6B44}.tg-b.b-prio{background:var(--biru);color:#fff}
+.tg-pk .tg-rp{font-weight:700;font-size:13.5px;white-space:nowrap;margin:0 4px}.tg-pk.selesai .t1{color:var(--pudar)}
+.tg-lencana{line-height:1.2}.tg-ok{color:var(--hijau);font-weight:600}
+.tg-sek{margin-bottom:10px}
+.tg-sek-judul{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--pudar);padding:6px 4px;text-transform:uppercase;letter-spacing:.03em}.tg-sek-judul b{color:var(--teks)}
+.tg-daftar{padding:2px 12px}.tg-sisa{padding:6px 0}.tg-lagi{width:100%;margin:6px 0 10px}
+.tg-surat,.tg-link{font:inherit;font-size:13px;border:0;background:none;color:var(--biru);cursor:pointer;padding:6px 4px;text-align:left}
+.tg-surat{display:block;width:100%;text-align:center;color:var(--pudar)}
+.tg-lihat{display:flex;flex-wrap:wrap;gap:0 10px;align-items:center;margin:10px 4px}
 .baris-dihubungi span:first-child{flex:1}.baris-dihubungi b{color:var(--hijau)}.baris-dihubungi .bd-rekap{color:var(--biru);font-weight:600;white-space:nowrap}
 .tanya-wa{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--kuningL);color:#5E430D;border-radius:10px;padding:8px 10px;font-size:13.5px;margin:8px 0 0}
 .ringkas .tanya-wa{margin:0 12px 10px}
@@ -646,6 +686,17 @@ nav.bawah button span{white-space:nowrap}
   .atas .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
   .atas .sub.buka{white-space:normal;overflow:visible}
 }
+
+/* ---------- 2.20 (3 Des 2026, Paket 2): panel kanan berdampingan di layar ≥ 1340 px + jejak ---------- */
+@media (min-width:1340px){
+  html body.panel-samping{padding-right:560px!important}
+  body.panel-samping #panelbox:has(.panel)::before{display:none}
+  body.panel-samping #panelbox .panel{box-shadow:-6px 0 18px rgba(16,24,40,.10);border-left:1px solid var(--garis)}
+  body.panel-samping .app>.muat-bar{right:560px}
+}
+.jejak{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-size:12.5px;color:var(--pudar);padding:6px 14px;background:#fff;border-bottom:1px solid var(--garis)}
+.jejak button{font:inherit;font-size:12.5px;border:0;background:none;color:var(--biru);cursor:pointer;padding:2px 0;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jejak b{color:var(--teks);font-weight:600;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 </style>
 </head>
@@ -3476,7 +3527,7 @@ var CSS_PESAN_WA = "*{box-sizing:border-box}\n.modul-wa{font:15px/1.45 system-ui
  * ==========================================================================
  */
 
-var VERSI = '1.39'; // 1.39 (30 Nov 2026): tanda "Ditagih lewat surat" per PK (PERUSAHAAN/PK_LAIN.tagih_surat; dari LENSA atau centang tagihan MyTagihan lewat Hub 1.11) — dilewati daftar Hubungi Hari ini, tetap dihitung target; apiTagihSurat; templat L-cicilan ditambahkan ke REDAKSI; rumus denda jatuh tempo tgl 15 (kit/denda.js, di aplikasi). // 1.38: Pilih pembina — binaan pembina lain & seluruh KC (paket dari Gudang lewat Hub 1.10, apiMuatBinaan/apiPaketBinaan/apiDaftarPembina), perubahan PK pembina lain di tab PK_LAIN, catatan bertanda pembina (tidak dihitung ke KPI sendiri), Analisa KC juga untuk Pelaksana, pembina utama per perangkat · 1.37: centang "Tindak lanjut piutang" (per kelas / per tahun) tercatat di LOG_INTERAKSI dengan judulnya sendiri · 1.36 (Tahap 7 bagian 2): Gudang menyimpan salinan laporan Proyek Jakon Aktif dari SIGAP Jakon (Hub 1.9), tombol Ambil sekarang di Pusat Kendali · 1.35 (LENSA Suite Tahap 6): Analisa KC (tab ANALISA_KC dari Hub, apiAnalisaKc di perangkat Pemilik, apiPerbaruiAnalisaKc) ·
+var VERSI = '1.40'; // 1.40 (3 Des 2026): centang di daftar Tagih (ringkasan "Tagih …") dicatat & bisa dibatalkan seperti centang piutang · 1.39 (30 Nov 2026): tanda "Ditagih lewat surat" per PK (PERUSAHAAN/PK_LAIN.tagih_surat; dari LENSA atau centang tagihan MyTagihan lewat Hub 1.11) — dilewati daftar Hubungi Hari ini, tetap dihitung target; apiTagihSurat; templat L-cicilan ditambahkan ke REDAKSI; rumus denda jatuh tempo tgl 15 (kit/denda.js, di aplikasi). // 1.38: Pilih pembina — binaan pembina lain & seluruh KC (paket dari Gudang lewat Hub 1.10, apiMuatBinaan/apiPaketBinaan/apiDaftarPembina), perubahan PK pembina lain di tab PK_LAIN, catatan bertanda pembina (tidak dihitung ke KPI sendiri), Analisa KC juga untuk Pelaksana, pembina utama per perangkat · 1.37: centang "Tindak lanjut piutang" (per kelas / per tahun) tercatat di LOG_INTERAKSI dengan judulnya sendiri · 1.36 (Tahap 7 bagian 2): Gudang menyimpan salinan laporan Proyek Jakon Aktif dari SIGAP Jakon (Hub 1.9), tombol Ambil sekarang di Pusat Kendali · 1.35 (LENSA Suite Tahap 6): Analisa KC (tab ANALISA_KC dari Hub, apiAnalisaKc di perangkat Pemilik, apiPerbaruiAnalisaKc) ·
 // 1.34: 1.34 (LENSA Suite 5D): menu nyala/mati per peran (akses-inti + AKSES_CFG.menu, perintah aturMenu) ·
 // 1.33: 1.33 (LENSA Suite 5C.1): Kartu 360° per NPP (apiKartu360, dihitung di perangkat dari tab LENSA, NPP terkait digabung) +
 // tab RINGKAS_360 (ringkasan aplikasi lain, diisi Hub tiap pagi / apiPerbarui360; hanya ke perangkat Pemilik).
@@ -9172,7 +9223,7 @@ function dihubungi_(logs) {
   (logs || bacaTab_('LOG_INTERAKSI').data).forEach(function (o) {
     var t = keTanggal_(o.tanggal);
     if (!t || t < awal || t > hi) return;
-    var mig = t === hi && /^(Cegah migrasi|Tindak lanjut piutang)/.test(String(o.ringkasan || '')); // 1.37: centang daftar piutang bisa dibatalkan juga
+    var mig = t === hi && /^(Cegah migrasi|Tindak lanjut piutang|Tagih)/.test(String(o.ringkasan || '')); // 1.37: centang daftar piutang bisa dibatalkan juga · 1.40: + daftar Tagih
     String(o.npp || '').split(/[,;\s]+/).forEach(function (n) {
       if (!n) return;
       var x = m[n] || (m[n] = { t: '', j: '', mig: false });
@@ -9193,10 +9244,10 @@ function apiCentangPk(npp, idPengurus, centang, ket, tanggal) {
     var hi = keTanggal_(tanggal) || hariIniStr_(), t = bacaTab_('LOG_INTERAKSI');
     var milik = t.data.filter(function (o) {
       var r = String(o.ringkasan || '');
-      return keTanggal_(o.tanggal) === hi && String(o.npp) === npp && (r.indexOf('Cegah migrasi') === 0 || r.indexOf('Tindak lanjut piutang') === 0);
+      return keTanggal_(o.tanggal) === hi && String(o.npp) === npp && (r.indexOf('Cegah migrasi') === 0 || r.indexOf('Tindak lanjut piutang') === 0 || r.indexOf('Tagih') === 0);
     });
-    // 1.37: centang dari daftar Tindak lanjut piutang (per kelas / per tahun) dicatat dengan judulnya sendiri
-    var ringkas = /^Tindak lanjut piutang/.test(teksApi_(ket)) ? teksApi_(ket) : ('Cegah migrasi ' + teksApi_(ket)).trim();
+    // 1.37: centang dari daftar Tindak lanjut piutang (per kelas / per tahun) dicatat dengan judulnya sendiri · 1.40: juga daftar Tagih ("Tagih · …")
+    var ringkas = /^(Tindak lanjut piutang|Tagih)/.test(teksApi_(ket)) ? teksApi_(ket) : ('Cegah migrasi ' + teksApi_(ket)).trim();
     if (centang && !milik.length) {
       tambahBaris_('LOG_INTERAKSI', tandaiPembinaLog_([{ id_log: idBerikut_('L', t.data.map(function (x) { return x.id_log; }))(), tanggal: hi, npp: npp,
         id_pengurus: teksApi_(idPengurus), jenis: 'WA', ringkasan: ringkas, komitmen: '', tgl_tindak_lanjut: '',
@@ -10512,7 +10563,7 @@ function gambarRincian(p, r) {
  *  + pengaturan aplikasi + antrean sinkron. Bila PIN dipasang, isi disandikan
  *  AES-GCM dengan kunci turunan PIN (PBKDF2-SHA256); tanpa PIN data tidak terbaca.
  * ---------------------------------------------------------------------- */
-var VERSI_APP = '2.19.0'; // 2.19.0 (2 Des 2026): "Sudah terkirim?" di semua tombol WA + Rekap dihubungi, panel kanan diingat per menu, tabel geser & keterangan ringkas di HP, rincian gabungan: cicilan + tombol gambar tidak dobel · 2.18.0 (30 Nov 2026): denda jatuh tempo tgl 15 (kit/denda.js) + masa berlaku rincian, Simulasi cicilan tunggakan (teks WA + gambar), tanda "Ditagih lewat surat" (Hari ini, halaman PK, Pilih beberapa; dari MyTagihan lewat Hub) · 2.17.0: 2.17.0: Pilih pembina — data perusahaan, piutang, Hari ini, Dasbor untuk binaan pembina lain & seluruh KC (paket dari Gudang, 3 terakhir tersimpan), jendela pilihan tiap aplikasi dibuka, pita kuning, pembina utama Pelaksana · 2.16.1: heat maps — sorot kecamatan bercahaya sewarna wilayah (tanpa garis hitam), bayangan lembut · 2.16.0: Perangkat & pengguna bertab (Ringkasan · Pengguna · Aplikasi · Pusat Kendali), versi yang terbaca tanggal diperbaiki, galat bisa ditandai dibaca; Tindak lanjut piutang per kelas & per tahun; Pelaksana: Redaksi WA hanya lihat, tanpa Perangkat & Aplikasi lain · 2.15.0 (Tahap 7 bagian 2): Pusat Kendali — laporan Proyek Jakon SIGAP → Gudang (Ambil sekarang); istilah Heat maps · 2.14.0 (LENSA Suite Tahap 6): Analisa KC di Dasbor (cakupan Binaan saya / Seluruh KC / per pembina, peringkat, tren, churn, peta panas sektor × kecamatan) · 2.13.0 (LENSA Suite 5D): menu nyala/mati + Perlu perhatian di Pusat Kendali
+var VERSI_APP = '2.20.0'; // 2.20.0 (3 Des 2026, Paket 2): Hari ini › Tagih satu daftar (saring cepat, kelompokkan, saringan), pita target + Quick Review dibuka-tutup, halaman PK bertab + Berikutnya/Sebelumnya + tab Terkait, panel kanan berdampingan (≥ 1340 px) + jejak, cari dari mana saja, satu tab per aplikasi lain · 2.19.0 (2 Des 2026): "Sudah terkirim?" di semua tombol WA + Rekap dihubungi, panel kanan diingat per menu, tabel geser & keterangan ringkas di HP, rincian gabungan: cicilan + tombol gambar tidak dobel · 2.18.0 (30 Nov 2026): denda jatuh tempo tgl 15 (kit/denda.js) + masa berlaku rincian, Simulasi cicilan tunggakan (teks WA + gambar), tanda "Ditagih lewat surat" (Hari ini, halaman PK, Pilih beberapa; dari MyTagihan lewat Hub) · 2.17.0: 2.17.0: Pilih pembina — data perusahaan, piutang, Hari ini, Dasbor untuk binaan pembina lain & seluruh KC (paket dari Gudang, 3 terakhir tersimpan), jendela pilihan tiap aplikasi dibuka, pita kuning, pembina utama Pelaksana · 2.16.1: heat maps — sorot kecamatan bercahaya sewarna wilayah (tanpa garis hitam), bayangan lembut · 2.16.0: Perangkat & pengguna bertab (Ringkasan · Pengguna · Aplikasi · Pusat Kendali), versi yang terbaca tanggal diperbaiki, galat bisa ditandai dibaca; Tindak lanjut piutang per kelas & per tahun; Pelaksana: Redaksi WA hanya lihat, tanpa Perangkat & Aplikasi lain · 2.15.0 (Tahap 7 bagian 2): Pusat Kendali — laporan Proyek Jakon SIGAP → Gudang (Ambil sekarang); istilah Heat maps · 2.14.0 (LENSA Suite Tahap 6): Analisa KC di Dasbor (cakupan Binaan saya / Seluruh KC / per pembina, peringkat, tren, churn, peta panas sektor × kecamatan) · 2.13.0 (LENSA Suite 5D): menu nyala/mati + Perlu perhatian di Pusat Kendali
 var ID_HALAMAN = 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 var SIMPAN = { db: null, jenis: 'memori', tertunda: null, galat: '', terakhir: '', dimuat: 0, kunci: null, garam: null, setelahMuatUlang: null };
 function appKosong() { return { pengaturan: { sumber: '', dataPer: '' }, impor: [], sinkron: { url: '', kunci: '', idp: '', token: '', idKlien: '', akses: null, terakhirOk: 0, hash: {}, zaman: '', seq: 0, antre: [], gagal: [], galatAntre: [], terakhir: '', galat: '', sppg: null, urlSheet: '' } }; }
@@ -12373,7 +12424,7 @@ function blokMenu(a, j) {
 
 /* ================= 2.13 · Perlu perhatian (LENSA Suite 5D) ================= */
 /** Versi server yang dikirim bersama aplikasi LENSA ini (lebih lama = perlu dipasang). */
-var VERSI_SERVER_HARAPAN = { lensa: '1.39', monitor: '1.7.0', hub: '1.11.0', mytagihan: '2.6.3', sigap: '2.5.1' }; // 2.18: centang tagihan MyTagihan 2.6.3 → tanda surat (Hub 1.11) // 2.16: SIGAP 2.5.1 = unduh surat/BA tanpa galat openById
+var VERSI_SERVER_HARAPAN = { lensa: '1.40', monitor: '1.7.0', hub: '1.11.0', mytagihan: '2.6.3', sigap: '2.5.1' }; // 2.18: centang tagihan MyTagihan 2.6.3 → tanda surat (Hub 1.11) // 2.16: SIGAP 2.5.1 = unduh surat/BA tanpa galat openById
 function versiHarapan(k) { return k === 'monitor' ? 'Hub ' + VERSI_SERVER_HARAPAN.hub : VERSI_SERVER_HARAPAN[k] || ''; }
 function bandingVersi(a, b) {
   var x = String(a || '').match(/\d+/g) || [], y = String(b || '').match(/\d+/g) || [];
@@ -13646,11 +13697,12 @@ function layarHari() {
   var lama = itwLama(h);
   if (lama) out += '<div class="peringatan">' + lama + '</div>';
   if (h.hariIni && h.hariIni !== d.hariIni) out += '<div class="peringatan">Daftar ini dihitung ' + e(tglIndo(h.hariIni)) + '. Ketuk ⋮ › Hitung ulang untuk daftar hari ini.</div>';
-  out += kartuTarget(h, s);
-  out += quickReview(h, s);
+  // 2.20 (Paket 2): pita target ringkas; Target ITB + Quick Review lengkap dibuka lewat tombol "Quick Review" (diingat)
+  out += pitaTarget(h, s);
+  if (S.hariQR) out += kartuTarget(h, s) + quickReview(h, s);
   if (d.binaan && d.binaan.semua) out += '<div class="judul-bagian"><h2>Kerjakan hari ini</h2></div><div class="kartu pb-semua"><b>Daftar Hubungi hari ini disusun per pembina.</b>' +
     '<p class="kecil">Seluruh KC dipakai untuk melihat data perusahaan dan piutang. Pilih satu pembina untuk daftar kontak hari ini.</p><button class="btn utama" data-a="pilihpb">Pilih pembina</button></div>' + menuMigrasi(d.risiko) + menuSurat();
-  else out += '<div class="judul-bagian"><h2>Kerjakan hari ini</h2></div>' + barisDihubungi() + menuHubungi(h) + menuSurat() + menuMigrasi(d.risiko);
+  else out += barisDihubungi() + daftarTagih() + lihatJugaTagih(h, d.risiko);
   out += '<div class="kecil" style="text-align:center;margin:18px 0 6px">Dihitung ' + e(h.dibuat || '') + '</div>';
   return out;
 }
@@ -13792,6 +13844,241 @@ function menuMigrasi(r) {
     KELAS_PIUT.filter(function (k) { return dp.kelas[k[0]].length; }).map(function (k) { return '<em class="c-' + k[0] + '">' + e(k[1]) + ' · ' + dp.kelas[k[0]].length + '</em>'; }).join('') + '</span>' +
     '</span><span class="mk-panah">›</span></button>';
 }
+/* ---------- 2.20 (3 Des 2026, Paket 2): TAGIH — satu daftar di Hari ini ----------
+   Menggabungkan Hubungi hari ini (Prioritas), Tindak lanjut piutang, Cegah migrasi, dan PK lewat surat.
+   Tombol saring cepat + "Kelompokkan menurut" (orang, sektor usaha, kelompok saya, grup, kecamatan, kelas piutang)
+   + Saringan (status, kelas & tahun piutang, sektor, kelompok saya, kecamatan, sudah dihubungi, cara tagih).
+   Pilihan diingat di perangkat ini (lensa_pk_tagih). Centang = apiCentangPk dengan ringkasan "Tagih …" (LENSA_PK.gs 1.40). */
+var TAGIH_CEPAT = [['prioritas', 'Prioritas'], ['telat2', 'Telat 2+'], ['telat1', 'Telat 1'], ['belum', 'Belum bayar'], ['piutang', 'Piutang'], ['migrasi', 'Cegah migrasi'], ['surat', 'Surat']];
+var TAGIH_KEL = [['orang', 'Orang'], ['sektor', 'Sektor usaha'], ['kelompok', 'Kelompok saya'], ['grup', 'Grup'], ['kec', 'Kecamatan'], ['kelas', 'Kelas piutang'], ['tanpa', 'Tanpa kelompok']];
+function sektorPk(p) {
+  try { if (window.KitAnalisa && window.KitAnalisa.sektor) return window.KitAnalisa.sektor({ nama: p.namaResmi || p.nama, ilo: p.jenisUsaha, skala: p.skala }); } catch (x) { /* cadangan */ }
+  return p.jenisUsaha || 'Jasa lainnya';
+}
+function tahunPiutang(p) { var q = pecahPiutang(p), a = []; if (q.ini) a.push('ini'); if (q.lalu) a.push('lalu'); return a; }
+function hubungiPk(p) {
+  var dh = statusDihubungi(p.npp), bln = String(S.data.hariIni || '').slice(0, 7), umur = dh.t ? Math.round((tglObj(S.data.hariIni) - tglObj(dh.t)) / 864e5) : 999;
+  var a = [];
+  if (dh.hariIni) a.push('hari'); else if (!dh.t || dh.t.slice(0, 7) !== bln) a.push('belumbln');
+  if (umur >= 7) a.push('belum7');
+  return a;
+}
+var SEGI_TAGIH = [
+  { k: 'status', judul: 'Status bayar', opsi: [['belum', 'Belum bayar'], ['telat1', 'Telat 1 bln'], ['telat2', 'Telat 2+ bln']], f: function (p) { return st(p).k; } },
+  { k: 'kelas', judul: 'Kelas piutang', opsi: null, tetap: function () { return KELAS_PIUT.map(function (k) { return [k[0], k[1]]; }); }, f: kelasPk },
+  { k: 'tahun', judul: 'Tahun piutang', opsi: [['ini', 'Piutang tahun ini'], ['lalu', 'Piutang sebelum tahun ini']], f: tahunPiutang },
+  { k: 'sektor', judul: 'Sektor usaha', opsi: null, f: sektorPk },
+  { k: 'kelompok', judul: 'Kelompok saya', opsi: null, f: function (p) { return p.kelompok || []; } },
+  { k: 'kec', judul: 'Kecamatan', opsi: null, f: function (p) { return p.kecamatan || '(belum diisi)'; } },
+  { k: 'hubungi', judul: 'Dihubungi', opsi: [['belumbln', 'Belum bulan ini'], ['belum7', 'Belum 7 hari'], ['hari', 'Sudah hari ini']], f: hubungiPk },
+  { k: 'cara', judul: 'Cara tagih', opsi: [['wa', 'Lewat WA'], ['surat', 'Lewat surat']], f: function (p) { return suratYa(p) ? 'surat' : 'wa'; } }
+];
+(function () { var t = lsBaca('lensa_pk_tagih') || {}; S.tagih = { cepat: t.cepat || 'prioritas', kel: t.kel || 'orang', sar: t.sar || {}, batas: 30 }; })();
+function simpanTagih() { lsTulis('lensa_pk_tagih', { cepat: S.tagih.cepat, kel: S.tagih.kel, sar: S.tagih.sar }); }
+function petaPrioritas() {
+  var m = {};
+  (((S.data || {}).hariIniData || {}).kontak || []).forEach(function (k, i) { (k.pk || []).forEach(function (q) { if (!m[q.npp]) m[q.npp] = { i: i, k: k }; }); });
+  return m;
+}
+function cocokCepat(p, c, pr, rs) {
+  if (c === 'prioritas') return !!pr[p.npp];
+  if (c === 'migrasi') return !!rs[p.npp];
+  if (c === 'surat') return suratYa(p) && st(p).k !== 'sudah';
+  if (suratYa(p)) return false;
+  if (c === 'piutang') return kelasPk(p) !== 'itw';
+  return st(p).k === c;
+}
+function lolosTagih(p, sar) {
+  return SEGI_TAGIH.every(function (s) {
+    var v = (sar || {})[s.k];
+    if (!v || !v.length) return true;
+    var n = s.f(p); n = Array.isArray(n) ? n : [n];
+    return n.some(function (x) { return v.indexOf(x) >= 0; });
+  });
+}
+function opsiSegiTagih(s) {
+  if (s.tetap) return s.tetap();
+  if (s.opsi) return s.opsi;
+  var m = {};
+  S.data.pk.forEach(function (p) { var n = s.f(p); (Array.isArray(n) ? n : [n]).forEach(function (x) { if (x) m[x] = (m[x] || 0) + 1; }); });
+  return Object.keys(m).sort(function (a, b) { return m[b] - m[a] || (a < b ? -1 : 1); }).map(function (x) { return [x, x]; });
+}
+function nSaringTagih() { var sar = S.tagih.sar || {}; return SEGI_TAGIH.filter(function (s) { return (sar[s.k] || []).length; }).length; }
+/** PK yang tampil di Tagih: saring cepat + saringan. */
+function dataTagih() {
+  var pr = petaPrioritas(), rs = petaRisiko(), c = S.tagih.cepat, sar = S.tagih.sar, hit = {};
+  TAGIH_CEPAT.forEach(function (x) { hit[x[0]] = 0; });
+  var pks = S.data.pk.filter(function (p) {
+    if (st(p).k === 'sudah' && !rs[p.npp] && !pr[p.npp]) return false;
+    var ok = lolosTagih(p, sar);
+    if (ok) TAGIH_CEPAT.forEach(function (x) { if (cocokCepat(p, x[0], pr, rs)) hit[x[0]]++; });
+    return ok && cocokCepat(p, c, pr, rs);
+  });
+  var surat = c === 'surat' ? 0 : S.data.pk.filter(function (p) { return suratYa(p) && st(p).k !== 'sudah' && lolosTagih(p, sar); }).length;
+  return { pks: pks, hit: hit, pr: pr, rs: rs, surat: surat };
+}
+function petaGrupPk() {
+  var m = {};
+  grupOrang(false).forEach(function (g) { g.pk.forEach(function (x) { (m[x.npp] = m[x.npp] || []).push(g.judul || g.nama); }); });
+  grupManual().forEach(function (g) { g.pk.forEach(function (x) { (m[x.npp] = m[x.npp] || []).push(g.judul || g.nama || ('Grup ' + g.manual)); }); });
+  return m;
+}
+function kunciTagih(p, kel, gm) {
+  switch (kel) {
+    case 'sektor': return [sektorPk(p)];
+    case 'kelompok': return (p.kelompok || []).length ? p.kelompok : ['(tanpa kelompok saya)'];
+    case 'grup': return (gm[p.npp] || []).length ? gm[p.npp] : ['(tanpa grup)'];
+    case 'kec': return [p.kecamatan || '(kecamatan belum diisi)'];
+    case 'kelas': return [kelasPk(p) === 'itw' ? 'Belum berpiutang (ITW)' : KELAS[kelasPk(p)]];
+  }
+  return ['Semua PK'];
+}
+var URUT_KELAS_TAGIH = ['Macet', 'Diragukan', 'Kurang lancar', 'Lancar', 'Belum berpiutang (ITW)'];
+function rpRingkas(n) { n = +n || 0; return n >= 1e9 ? (n / 1e9).toFixed(1).replace('.', ',') + ' M' : n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' jt' : n >= 1e3 ? Math.round(n / 1e3) + ' rb' : String(n); }
+function lencanaTagih(p, rs) {
+  var s = st(p), k = kelasPk(p), m = rs[p.npp], out = '<span class="tg-b b-' + s.k + '">' + e(s.l) + '</span>';
+  if (k !== 'itw' && k !== 'lancar') out += '<span class="tg-b b-kelas">' + e(KELAS[k]) + '</span>';
+  if (m) out += '<span class="tg-b b-mig">⚠ ' + e(KELAS[m.dari] + '→' + KELAS[m.ke]) + '</span>';
+  if (suratYa(p)) out += '<span class="tg-b b-surat">Surat</span>';
+  return out;
+}
+function infoHubungi(npp) {
+  var dh = statusDihubungi(npp);
+  return dh.hariIni ? '<span class="tg-ok">✓ dihubungi hari ini' + (dh.j ? ' · ' + e(dh.j) : '') + '</span>' : dh.t ? 'terakhir ' + e(tglPendek(dh.t)) + (dh.j ? ' (' + e(dh.j) + ')' : '') : 'belum pernah dihubungi';
+}
+/** Satu baris PK di Tagih. aksi = true: tombol WA (kontak utama) + centang di baris itu. */
+function barisTagih(p, rs, aksi) {
+  var dh = statusDihubungi(p.npp), k = (p.kontak || []).filter(function (c) { return c.wa; })[0] || null, r = aksi && k ? rincian(p) : null;
+  var url = r ? urlWa(k.wa, pesanRincian(k, [{ p: p, r: r }])) : '';
+  return '<div class="item tg-pk' + (dh.hariIni ? ' selesai' : '') + '" data-k="t:' + e(p.npp) + '"><div class="tengah" data-a="pk" data-v="' + e(p.npp) + '"><div class="t1">' + e(p.nama) + '</div>' +
+    '<div class="t2 tg-lencana">' + lencanaTagih(p, rs) + '</div>' + (aksi ? '<div class="t2">' + (k ? e(k.nama) + ' · ' : (kontakUtama(p) ? e(kontakUtama(p).nama) + ' · tanpa WA · ' : 'belum ada kontak · ')) + infoHubungi(p.npp) + '</div>' : '') + '</div>' +
+    '<span class="tg-rp">' + (p.tunggakan ? rpRingkas(p.tunggakan) : '') + '</span>' +
+    (aksi ? (url ? '<a class="bulat wa"' + attrWa([p.npp], k, 'WA rincian tagihan', true) + ' href="' + e(url) + '" target="_blank" rel="noopener" aria-label="WA ' + e(k.nama) + '">' + IKON.wa + '</a>' : '') +
+      '<button class="cek' + (dh.hariIni ? ' on' : '') + '" data-a="tagihcek" data-v="' + e(p.npp) + '" aria-label="Tandai ' + e(p.nama) + ' sudah dihubungi">' + IKON.cek + '</button>' : '') + '</div>';
+}
+/** Kartu per orang: semua PK yang diurus satu kontak, satu WA rincian gabungan + satu centang. */
+function kartuTagihOrang(o, rs) {
+  var npps = o.pk.map(function (p) { return p.npp; }), tung = o.pk.reduce(function (s, p) { return s + (+p.tunggakan || 0); }, 0);
+  var pr = o.h, selesai = pr ? !!pr.tercatat : npps.every(function (n) { return statusDihubungi(n).hariIni; });
+  var url = '', wa = '';
+  if (pr) { url = waTagihanKontak(pr); wa = url ? ' data-wa="h:' + e(pr.id) + '"' : ''; }
+  else if (o.k && o.k.wa) {
+    var daftar = o.pk.map(function (p) { return { p: p, r: rincian(p) }; }).filter(function (z) { return z.r; });
+    url = urlWa(o.k.wa, daftar.length ? pesanRincian(o.k, daftar) : pesanUmum(o.k, o.pk[0]));
+    wa = attrWa(npps, o.k, 'WA rincian tagihan', true);
+  }
+  var terakhir = npps.map(function (n) { return statusDihubungi(n); }).filter(function (d) { return d.t; }).sort(function (a, b) { return a.t < b.t ? 1 : -1; })[0];
+  var cek = pr ? '<button class="cek' + (selesai ? ' on' : '') + '" data-a="centang" data-v="' + o.hi + '" aria-label="Tandai ' + e(o.nama) + ' sudah dihubungi">' + IKON.cek + '</button>'
+    : o.k ? '<button class="cek' + (selesai ? ' on' : '') + '" data-a="tagihcek" data-v="' + e(npps.join(',')) + '" aria-label="Tandai ' + e(o.nama) + ' sudah dihubungi">' + IKON.cek + '</button>' : '';
+  return '<div class="kartu tg-orang' + (selesai ? ' selesai' : '') + '" data-k="' + e(pr ? 'k:' + pr.id : 'o:' + o.id) + '"><div class="kepala">' +
+    '<div class="orang-ketuk"' + (o.k ? ' data-a="orang" data-v="' + e(o.k.id) + '"' : '') + '><div class="nama">' + e(o.nama) + (o.k && o.k.jabatan ? ' <small>· ' + e(o.k.jabatan) + '</small>' : '') + (pr ? ' <span class="tg-b b-prio">Prioritas</span>' : '') + '</div>' +
+    '<div class="kecil">' + o.pk.length + ' PK' + (tung ? ' · ± ' + rp(tung) : '') + ' · ' + (selesai ? '<span class="tg-ok">✓ dihubungi hari ini</span>' : terakhir ? 'terakhir ' + e(tglPendek(terakhir.t)) + (terakhir.j ? ' (' + e(terakhir.j) + ')' : '') : 'belum pernah dihubungi') +
+    (o.k && !o.k.wa ? ' · tanpa nomor WA' : '') + '</div></div>' +
+    (url ? '<a class="bulat wa"' + wa + ' href="' + e(url) + '" target="_blank" rel="noopener" aria-label="WA rincian ke ' + e(o.nama) + '">' + IKON.wa + '</a>' : '') + cek + '</div>' +
+    (pr ? tanyaHtml('h', pr.id, pr.nama) : '') +
+    o.pk.map(function (p) { return barisTagih(p, rs, !o.k); }).join('') + '</div>'; // tanpa kontak: centang per baris
+}
+function kelompokOrang(pks, pr) {
+  var per = {}, urut = [];
+  pks.forEach(function (p) {
+    var h = pr[p.npp], k = h ? null : ((p.kontak || []).filter(function (c) { return c.wa; })[0] || kontakUtama(p)), id = h ? 'h:' + h.k.id : k ? 'o:' + k.id : 'x:';
+    if (!per[id]) { per[id] = h ? { id: h.k.id, nama: h.k.nama, h: h.k, hi: h.i, k: (PK[p.npp] && (PK[p.npp].kontak || []).filter(function (c) { return c.id === h.k.id; })[0]) || { id: h.k.id, nama: h.k.nama, wa: h.k.wa }, pk: [] }
+      : k ? { id: k.id, nama: k.nama, k: k, pk: [] } : { id: '', nama: 'Belum ada kontak', k: null, pk: [] }; urut.push(id); }
+    per[id].pk.push(p);
+  });
+  var berat = function (o) { return Math.max.apply(null, o.pk.map(function (p) { return BERAT[p.status] || 0; })); }, tung = function (o) { return o.pk.reduce(function (s, p) { return s + (+p.tunggakan || 0); }, 0); };
+  return urut.map(function (id) { return per[id]; }).sort(function (a, b) {
+    return (a.h ? 0 : 1) - (b.h ? 0 : 1) || (a.h && b.h ? a.hi - b.hi : 0) || (!a.k ? 1 : 0) - (!b.k ? 1 : 0) || berat(b) - berat(a) || tung(b) - tung(a) || (a.nama < b.nama ? -1 : 1);
+  });
+}
+function daftarTagih() {
+  var t = S.tagih, d = dataTagih(), pks = d.pks, tung = pks.reduce(function (s, p) { return s + (+p.tunggakan || 0); }, 0), nSar = nSaringTagih();
+  var out = '<div class="judul-bagian tg-judul"><h2>Tagih</h2><span class="ket">' + pks.length + ' PK' + (tung ? ' · ± ' + rp(tung) : '') + '</span></div>';
+  out += '<div class="chips tg-cepat" role="tablist">' + TAGIH_CEPAT.map(function (x) {
+    var on = t.cepat === x[0];
+    return '<button class="chip' + (on ? ' on' : '') + '" role="tab" aria-selected="' + on + '" data-a="tagihcepat" data-v="' + x[0] + '">' + e(x[1]) + ' <b>' + d.hit[x[0]] + '</b></button>';
+  }).join('') + '</div>';
+  out += '<div class="tg-alat"><label class="tg-kel"><span>Kelompokkan</span><select data-tagih="kel" aria-label="Kelompokkan menurut">' +
+    TAGIH_KEL.map(function (x) { return '<option value="' + x[0] + '"' + (t.kel === x[0] ? ' selected' : '') + '>' + e(x[1]) + '</option>'; }).join('') + '</select></label>' +
+    '<button class="btn tipis tg-saring' + (nSar ? ' on' : '') + '" data-a="tagihsaring">' + IKON.saring + ' Saringan' + (nSar ? ' ' + nSar : '') + '</button></div>';
+  if (nSar) out += '<div class="tg-aktif">' + SEGI_TAGIH.map(function (s) {
+    return (t.sar[s.k] || []).map(function (v) { var o = opsiSegiTagih(s).filter(function (q) { return q[0] === v; })[0]; return '<button class="tg-tag" data-a="tagihhapus" data-v="' + e(s.k + '~~' + v) + '">' + e(s.judul + ': ' + (o ? o[1] : v)) + ' ✕</button>'; }).join('');
+  }).join('') + '</div>';
+  if (!pks.length) out += '<div class="kartu kosong">' + (t.cepat === 'prioritas' ? 'Tidak ada daftar prioritas hari ini.' : 'Tidak ada PK yang cocok.') + (nSar ? ' Coba kurangi saringan.' : '') + '</div>';
+  else if (t.kel === 'orang') {
+    var os = kelompokOrang(pks, d.pr);
+    out += os.slice(0, t.batas).map(function (o) { return kartuTagihOrang(o, d.rs); }).join('');
+    if (os.length > t.batas) out += '<button class="btn tg-lagi" data-a="tagihlagi">Tampilkan lagi · ' + (os.length - t.batas) + ' orang belum tampil</button>';
+  } else {
+    var gm = t.kel === 'grup' ? petaGrupPk() : {}, per = {};
+    pks.forEach(function (p) { kunciTagih(p, t.kel, gm).forEach(function (k) { (per[k] = per[k] || []).push(p); }); });
+    var sek = Object.keys(per).map(function (k) { return { nama: k, pk: per[k], tung: per[k].reduce(function (s, p) { return s + (+p.tunggakan || 0); }, 0) }; });
+    sek.sort(function (a, b) { return t.kel === 'kelas' ? URUT_KELAS_TAGIH.indexOf(a.nama) - URUT_KELAS_TAGIH.indexOf(b.nama) : (/^\(/.test(a.nama) ? 1 : 0) - (/^\(/.test(b.nama) ? 1 : 0) || b.tung - a.tung || b.pk.length - a.pk.length; });
+    var sisa = t.batas;
+    sek.forEach(function (g) {
+      if (sisa <= 0) return;
+      var isi = g.pk.slice().sort(function (a, b) { return (BERAT[b.status] || 0) - (BERAT[a.status] || 0) || (+b.tunggakan || 0) - (+a.tunggakan || 0); }).slice(0, sisa);
+      sisa -= isi.length;
+      out += '<div class="tg-sek"><div class="tg-sek-judul"><b>' + e(g.nama) + '</b><span>' + g.pk.length + ' PK' + (g.tung ? ' · ' + rpRingkas(g.tung) : '') + '</span></div><div class="kartu tg-daftar">' +
+        isi.map(function (p) { return barisTagih(p, d.rs, true); }).join('') + (isi.length < g.pk.length ? '<div class="kecil tg-sisa">' + (g.pk.length - isi.length) + ' PK lain di kelompok ini</div>' : '') + '</div></div>';
+    });
+    if (pks.length > t.batas) out += '<button class="btn tg-lagi" data-a="tagihlagi">Tampilkan lagi · ' + (pks.length - t.batas) + ' PK belum tampil</button>';
+  }
+  if (d.surat) out += '<button class="tg-surat" data-a="tagihcepat" data-v="surat">' + d.surat + ' PK ditagih lewat surat tidak ditampilkan · lihat ›</button>';
+  return out;
+}
+function panelSaringTagih() {
+  var sar = S.tagih.sar, out = '';
+  SEGI_TAGIH.forEach(function (s) {
+    var opsi = opsiSegiTagih(s), on = sar[s.k] || [];
+    if (!opsi.length) return;
+    out += '<div class="kartu sec tg-segi"><h3>' + e(s.judul) + '</h3><div class="chips" style="flex-wrap:wrap">' + opsi.slice(0, 40).map(function (o) {
+      return '<button class="chip' + (on.indexOf(o[0]) >= 0 ? ' on' : '') + '" data-a="tagihsar" data-v="' + e(s.k + '~~' + o[0]) + '">' + e(o[1]) + '</button>';
+    }).join('') + '</div></div>';
+  });
+  var n = dataTagih().pks.length;
+  return { judul: 'Saringan Tagih', sub: n + ' PK cocok · ' + (TAGIH_CEPAT.filter(function (x) { return x[0] === S.tagih.cepat; })[0] || [0, ''])[1], isi: out,
+    bawah: '<button class="btn" data-a="tagihreset">Atur ulang</button><button class="btn utama" data-a="tutup">Tampilkan ' + n + ' PK</button>' };
+}
+function tagihCentang(npps, kid) {
+  var sudah = npps.filter(function (n) { return statusDihubungi(n).hariIni; }), bisaBatal = sudah.filter(function (n) { return statusDihubungi(n).mig; });
+  var centang = sudah.length < npps.length, target = centang ? npps.filter(function (n) { return !statusDihubungi(n).hariIni; }) : bisaBatal;
+  if (!target.length) return toast('Sudah tercatat hari ini dari interaksi lain');
+  var lama = S.data.dihubungi || {}, baru = Object.assign({}, lama);
+  target.forEach(function (n) { if (centang) baru[n] = { t: S.data.hariIni, j: 'WA', mig: true }; else delete baru[n]; });
+  S.data.dihubungi = baru; S.tanyaWa = null; render();
+  var kirimSatu = function (n) {
+    var x = PK[n] || {}, k = kid || (kontakUtama(x) || {}).id || '';
+    return kirim('apiCentangPk', [n, k, centang, 'Tagih · ' + (x.status || '') + (x.tunggakan ? ' · ± ' + rp(x.tunggakan) : ''), hariLokal()], (centang ? 'Centang ' : 'Batal centang ') + (x.nama || n));
+  };
+  target.reduce(function (pr, n) { return pr.then(function (acc) { return kirimSatu(n).then(function (h) { acc.push(h); return acc; }); }); }, Promise.resolve([])).then(function (hs) {
+    var akhir = hs[hs.length - 1] || {};
+    if (hs.some(function (h) { return h && h.antre; })) { simpanCache(); render(); return toast('Tanpa sinyal — tersimpan di HP, dikirim saat ada sinyal'); }
+    S.data.dihubungi = akhir.dihubungi || baru; terapkanLokalSemua(); simpanCache(); render(); if (S.panel.length) renderPanel();
+    toast(centang ? 'Tercatat sudah dihubungi' + (target.length > 1 ? ' · ' + target.length + ' PK' : '') : 'Catatan dibatalkan');
+  }).catch(function (er) { S.data.dihubungi = lama; render(); toast(er.message, true); });
+}
+/** Pita ringkas di atas Hari ini: target ITB + status bayar; Quick Review lengkap bisa dibuka-tutup (diingat). */
+function pitaTarget(h, s) {
+  var bln = (BULAN[+String(h.bulan).slice(5, 7) - 1] || '').slice(0, 3), hit = { sudah: 0, belum: 0, telat1: 0, telat2: 0 };
+  S.data.pk.forEach(function (p) { var k = st(p).k; if (hit[k] !== undefined) hit[k]++; });
+  return '<div class="kartu pita-target"><div class="pt-atas"><span class="pt-target">Target ITB ' + e(bln) + ' <b>' + (s.itb || 0) + '</b> / ' + (s.target || 0) + ' PK</span>' +
+    (s.kurang ? '<span class="pt-kurang">Kurang ' + s.kurang + (s.kuota ? ' · ' + s.kuota + ' PK/hari kerja' : '') + '</span>' : '<span class="pt-aman">✓ Proyeksi memenuhi target</span>') +
+    '<span class="pt-proyeksi">Proyeksi ' + (s.proyeksi || 0) + '</span></div><div class="pt-status">' +
+    [['sudah', 'Sudah ITB'], ['belum', 'Belum'], ['telat1', 'Telat 1'], ['telat2', 'Telat 2+']].map(function (x) {
+      return '<button data-a="perhatian" data-v="' + x[0] + '"><span class="d d-' + x[0] + '"></span><b>' + hit[x[0]] + '</b> ' + e(x[1]) + '</button>';
+    }).join('') + '<button class="pt-qr" data-a="hariqr" aria-expanded="' + !!S.hariQR + '">Quick Review ' + (S.hariQR ? '▴' : '▾') + '</button></div></div>';
+}
+S.hariQR = !!lsBaca('lensa_pk_qr');
+/** Pintasan ke halaman lama (per golongan, per kelas & tahun, surat). */
+function lihatJugaTagih(h, r) {
+  var dp = dataPiutang(), k = h.kontak || [], surat = S.data.pk.filter(suratYa), belum = surat.filter(function (p) { return st(p).k !== 'sudah'; });
+  return '<div class="tg-lihat"><span class="kecil">Lihat juga:</span>' +
+    '<button class="tg-link" data-a="bukahub">Hubungi hari ini per golongan · ' + k.length + ' kontak ›</button>' +
+    (dp.semua.length || (r && r.daftar && r.daftar.length) ? '<button class="tg-link" data-a="bukamig">Tindak lanjut piutang per kelas & tahun · ' + dp.semua.length + ' PK berpiutang ›</button>' : '') +
+    (surat.length ? '<button class="tg-link" data-a="bukasurat">Ditagih lewat surat · ' + (belum.length ? belum.length + ' dari ' + surat.length + ' PK belum ITB' : 'semua ' + surat.length + ' PK sudah ITB') + ' ›</button>' : '') + '</div>';
+}
+
 /* Halaman Hubungi hari ini: tab mendatar per golongan (PK terparah tiap kontak). */
 function panelHubungi(p) {
   var h = S.data.hariIniData || {}, k = h.kontak || [], gol = golonganHari(h), grup = { belum: [], telat1: [], telat2: [] };
@@ -14815,7 +15102,7 @@ function renderPanel() {
   if (!p) { lap.innerHTML = ''; document.body.style.overflow = ''; return; }
   document.body.style.overflow = 'hidden';
   var f = { pk: panelPk, grup: panelGrup, rincian: panelRincian, rinciangabung: panelRincianGabung, alamat: formAlamat, kontak: formKontak, catat: formCatat, jadwalform: formJadwal, jadwal: panelJadwal,
-    kelompok: formKelompok, geomanual: formGeoManual, info: formInfo, gantikel: formGantiKelompok, orang: panelOrang, formorang: formOrang, pilihorang: panelPilihOrang, antre: panelAntre, hubungi: panelHubungi, cicilan: panelCicilan, rekapwa: panelRekapWa, surat: panelSurat, tandasurat: panelTandaSurat, migrasi: panelMigrasi, janji: panelJanji, saring: panelSaring, cocok: panelCocok, blast: panelBlast, dendalalu: formDendaLalu, tunggakan: panelTunggakan, tinjau: panelTinjau,
+    kelompok: formKelompok, geomanual: formGeoManual, info: formInfo, gantikel: formGantiKelompok, orang: panelOrang, formorang: formOrang, pilihorang: panelPilihOrang, antre: panelAntre, hubungi: panelHubungi, cicilan: panelCicilan, rekapwa: panelRekapWa, saringtagih: panelSaringTagih, cari: panelCari, surat: panelSurat, tandasurat: panelTandaSurat, migrasi: panelMigrasi, janji: panelJanji, saring: panelSaring, cocok: panelCocok, blast: panelBlast, dendalalu: formDendaLalu, tunggakan: panelTunggakan, tinjau: panelTinjau,
     namagrup: formNamaGrup, gabunggrup: panelGabungGrup, pindahpk: panelPindahPk, bentukgrup: panelBentukGrup, grupbubar: panelGrupBubar, kartu360: panelKartu360, pilihpb: panelPilihPb, daftarpk: panelDaftarPk }[p.j];
   var h = f(p);
   var kunci = S.panel.length + ':' + p.j + (p.v || ''), lama = lap.querySelector('.panel'), sama = lama && lama.getAttribute('data-k') === kunci;
@@ -14840,8 +15127,10 @@ function renderPanel() {
 function panelPk(p) {
   var x = PK[p.v];
   if (!x) return { judul: 'PK tidak ditemukan', isi: '<div class="kosong">NPP ' + e(p.v) + ' tidak ada di data terbaru.</div>' };
-  var s = st(x), out = '';
-  out += '<div class="kartu kepala-pk"><h2>' + e(x.nama) + '</h2>' + (x.nama !== x.namaResmi ? '<div class="kecil">' + e(x.namaResmi) + '</div>' : '') +
+  var s = st(x), out = '', tab = p.tab || 'ringkas';
+  // 2.20 (Paket 2): halaman PK bertab — Ringkas · Tagihan · Kontak · Riwayat · Terkait. Semua bagian tetap ada di halaman,
+  // hanya tab yang dipilih yang tampil (dipilih ulang tiap PK dibuka; Berikutnya/Sebelumnya memakai tab yang sama).
+  out += '<div class="pk-tab" data-tab="ringkas"><div class="kartu kepala-pk"><h2>' + e(x.nama) + '</h2>' + (x.nama !== x.namaResmi ? '<div class="kecil">' + e(x.namaResmi) + '</div>' : '') +
     (namaLap(x.namaLapangan).length > 1 ? '<div class="kecil">Juga disebut: ' + e(namaLap(x.namaLapangan).slice(1).join(', ')) + '</div>' : '') +
     '<div class="kecil">NPP ' + e(x.npp) + ' · ' + e([x.segmen, x.skala === 'MI' ? 'MI (bukan badan usaha)' : x.skala].filter(Boolean).join(' · ')) + (x.nonAsn === 'Ya' ? ' · non-ASN' : '') + '</div>' +
     '<div style="margin-top:8px"><span class="pill s-' + s.k + '">' + e(x.status) + '</span></div>' +
@@ -14859,8 +15148,9 @@ function panelPk(p) {
     })() +
     (x.aksi ? '<div class="kecil" style="margin-top:10px">Saran: ' + e(x.aksi) + '</div>' : '') +
     (boleh360() && !x.pembina ? '<button class="btn tipis k360-tombol" style="width:100%;margin-top:10px" data-a="kartu360">◎ Kartu 360° · semua data PK ini</button>' : '') + '</div>';
+  out += '</div>' + tabTagihanPk(x);
   // kontak
-  out += '<div class="kartu sec"><h3>Kontak</h3>' + ((x.kontak || []).length ? '' : '<div class="kecil">Belum ada kontak.</div>') + (x.kontak || []).map(function (k) {
+  out += '<div class="pk-tab" data-tab="kontak"><div class="kartu sec"><h3>Kontak</h3>' + ((x.kontak || []).length ? '' : '<div class="kecil">Belum ada kontak.</div>') + (x.kontak || []).map(function (k) {
     var wa = k.wa ? urlWa(k.wa, pesanUmum(k, x)) : '';
     return '<div class="kontak-baris"><div class="tengah ketuk" data-a="orang" data-v="' + e(k.id) + '"><div style="font-weight:600"><span class="nm">' + e(k.nama) + '</span>' + (k.utama ? ' <span class="pill s-belum" style="font-size:10.5px">utama</span>' : '') + '</div><div class="kecil">' +
       e([k.jabatan || k.peran, k.hp].filter(Boolean).join(' · ')) + '</div></div>' + (wa ? '<a class="bulat wa"' + attrWa([x.npp], k, 'WA dari halaman PK', !!rincian(x)) + ' href="' + e(wa) + '" target="_blank" rel="noopener" aria-label="WA">' + IKON.wa + '</a>' : '') +
@@ -14868,9 +15158,9 @@ function panelPk(p) {
       '<button class="bulat ubah" data-a="ubahkontak" data-v="' + e(k.id) + '" aria-label="Ubah">' + IKON.pensil + '</button></div>';
   }).join('') + '<button class="btn tipis" style="width:100%;margin-top:10px" data-a="tambahkontak">' + IKON.tambah + ' Tambah kontak</button>' +
     (x.telp ? '<div class="kecil" style="margin-top:8px">Telepon kantor: <a href="' + e(urlTel(x.telp)) + '">' + e(x.telp) + '</a></div>' : '') +
-    (x.email ? '<div class="kecil">Email: ' + e(x.email) + '</div>' : '') + '</div>';
-  // lokasi
-  out += '<div class="kartu sec"><h3>Lokasi</h3><div class="kv">' +
+    (x.email ? '<div class="kecil">Email: ' + e(x.email) + '</div>' : '') + '</div></div>';
+  // lokasi (tab Ringkas, setelah kontak utama & interaksi terakhir)
+  out += '<div class="pk-tab" data-tab="ringkas">' + ringkasKontakPk(x) + '<div class="kartu sec"><h3>Lokasi</h3><div class="kv">' +
     '<div class="k">Alamat</div><div class="v">' + e(x.alamat || '–') + '</div>' +
     '<div class="k">Desa</div><div class="v">' + e(x.desa || '–') + '</div>' +
     '<div class="k">Kecamatan</div><div class="v">' + e(x.kecamatan || '–') + '</div>' +
@@ -14879,15 +15169,16 @@ function panelPk(p) {
     '<div class="baris-btn"><button class="btn utama" data-a="geotag">' + IKON.pin + (x.lat ? ' Perbarui titik' : ' Ambil titik di sini') + '</button>' +
     '<a class="btn" href="' + e(urlArah(x)) + '" target="_blank" rel="noopener">' + IKON.arah + ' Arah</a></div>' +
     '<div class="baris-btn" style="margin-top:8px"><button class="btn tipis" data-a="ubahalamat">' + IKON.pensil + ' Ubah alamat & desa</button><button class="btn tipis" data-a="geomanual">Tempel titik</button></div></div>';
-  // kelompok
+  // kelompok (tab Terkait)
   var grupPk = grupOrang(false).filter(function (g) { return g.pk.indexOf(x) >= 0; });
-  out += '<div class="kartu sec"><h3>Kelompok</h3>' + grupPk.map(function (g) {
+  out += '</div><div class="pk-tab" data-tab="terkait"><div class="kartu sec"><h3>Kelompok</h3>' + grupPk.map(function (g) {
       return '<button class="baris-grup" data-a="grupbuka" data-v="' + e(g.orang ? 'o:' + g.orang.id : 'm:' + g.manual) + '"><b>' + e(g.judul) + '</b> · ' + g.pk.length + ' PK' +
         (g.orang ? ' · PIC ' + e(g.orang.nama) : ' · grup manual') + ' ›</button>';
     }).join('') +
     '<div>' + (x.kelompok || []).map(function (k) { return '<span class="tag">' + e(k) + '<button data-a="lepaskel" data-v="' + e(k) + '" aria-label="Keluarkan">×</button></span>'; }).join('') +
-    '<button class="btn tipis" style="min-height:32px;padding:4px 12px" data-a="tambahkel">' + IKON.tambah + ' Kelompok</button></div></div>';
-  // info
+    '<button class="btn tipis" style="min-height:32px;padding:4px 12px" data-a="tambahkel">' + IKON.tambah + ' Kelompok</button></div></div>' + terkaitPk(x) + '</div>';
+  // info (tab Ringkas)
+  out += '<div class="pk-tab" data-tab="ringkas">';
   var kd = kodeIuran(x);
   out += '<div class="kartu sec"><h3>Info</h3><div class="kv">' +
     '<div class="k">Kode iuran</div><div class="v">' + (kd ? '<b>' + e(kd) + '</b> <button class="salin" data-a="salinkode" data-v="' + e(kd) + '">Salin</button>' :
@@ -14904,13 +15195,109 @@ function panelPk(p) {
     '<button class="btn tipis" style="width:100%;margin-top:10px" data-a="ubahinfo">' + IKON.pensil + ' Ubah nama lapangan, kode iuran, catatan, non-ASN</button></div>';
   // riwayat
   var rw = S.riwayat[x.npp];
-  out += '<div class="kartu sec"><h3>Riwayat interaksi</h3>' + (!rw ? '<div class="kecil">Memuat…</div>' : !rw.log.length ? '<div class="kecil">Belum ada catatan.</div>' :
+  out += '</div><div class="pk-tab" data-tab="riwayat"><div class="kartu sec"><h3>Riwayat interaksi</h3>' + (!rw ? '<div class="kecil">Memuat…</div>' : !rw.log.length ? '<div class="kecil">Belum ada catatan.</div>' :
     rw.log.map(function (l) {
       return '<div class="kontak-baris"><div class="tengah"><div style="font-weight:600;font-size:14px">' + e(tglIndo(l.tanggal)) + ' · ' + e(l.jenis) + (l.kontak ? ' · ' + e(l.kontak) : '') + '</div><div class="kecil">' + e(l.ringkasan) +
         (l.komitmen ? ' · janji: ' + e(l.komitmen) + (l.tindakLanjut ? ' (' + e(tglIndo(l.tindakLanjut)) + ')' : '') : '') + (l.hasil ? ' · ' + e(l.hasil) : '') + '</div></div></div>';
-    }).join('')) + '</div>';
+    }).join('')) + '</div>' + janjiPk(x) + '</div>';
+  var nTerkait = jumlahTerkaitPk(x, grupPk);
+  out = navPk(p) + '<nav class="tab-pk" role="tablist">' + [['ringkas', 'Ringkas'], ['tagihan', 'Tagihan'], ['kontak', 'Kontak' + ((x.kontak || []).length ? ' ' + x.kontak.length : '')], ['riwayat', 'Riwayat'], ['terkait', 'Terkait' + (nTerkait ? ' ' + nTerkait : '')]].map(function (t) {
+    return '<button role="tab" aria-selected="' + (tab === t[0]) + '" class="' + (tab === t[0] ? 'on' : '') + '" data-a="pktab" data-v="' + t[0] + '">' + e(t[1]) + '</button>';
+  }).join('') + '</nav><div class="pk-tabs" data-aktif="' + e(tab) + '">' + out + '</div>';
   return { judul: x.nama, sub: x.status + (x.kecamatan ? ' · ' + x.kecamatan : ''), isi: out,
     bawah: '<button class="btn" data-a="jadwalpk">' + IKON.jadwal + ' Jadwalkan</button><button class="btn utama" data-a="catat">' + IKON.pensil + ' Catat interaksi</button>' };
+}
+
+/* ---------- 2.20 (Paket 2): cari dari menu mana pun (ikon kaca pembesar di kepala halaman; komputer: tombol /) ----------
+   PK (nama, NPP, alias, PIC), orang (kontak), dan grup; hasil dibuka di panel, halaman di belakang tidak berubah. */
+function hasilCariSemua(teks) {
+  var q = norm(teks || '').split(' ').filter(Boolean);
+  if (!q.length || q.join('').length < 2) return '<div class="kecil" style="margin:8px 4px">Ketik minimal 2 huruf: nama PK, NPP, nama kontak, atau nama grup.</div>';
+  var pks = S.data.pk.filter(function (p) { return cocokCari(p, q); }).slice(0, 25), orang = {}, nOrang = 0;
+  S.data.pk.forEach(function (p) {
+    (p.kontak || []).forEach(function (k) {
+      if (orang[k.id] || nOrang >= 12) return;
+      var t = norm(k.nama + ' ' + (k.hp || '') + ' ' + (k.wa || ''));
+      if (q.every(function (w) { return t.indexOf(w) >= 0; })) { orang[k.id] = k; nOrang++; }
+    });
+  });
+  var grup = grupOrang(false).concat(grupManual()).filter(function (g) { var t = norm(g.judul || g.nama || ''); return q.every(function (w) { return t.indexOf(w) >= 0; }); }).slice(0, 10);
+  var out = '';
+  if (pks.length) out += '<div class="judul-bagian"><h2>Perusahaan</h2><span class="ket">' + pks.length + (pks.length === 25 ? '+' : '') + '</span></div><div class="daftar">' + pks.map(function (p) { return itemPk(p, false); }).join('') + '</div>';
+  if (nOrang) out += '<div class="judul-bagian"><h2>Orang</h2><span class="ket">' + nOrang + '</span></div><div class="kartu">' + Object.keys(orang).map(function (id) {
+    var k = orang[id], n = pkOrang(id).length;
+    return '<button class="baris-grup" data-a="orang" data-v="' + e(id) + '"><b>' + e(k.nama) + '</b> · ' + n + ' PK' + (k.jabatan ? ' · ' + e(k.jabatan) : '') + ' ›</button>';
+  }).join('') + '</div>';
+  if (grup.length) out += '<div class="judul-bagian"><h2>Grup</h2><span class="ket">' + grup.length + '</span></div><div class="kartu">' + grup.map(function (g) {
+    return '<button class="baris-grup" data-a="grupbuka" data-v="' + e(idGrup(g)) + '"><b>' + e(g.judul || g.nama) + '</b> · ' + g.pk.length + ' PK ›</button>';
+  }).join('') + '</div>';
+  return out || '<div class="kartu kosong">Tidak ada yang cocok dengan "' + e(teks) + '".</div>';
+}
+function panelCari(p) {
+  return { judul: 'Cari', sub: 'PK, orang, atau grup', isi: '<div class="kotak-cari">' + IKON.cari + '<input id="caripanel" type="search" placeholder="Nama PK, NPP, kontak, atau grup…" autocomplete="off" value="' + e(p.q || '') + '"></div>' +
+    '<div id="hasilcari">' + hasilCariSemua(p.q || '') + '</div>' };
+}
+
+/* ---------- 2.20 (Paket 2): isi tab halaman PK ---------- */
+function tabTagihanPk(x) {
+  var r = rincian(x), out = '<div class="pk-tab" data-tab="tagihan"><div class="kartu sec">';
+  if (!r) out += '<h3>Tagihan</h3><div class="kecil">Tidak ada tagihan: iuran sudah terbayar sampai bulan ini.</div>';
+  else {
+    out += '<div class="kecil">Total tagihan s.d. ' + e(r.periode) + '</div><div class="total-besar">Rp ' + ang(r.totalTagihan) + '</div>' +
+      '<div class="kecil">' + (r.rows.length ? r.rows.length + ' bulan iuran Rp ' + ang(r.total.piutang) + (r.dendaOn ? ' + denda Rp ' + ang(r.total.dendaPiutang) : ' · tanpa denda (non-ASN)') : 'Iuran bulanan sudah terbayar') +
+      (r.dendaLalu ? ' + denda periode lalu Rp ' + ang(r.dendaLalu) : '') + (r.ibr ? ' − IBR Rp ' + ang(r.ibr) : '') + '</div>' +
+      '<div class="baris-btn" style="margin-top:10px"><button class="btn utama" data-a="rincian">Rincian tabel</button>' + (tombolCicilan(x, r) ? '<button class="btn" data-a="bukacicilan" data-v="' + e(x.npp) + '">Simulasi cicilan</button>' : '') + '</div>';
+    var kt = (x.kontak || []).filter(function (c) { return c.wa; });
+    out += kt.length ? '<div class="kecil" style="margin-top:12px">Kirim rincian ke</div>' + kt.map(function (k) {
+      return '<div class="kontak-baris"><div class="tengah"><b>' + e(k.nama) + '</b><div class="kecil">' + e(k.jabatan || k.peran || '') + '</div></div><a class="btn wa"' + attrWa([x.npp], k, 'WA rincian tagihan', true) +
+        ' href="' + e(urlWa(k.wa, pesanRincian(k, [{ p: x, r: r }]))) + '" target="_blank" rel="noopener">' + IKON.wa + ' WA rincian</a></div>';
+    }).join('') : '<div class="kecil" style="margin-top:10px">Belum ada kontak dengan nomor WA.</div>';
+  }
+  var kd = kodeIuran(x);
+  out += '<div class="kecil" style="margin-top:12px">Kode iuran: ' + (kd ? '<b>' + e(kd) + '</b>' : '–') + ' · ' + e(teksTagihSurat(x)) + '</div></div></div>';
+  return out;
+}
+function ringkasKontakPk(x) {
+  var k = (x.kontak || []).filter(function (c) { return c.utama; })[0] || (x.kontak || [])[0], dh = statusDihubungi(x.npp), rw = S.riwayat[x.npp];
+  var akhir = rw && rw.log && rw.log[0];
+  return '<div class="kartu sec pk-ringkas-kontak"><div class="kecil">Kontak utama</div>' + (k ? '<div class="kr-baris"><div class="tengah ketuk" data-a="orang" data-v="' + e(k.id) + '"><b>' + e(k.nama) + '</b><div class="kecil">' +
+    e([k.jabatan || k.peran, k.hp].filter(Boolean).join(' · ')) + '</div></div>' + (k.wa ? '<a class="bulat wa"' + attrWa([x.npp], k, 'WA dari halaman PK', !!rincian(x)) + ' href="' + e(urlWa(k.wa, pesanUmum(k, x))) +
+    '" target="_blank" rel="noopener" aria-label="WA ' + e(k.nama) + '">' + IKON.wa + '</a>' : '') + (k.hp ? '<a class="bulat tel" href="' + e(urlTel(k.hp)) + '" aria-label="Telepon">' + IKON.tel + '</a>' : '') + '</div>'
+    : '<div class="kecil">Belum ada kontak. Tambah di tab Kontak.</div>') +
+    '<div class="kecil" style="margin-top:8px">' + (dh.hariIni ? '<span class="tg-ok">✓ Dihubungi hari ini' + (dh.j ? ' · ' + e(dh.j) : '') + '</span>' : dh.t ? 'Terakhir dihubungi ' + e(tglPendek(dh.t)) + (dh.j ? ' (' + e(dh.j) + ')' : '') : 'Belum pernah dihubungi') +
+    (akhir ? ' · ' + e(tglIndo(akhir.tanggal) + ' ' + akhir.jenis + (akhir.ringkasan ? ': ' + akhir.ringkasan : '')).slice(0, 140) : '') + '</div></div>';
+}
+function pkLainKontak(x) {
+  var k = kontakUtama(x);
+  if (!k || typeof pkOrang !== 'function') return [];
+  return pkOrang(k.id).filter(function (q) { return q.npp !== x.npp; });
+}
+function jadwalPk(x) {
+  return (S.data.jadwal || []).filter(function (j) { return j.status !== 'Batal' && String(j.npp || '').split(/[,;\s]+/).indexOf(x.npp) >= 0; })
+    .sort(function (a, b) { return a.tanggal < b.tanggal ? 1 : -1; });
+}
+function terkaitPk(x) {
+  var lain = pkLainKontak(x), k = kontakUtama(x), m = petaRisiko()[x.npp], kls = kelasPk(x), out = '';
+  if (lain.length) out += '<div class="kartu sec"><h3>PK lain yang diurus ' + e(k.nama) + '</h3><div class="daftar">' + lain.map(function (q) { return itemPk(q, false); }).join('') + '</div></div>';
+  if (m || kls !== 'itw') out += '<div class="kartu sec"><h3>Piutang</h3><div class="kecil">Kelas ' + e(KELAS[kls]) + ' (koefisien ' + e(x.koef) + ')' +
+    (m ? ' · <b style="color:var(--merah)">berisiko pindah ' + e(KELAS[m.dari] + ' → ' + KELAS[m.ke]) + '</b>: bayar minimal 1 bulan sebelum akhir bulan' : '') + '</div></div>';
+  if (boleh360() && !x.pembina) out += '<button class="btn tipis k360-tombol" style="width:100%;margin-top:10px" data-a="kartu360b">◎ Kartu 360° · data aplikasi lain untuk PK ini</button>';
+  return out;
+}
+function janjiPk(x) {
+  var js = jadwalPk(x);
+  if (!js.length) return '';
+  return '<div class="kartu sec"><h3>Agenda & janji</h3>' + js.slice(0, 8).map(function (j) {
+    return '<button class="baris-grup" data-a="bukajadwal" data-v="' + e(j.id) + '"><b>' + e(tglIndo(j.tanggal)) + '</b> · ' + e(j.jenis || '') + ' · ' + e(j.judul || '') + ' · ' + e(j.status || '') + ' ›</button>';
+  }).join('') + '</div>';
+}
+function jumlahTerkaitPk(x, grupPk) { return grupPk.length + (x.kelompok || []).length + pkLainKontak(x).length + jadwalPk(x).length; }
+/** Berikutnya / Sebelumnya: PK yang dibuka dari sebuah daftar membawa urutan daftar itu (p.urut). */
+function navPk(p) {
+  var u = p.urut || [], i = u.indexOf(p.v);
+  if (u.length < 2 || i < 0) return '';
+  return '<div class="nav-pk"><button class="btn tipis" data-a="pkgeser" data-v="-1"' + (i ? '' : ' disabled') + ' aria-label="PK sebelumnya">‹ Sebelumnya</button><span class="kecil">' + (i + 1) + ' / ' + u.length +
+    (p.dari ? ' · ' + e(p.dari) : '') + '</span><button class="btn tipis" data-a="pkgeser" data-v="1"' + (i < u.length - 1 ? '' : ' disabled') + ' aria-label="PK berikutnya">Berikutnya ›</button></div>';
 }
 
 function panelRincian(p) {
@@ -16054,7 +16441,32 @@ var AKSI = {
     }).catch(function (er) { S.muat = false; render(); toast(er.message, true); });
   },
   layar: function (v) { if (v === S.layar) { window.scrollTo(0, 0); return; } pindahLayar(v); },
-  pk: function (v) { buka({ j: 'pk', v: v }); },
+  pk: function (v, el) {
+    // 2.20: PK yang dibuka dari daftar membawa urutan daftar itu → Berikutnya / Sebelumnya tanpa kembali ke daftar
+    var pnl = el && el.closest ? el.closest('#panelbox .panel') : null, wadah = pnl || (el && el.closest ? el.closest('main') : null), urut = [], dari = '';
+    if (wadah) {
+      Array.prototype.forEach.call(wadah.querySelectorAll('[data-a="pk"][data-v]'), function (x) { var n = x.getAttribute('data-v'); if (urut.indexOf(n) < 0) urut.push(n); });
+      var h = pnl ? pnl.querySelector('.atas h1') : null;
+      dari = h ? h.textContent : ({ hari: 'Tagih', pk: 'Perusahaan', grup: 'Grup' })[S.layar] || '';
+    }
+    var top = S.panel[S.panel.length - 1], tab = top && top.j === 'pk' ? top.tab : undefined;
+    buka({ j: 'pk', v: v, urut: urut.length > 1 ? urut : undefined, dari: dari, tab: tab });
+  },
+  caripanel: function () {
+    var t = S.panel[S.panel.length - 1];
+    if (!(t && t.j === 'cari')) buka({ j: 'cari', q: '' });
+    setTimeout(function () { var i = document.getElementById('caripanel'); if (i) { i.focus(); i.select(); } }, 30);
+  },
+  pktab: function (v) { var p = S.panel[S.panel.length - 1]; if (!p) return; p.tab = v; var pn = document.querySelector('#panelbox .panel'); renderPanel(); if (pn) { var b = document.querySelector('#panelbox .tab-pk'); if (b) b.scrollIntoView({ block: 'nearest' }); } },
+  pkgeser: function (v) {
+    var p = S.panel[S.panel.length - 1]; if (!p || !p.urut) return;
+    var i = p.urut.indexOf(p.v) + (+v);
+    if (i < 0 || i >= p.urut.length) return;
+    p.v = p.urut[i]; renderPanel();
+    var pn = document.querySelector('#panelbox .panel'); if (pn) pn.scrollTop = 0;
+  },
+  kartu360b: function () { AKSI.kartu360(); },
+  bukajadwal: function (v) { buka({ j: 'jadwal', v: v }); },
   grup: function (v) { buka({ j: 'grup', v: v, dasar: S.dasar }); },
   grupbuka: function (v) {
     var t = String(v).slice(0, 2), r = String(v).slice(2);
@@ -16365,6 +16777,24 @@ var AKSI = {
     if (k) buka({ j: 'hubungi', tab: golKontak(k), sorot: v });
   },
   bukahub: function () { buka({ j: 'hubungi' }); },
+  // 2.20: Tagih
+  tagihcepat: function (v) { S.tagih.cepat = v; S.tagih.batas = 30; simpanTagih(); render(); },
+  tagihsaring: function () { buka({ j: 'saringtagih' }); },
+  tagihsar: function (v) {
+    var a = v.split('~~'), sar = S.tagih.sar, l = sar[a[0]] = sar[a[0]] || [], i = l.indexOf(a[1]);
+    if (i >= 0) l.splice(i, 1); else l.push(a[1]);
+    if (!l.length) delete sar[a[0]];
+    S.tagih.batas = 30; simpanTagih(); renderPanel(); render();
+  },
+  tagihhapus: function (v) { AKSI.tagihsar(v); },
+  tagihreset: function () { S.tagih.sar = {}; simpanTagih(); renderPanel(); render(); },
+  tagihlagi: function () { S.tagih.batas += 30; render(); },
+  tagihcek: function (v) {
+    var npps = String(v).split(',').filter(Boolean), kartu = document.querySelector('[data-a="tagihcek"][data-v="' + v + '"]'), o = kartu && kartu.closest('.tg-orang'), kid = '';
+    if (o) { var ket = o.querySelector('[data-a="orang"]'); kid = ket ? ket.getAttribute('data-v') : ''; }
+    tagihCentang(npps, kid);
+  },
+  hariqr: function () { S.hariQR = !S.hariQR; lsTulis('lensa_pk_qr', S.hariQR ? 1 : null); render(); },
   bukamig: function () { buka({ j: 'migrasi' }); },
   lihatjanji: function () { buka({ j: 'janji' }); },
   tinjauputus: function (v, btn) {
@@ -16849,6 +17279,7 @@ var IKON_PC = {
   redaksi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v5h5M8 13h8M8 17h5"/></svg>',
   akses: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="13" height="10" rx="1.5"/><path d="M6 18h5M8.5 14v4"/><rect x="16" y="8" width="6" height="12" rx="1.5"/><path d="M18.5 17h1"/></svg>'
 };
+function tabApp(nama) { return 'lensa_app_' + String(nama || '').toLowerCase().replace(/[^a-z]/g, ''); }
 function lebar() { return window.matchMedia && window.matchMedia('(min-width: 760px)').matches; }
 function sentuhan() { return ('ontouchstart' in window) || navigator.maxTouchPoints > 0; }
 
@@ -16883,13 +17314,14 @@ function navPc() {
 var URL_MYTAGIHAN = 'https://hibahtiar.github.io/mytagihan-desa/';
 var URL_SIGAP = 'https://hibahtiar.github.io/sigap-jakon/'; // 2.9.1 (4B)
 function tautanApp(url, ikon, nama) {
-  return '<a class="nav-luar hanya-lebar" href="' + e(url) + '" target="_blank" rel="noopener" title="Buka ' + e(nama) + ' di tab baru"><img class="ikon-app" src="' + ikon + '" alt=""><span>' + e(nama) + '</span>' + IKON_PC.luar + '</a>';
+  // 2.20: satu tab per aplikasi dipakai ulang (tidak menumpuk); tanpa noopener agar tab bernama ditemukan lagi
+  return '<a class="nav-luar hanya-lebar" href="' + e(url) + '" target="' + e(tabApp(nama)) + '" title="Buka ' + e(nama) + ' (tab yang sama dipakai ulang)"><img class="ikon-app" src="' + ikon + '" alt=""><span>' + e(nama) + '</span>' + IKON_PC.luar + '</a>';
 }
 function urlMonitor() { return window.__lensa2 ? window.__lensa2.urlMonitor() : '../monitor-sppg/'; }
 function menuPc() {
   var st = window.__lensa2 ? window.__lensa2.teksStatus() : '';
   var pemilik = !!(window.__lensa2 && window.__lensa2.pemilik()); // 2.16: tautan aplikasi lain hanya untuk Pemilik
-  return (pemilik ? '<a class="menu-app" href="' + e(urlMonitor()) + '" target="_blank" rel="noopener"><img class="ikon-app" src="' + IKON_APP.sppg + '" alt="">Buka Monitor SPPG ↗</a><a class="menu-app" href="' + URL_MYTAGIHAN + '" target="_blank" rel="noopener"><img class="ikon-app" src="' + IKON_APP.mytagihan + '" alt="">Buka MyTagihan Desa ↗</a>' : '') + '<button data-a="layarmenu" data-v="dasbor">Dasbor</button><button data-a="layarmenu" data-v="antrean">Antrean WA (kirim berurutan)</button><button data-a="layarmenu" data-v="redaksi">Pustaka Redaksi WA</button>' +
+  return (pemilik ? '<a class="menu-app" href="' + e(urlMonitor()) + '" target="' + tabApp('Monitor SPPG') + '"><img class="ikon-app" src="' + IKON_APP.sppg + '" alt="">Buka Monitor SPPG ↗</a><a class="menu-app" href="' + URL_MYTAGIHAN + '" target="' + tabApp('MyTagihan Desa') + '"><img class="ikon-app" src="' + IKON_APP.mytagihan + '" alt="">Buka MyTagihan Desa ↗</a>' : '') + '<button data-a="layarmenu" data-v="dasbor">Dasbor</button><button data-a="layarmenu" data-v="antrean">Antrean WA (kirim berurutan)</button><button data-a="layarmenu" data-v="redaksi">Pustaka Redaksi WA</button>' +
     (window.__lensa2 && window.__lensa2.aktif() ? '<button data-a="sinkron2">Sinkron sekarang<span class="kecil" style="display:block;font-weight:400">' + e(st) + '</span></button>' : '') +
     (window.__lensa2 && window.__lensa2.pemilik() ? '<button data-a="layarmenu" data-v="akses">Perangkat &amp; pengguna</button>' : '') +
     '<button data-a="layarmenu" data-v="data">Data, sinkron &amp; PIN' + (window.__lensa2 && !window.__lensa2.aktif() ? '<span class="kecil" style="display:block;font-weight:400">' + e(st) + '</span>' : '') + '</button>' +
@@ -16912,6 +17344,7 @@ render = function () {
   renderAsli();
   // 2.9.2: tombol Kunci (gembok) selalu terlihat di kepala layar, HP & komputer
   var atas0 = document.querySelector('#app>.atas'), muat0 = atas0 && atas0.querySelector('.ikon-btn[data-a="muat"]');
+  if (muat0 && S.data && !atas0.querySelector('[data-a="caripanel"]')) muat0.insertAdjacentHTML('beforebegin', '<button class="ikon-btn" data-a="caripanel" aria-label="Cari PK, orang, atau grup" title="Cari (/)">' + IKON.cari + '</button>'); // 2.20
   if (muat0 && window.__lensa2 && !atas0.querySelector('[data-a="kunci2"]')) muat0.insertAdjacentHTML('beforebegin', '<button class="ikon-btn" data-a="kunci2" aria-label="Kunci" title="Kunci: data & akses tetap, dibuka lagi dengan PIN">' + IKON_PC.kunci + '</button>');
   var w = document.getElementById('wadah2');
   if (w && S.data && window.__lensa2) {
@@ -17003,6 +17436,7 @@ document.addEventListener('keydown', function (ev) {
   if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
   if (!q || !q.tampil) {
     if (ev.key === 'Escape' && S.panel.length && !S.menu && lebar()) { ev.preventDefault(); tutup(); }
+    else if (ev.key === '/' && S.data && lebar()) { ev.preventDefault(); AKSI.caripanel(); } // 2.20: cari dari mana saja
     return;
   }
   if (ev.key === 'Enter') { ev.preventDefault(); if (q.j === 'b') lanjutBlast(); else AKSI.waya(); }
@@ -17193,6 +17627,34 @@ try {
 window.addEventListener('resize', rapikanNanti);
 
 
+/* ---------- 2.20 (3 Des 2026, Paket 2): layar sangat lebar (≥ 1340 px) — panel kanan berdampingan ----------
+   Halaman di kiri tidak diredupkan dan tetap bisa digulir & diklik (isi menyempit selebar panel); klik daftar mengganti isi
+   panel. Jejak "Tagih › CV … › Grup …" di atas panel untuk kembali sekali klik (komputer). */
+function berdampingan() { return window.matchMedia && window.matchMedia('(min-width: 1340px)').matches; }
+var renderPanel220 = renderPanel;
+renderPanel = function () {
+  renderPanel220();
+  var ada = !!S.panel.length, samping = ada && berdampingan();
+  document.body.classList.toggle('panel-samping', samping);
+  if (samping) document.body.style.overflow = '';
+  var top = S.panel[S.panel.length - 1], pn = document.querySelector('#panelbox .panel'), h1 = pn && pn.querySelector('.atas h1');
+  if (top && h1) top._judul = h1.textContent;
+  if (pn && lebar() && S.panel.length >= 2) {
+    var cr = S.panel.slice(0, -1).map(function (x, i) { return '<button data-a="jejak" data-v="' + i + '">' + e(x._judul || 'Kembali') + '</button>'; });
+    var at = pn.querySelector('.atas'), y = pn.scrollTop;
+    if (at) at.insertAdjacentHTML('afterend', '<nav class="jejak" aria-label="Jejak">' + cr.join('<span>›</span>') + '<span>›</span><b>' + e(top._judul || '') + '</b></nav>');
+    pn.scrollTop = y; // posisi gulir tetap (tanpa geseran otomatis browser)
+  }
+};
+AKSI.jejak = function (v) {
+  var i = +v;
+  if (!(i >= 0 && i < S.panel.length - 1)) return;
+  S.panel = S.panel.slice(0, i + 1); S.panel[i]._kembali = true;
+  renderPanel(); render();
+};
+window.addEventListener('resize', function () { if (S.panel && S.panel.length) document.body.classList.toggle('panel-samping', berdampingan()); });
+
+
 document.addEventListener('click', function (ev) {
   var el = ev.target.closest('[data-a]');
   if (!el) return;
@@ -17204,6 +17666,7 @@ document.addEventListener('click', function (ev) {
   AKSI[a](el.getAttribute('data-v'), el);
 });
 document.addEventListener('change', function (ev) {
+  if (ev.target && ev.target.matches && ev.target.matches('select[data-tagih="kel"]')) { S.tagih.kel = ev.target.value; S.tagih.batas = 30; simpanTagih(); render(); return; } // 2.20
   var el = ev.target;
   if (el.getAttribute('data-a') === 'kec') { S.kec = el.value; S.batas = 60; render(); }
   if (el.getAttribute('data-a') === 'kel') { S.kelompok = el.value; S.batas = 60; render(); }
@@ -17237,6 +17700,7 @@ function usulKontak(q) {
 var tCari = null;
 document.addEventListener('input', function (ev) {
   if (ev.target.id === 'kcari') return usulKontak(ev.target.value);
+  if (ev.target.id === 'caripanel') { var pc = S.panel[S.panel.length - 1]; if (pc && pc.j === 'cari') { pc.q = ev.target.value; var hc = document.getElementById('hasilcari'); if (hc) hc.innerHTML = hasilCariSemua(pc.q); } return; } // 2.20
   if (ev.target.id === 'gcari') { S.cariGrup = ev.target.value; var hg = document.getElementById('hasilgrup'); if (hg) hg.innerHTML = isiGrup(); return; }
   if (ev.target.id === 'acari') { saringAnggota(ev.target.value); return; }
   if (ev.target.id === 'bgcari' || ev.target.id === 'gpcari') { var pq = S.panel[S.panel.length - 1]; if (pq) { pq.q = ev.target.value; isiPanelGrup5b(); } return; }
