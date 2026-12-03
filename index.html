@@ -392,6 +392,13 @@ svg.pareto .kum{fill:none;stroke:var(--biru);stroke-width:2}svg.pareto .kum-l{fi
 .menu-kartu{display:flex;align-items:center;gap:12px;width:100%;border:0;background:#fff;border-radius:16px;box-shadow:var(--bayang);padding:14px;margin-bottom:12px;text-align:left;cursor:pointer;color:var(--teks)}
 .mk-ikon{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none;align-self:flex-start}
 .mk-ikon svg{width:24px;height:24px}.mk-ikon.biru{background:var(--biruL);color:var(--biru)}.mk-ikon.kuning{background:var(--kuningL);color:var(--kuning)}.mk-ikon.abu{background:#E9EDF0;color:#4A5A66}
+/* 2.22: tagihan gabungan ringkas */
+.gb-daftar{border-top:1px solid var(--garis)}.gb-item{border-bottom:1px solid var(--garis)}
+.gb-baris{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;font:inherit;color:inherit;text-align:left;padding:10px 2px;cursor:pointer;min-height:48px}
+.gb-no{flex:none;width:26px;color:var(--pudar);font-size:12.5px;font-variant-numeric:tabular-nums}.gb-nama{flex:1;min-width:0}
+.gb-nama b{display:block;font-weight:600;font-size:14px;line-height:1.3;overflow-wrap:anywhere}.gb-nama .kecil{display:block}
+.gb-rp{flex:none;font-weight:700;font-variant-numeric:tabular-nums;font-size:14px}.gb-panah{flex:none;color:var(--pudar);width:14px;text-align:center}
+.gb-item.buka{background:#FAFBFC}.gb-isi{padding:0 2px 12px}
 /* 2.21: Simulasi perubahan pekerja */
 .sim-dua{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sim-dua>div{min-width:0}
 .sim-orang{grid-template-columns:minmax(84px,1fr) 2fr;align-items:end}.sim-orang .f{white-space:normal;line-height:1.25}
@@ -474,7 +481,10 @@ svg.pareto .kum{fill:none;stroke:var(--biru);stroke-width:2}svg.pareto .kum-l{fi
 .progres-blast .mk-progres{flex:1;margin:0}
 textarea.inp.isi-templat{min-height:220px;font-size:16px}
 .judul-pb{display:flex;align-items:center;gap:10px;min-width:0}
-.judul-pb h1{flex:none}
+.judul-pb h1{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} /* 2.22: judul panjang tidak menimpa tombol */
+@media (max-width:759px){.app>.atas{gap:2px;padding-right:6px}.app>.atas>.ikon-btn{width:36px}.app>.atas .chip-pb{flex:0 6 auto;max-width:none;min-width:58px}.pb-panjang{display:none}}
+@media (min-width:760px){.pb-pendek{display:none}}
+.ket-grup{margin:4px 4px 10px}.tautan-ket{border:0;background:none;color:var(--biru);font:inherit;font-weight:600;padding:2px 0;cursor:pointer}.ket-grup-lengkap{display:block;margin-top:4px}
 .opsi-pb .opsi-judul{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .chip-pb{flex:0 1 auto;min-width:0;max-width:60%;display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:6px 11px;font:600 12.5px/1.1 inherit;cursor:pointer;white-space:nowrap}
 .chip-pb span{overflow:hidden;text-overflow:ellipsis}
@@ -10580,7 +10590,7 @@ function gambarRincian(p, r) {
  *  + pengaturan aplikasi + antrean sinkron. Bila PIN dipasang, isi disandikan
  *  AES-GCM dengan kunci turunan PIN (PBKDF2-SHA256); tanpa PIN data tidak terbaca.
  * ---------------------------------------------------------------------- */
-var VERSI_APP = '2.21.0'; // 2.21.0 (3 Des 2026): Simulasi perubahan pekerja — tunggakan dihitung ulang bila PK menambah/mengurangi pekerja (per perubahan: bulan mulai, orang, jumlah upah; atau iuran per bulan + salin ke bulan berikutnya), denda dari iuran final tiap bulan, gambar + WA, lanjut ke Simulasi cicilan (mesin 1.41: rate JKK) · 2.20.0 (3 Des 2026, Paket 2): Hari ini › Tagih satu daftar (saring cepat, kelompokkan, saringan), pita target + Quick Review dibuka-tutup, halaman PK bertab + Berikutnya/Sebelumnya + tab Terkait, panel kanan berdampingan (≥ 1340 px) + jejak, cari dari mana saja, satu tab per aplikasi lain · 2.19.0 (2 Des 2026): "Sudah terkirim?" di semua tombol WA + Rekap dihubungi, panel kanan diingat per menu, tabel geser & keterangan ringkas di HP, rincian gabungan: cicilan + tombol gambar tidak dobel · 2.18.0 (30 Nov 2026): denda jatuh tempo tgl 15 (kit/denda.js) + masa berlaku rincian, Simulasi cicilan tunggakan (teks WA + gambar), tanda "Ditagih lewat surat" (Hari ini, halaman PK, Pilih beberapa; dari MyTagihan lewat Hub) · 2.17.0: 2.17.0: Pilih pembina — data perusahaan, piutang, Hari ini, Dasbor untuk binaan pembina lain & seluruh KC (paket dari Gudang, 3 terakhir tersimpan), jendela pilihan tiap aplikasi dibuka, pita kuning, pembina utama Pelaksana · 2.16.1: heat maps — sorot kecamatan bercahaya sewarna wilayah (tanpa garis hitam), bayangan lembut · 2.16.0: Perangkat & pengguna bertab (Ringkasan · Pengguna · Aplikasi · Pusat Kendali), versi yang terbaca tanggal diperbaiki, galat bisa ditandai dibaca; Tindak lanjut piutang per kelas & per tahun; Pelaksana: Redaksi WA hanya lihat, tanpa Perangkat & Aplikasi lain · 2.15.0 (Tahap 7 bagian 2): Pusat Kendali — laporan Proyek Jakon SIGAP → Gudang (Ambil sekarang); istilah Heat maps · 2.14.0 (LENSA Suite Tahap 6): Analisa KC di Dasbor (cakupan Binaan saya / Seluruh KC / per pembina, peringkat, tren, churn, peta panas sektor × kecamatan) · 2.13.0 (LENSA Suite 5D): menu nyala/mati + Perlu perhatian di Pusat Kendali
+var VERSI_APP = '2.22.0'; // 2.22.0 (3 Des 2026): tagihan gabungan ringkas (3 nama + daftar ringkas, rincian per PK diketuk, gambar semua dibuat saat diunduh), keterangan Grup dipendekkan (ⓘ Aturan), kepala HP tidak bertumpuk (judul pendek, tombol pembina hanya di layar yang ikut pilihan) · 2.21.0 (3 Des 2026): Simulasi perubahan pekerja — tunggakan dihitung ulang bila PK menambah/mengurangi pekerja (per perubahan: bulan mulai, orang, jumlah upah; atau iuran per bulan + salin ke bulan berikutnya), denda dari iuran final tiap bulan, gambar + WA, lanjut ke Simulasi cicilan (mesin 1.41: rate JKK) · 2.20.0 (3 Des 2026, Paket 2): Hari ini › Tagih satu daftar (saring cepat, kelompokkan, saringan), pita target + Quick Review dibuka-tutup, halaman PK bertab + Berikutnya/Sebelumnya + tab Terkait, panel kanan berdampingan (≥ 1340 px) + jejak, cari dari mana saja, satu tab per aplikasi lain · 2.19.0 (2 Des 2026): "Sudah terkirim?" di semua tombol WA + Rekap dihubungi, panel kanan diingat per menu, tabel geser & keterangan ringkas di HP, rincian gabungan: cicilan + tombol gambar tidak dobel · 2.18.0 (30 Nov 2026): denda jatuh tempo tgl 15 (kit/denda.js) + masa berlaku rincian, Simulasi cicilan tunggakan (teks WA + gambar), tanda "Ditagih lewat surat" (Hari ini, halaman PK, Pilih beberapa; dari MyTagihan lewat Hub) · 2.17.0: 2.17.0: Pilih pembina — data perusahaan, piutang, Hari ini, Dasbor untuk binaan pembina lain & seluruh KC (paket dari Gudang, 3 terakhir tersimpan), jendela pilihan tiap aplikasi dibuka, pita kuning, pembina utama Pelaksana · 2.16.1: heat maps — sorot kecamatan bercahaya sewarna wilayah (tanpa garis hitam), bayangan lembut · 2.16.0: Perangkat & pengguna bertab (Ringkasan · Pengguna · Aplikasi · Pusat Kendali), versi yang terbaca tanggal diperbaiki, galat bisa ditandai dibaca; Tindak lanjut piutang per kelas & per tahun; Pelaksana: Redaksi WA hanya lihat, tanpa Perangkat & Aplikasi lain · 2.15.0 (Tahap 7 bagian 2): Pusat Kendali — laporan Proyek Jakon SIGAP → Gudang (Ambil sekarang); istilah Heat maps · 2.14.0 (LENSA Suite Tahap 6): Analisa KC di Dasbor (cakupan Binaan saya / Seluruh KC / per pembina, peringkat, tren, churn, peta panas sektor × kecamatan) · 2.13.0 (LENSA Suite 5D): menu nyala/mati + Perlu perhatian di Pusat Kendali
 var ID_HALAMAN = 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 var SIMPAN = { db: null, jenis: 'memori', tertunda: null, galat: '', terakhir: '', dimuat: 0, kunci: null, garam: null, setelahMuatUlang: null };
 function appKosong() { return { pengaturan: { sumber: '', dataPer: '' }, impor: [], sinkron: { url: '', kunci: '', idp: '', token: '', idKlien: '', akses: null, terakhirOk: 0, hash: {}, zaman: '', seq: 0, antre: [], gagal: [], galatAntre: [], terakhir: '', galat: '', sppg: null, urlSheet: '' } }; }
@@ -13641,7 +13651,9 @@ function bagikanGambar(npp) {
   toast('Tekan lama gambar, lalu pilih Bagikan atau Unduh gambar');
 }
 function bagikanSemuaGambar() {
-  var imgs = Array.prototype.slice.call(document.querySelectorAll('.panel img[data-rinci]')).filter(function (i) { return i.src; });
+  var gs = gambarSemuaGabung(); // 2.22: semua PK di panel gabungan, juga yang belum dibuka
+  var imgs = gs ? gs.map(function (g) { return { src: g.src, getAttribute: function () { return g.npp; } }; }) :
+    Array.prototype.slice.call(document.querySelectorAll('.panel img[data-rinci]')).filter(function (i) { return i.src; });
   if (!imgs.length) return;
   try {
     var files = imgs.map(function (img) {
@@ -14689,6 +14701,7 @@ function barGrup(x) {
   return '<div class="grup-bar"><i style="width:' + (x.sudah / n * 100) + '%;background:var(--hijau)"></i><i style="width:' + (x.belum / n * 100) + '%;background:#9FB3E6"></i><i style="width:' + (x.telat / n * 100) + '%;background:var(--merah)"></i></div>';
 }
 function angkaTk(n) { return String(Math.round(+n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+var KET_GRUP_PENDEK = { 'Pengurus': 'Per orang yang mengurus, grup manual, dan grup otomatis.' }; // 2.22
 var KET_GRUP = {
   'Pengurus': 'PK yang dipegang orang yang sama (PIC, pemilik, admin), grup manual, dan grup otomatis: SPPG per dapur (pengurus + relawan), aparat desa & BPD se-kabupaten, lembaga desa (LKD, LAD, kader) per desa. RT/RW dan instansi tidak digrupkan otomatis. Ketuk grup untuk mengecek, mengganti nama, menggabung, atau membubarkan.',
   'Kecamatan': 'PK per kecamatan, yang paling banyak belum ITB di atas.',
@@ -14714,7 +14727,10 @@ function layarGrup() {
   if (nSar) out += '<div class="chips aktif-saring" data-gx="aktifsaring">' + SEGI.map(function (s) {
     return (S.saringG[s.k] || []).map(function (v) { return '<button class="chip tag-saring" data-a="lepassegi" data-v="' + e(s.k + '|' + v) + '" aria-label="Hapus saringan ' + e(labelDari(opsiSegi(s), v)) + '">' + e(labelDari(opsiSegi(s), v)) + ' ✕</button>'; }).join('');
   }).join('') + '<button class="chip" data-a="saringreset">Hapus semua</button></div>';
-  out += '<div class="kecil" style="margin:4px 4px 10px">' + e(KET_GRUP[S.dasar] || '') + (nSar && S.dasar === 'Pengurus' ? ' Dengan saringan: grup tampil bila minimal satu PK-nya cocok.' : '') + '</div>';
+  // 2.22: keterangan dipendekkan (permintaan Hafidz 3 Des); aturan lengkap lewat ⓘ
+  var ketP = KET_GRUP_PENDEK[S.dasar], ketL = (KET_GRUP[S.dasar] || '') + (nSar && S.dasar === 'Pengurus' ? ' Dengan saringan: grup tampil bila minimal satu PK-nya cocok.' : '');
+  out += '<div class="kecil ket-grup">' + (ketP ? e(ketP) + ' <button class="tautan-ket" data-a="ketgrup" aria-expanded="' + !!S.ketGrup + '">ⓘ ' + (S.ketGrup ? 'Tutup' : 'Aturan') + '</button>' +
+    (S.ketGrup ? '<span class="ket-grup-lengkap">' + e(ketL) + '</span>' : '') : e(ketL)) + '</div>';
   if (S.dasar === 'Pengurus') {
     var nBubar = ((S.data && S.data.grupBubar) || []).length;
     out += '<div class="baris-btn" style="margin:0 0 12px"><button class="btn utama" data-a="bentukgrup">' + IKON.tambah + ' Bentuk grup cepat</button>' +
@@ -14932,7 +14948,7 @@ function blokUsulan() {
   var buka = !!S.usulBuka; // selalu terlipat saat aplikasi dibuka
   var out = '<button class="gol g-usul' + (buka ? ' buka' : '') + '" data-a="usulbuka" aria-expanded="' + buka + '">' +
     '<svg class="panah" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>' +
-    '<span class="tengah"><span class="t1">Usulan penggabungan</span><br><span class="kecil">Mungkin satu orang atau satu pemilik; periksa sebelum menyatukan</span></span>' +
+    '<span class="tengah"><span class="t1">Usulan penggabungan</span><br><span class="kecil">Periksa sebelum menyatukan</span></span>' +
     '<span class="kanan"><b>' + (S.usulanSemua && S.usulanSemua.length > u.length ? u.length + ' dari ' + S.usulanSemua.length : u.length) + '</b></span></button>';
   if (!buka) return out;
   var persis = (S.usulanSemua || []).filter(function (x) { return x.persis; }).length;
@@ -15339,7 +15355,7 @@ function panelRincian(p) {
   var k = kt.filter(function (c) { return c.id === pilih; })[0];
   var url = k ? urlWa(k.wa, pesanRincian(k, [{ p: x, r: r }])) : '';
   var gb = gabungDari(x);
-  var out = (gb.teman.length ? '<div class="kartu" style="border-left:4px solid var(--hijau)"><div class="kecil">' + e(gb.teman.map(function (t) { return t.nama; }).join(', ')) +
+  var out = (gb.teman.length ? '<div class="kartu" style="border-left:4px solid var(--hijau)"><div class="kecil">' + e(namaRingkas(gb.teman, 3)) + // 2.22: maks 3 nama
     ' juga menunggak' + (gb.kontak ? ' dan diurus ' + e(gb.kontak.nama) : '') + '.</div><button class="btn utama" style="width:100%;margin-top:8px" data-a="rinciangabungpk">Gabungkan: ' +
     gb.pk.length + ' PK · Rp ' + ang(gb.total) + '</button></div>' : '') +
     '<div class="kartu"><div class="kecil">Total tagihan s.d. ' + e(r.periode) + '</div><div class="total-besar">Rp ' + ang(r.totalTagihan) + '</div>' +
@@ -15832,7 +15848,9 @@ function namaBerkasGambar(npp) {
   return 'Rincian_tagihan_' + npp + (nm ? '_' + nm : '') + '.png';
 }
 function unduhGambar(npp) {
-  var imgs = Array.prototype.slice.call(document.querySelectorAll('#panelbox .panel img[data-rinci]' + (npp ? '[data-rinci="' + npp + '"]' : ''))).filter(function (i) { return i.src; });
+  var gs = !npp && gambarSemuaGabung(); // 2.22
+  var imgs = gs ? gs.map(function (g) { return { src: g.src, getAttribute: function () { return g.npp; } }; }) :
+    Array.prototype.slice.call(document.querySelectorAll('#panelbox .panel img[data-rinci]' + (npp ? '[data-rinci="' + npp + '"]' : ''))).filter(function (i) { return i.src; });
   if (!imgs.length) return toast('Gambar belum siap', true);
   imgs.forEach(function (img, i) {
     setTimeout(function () {
@@ -15875,6 +15893,38 @@ function gabungDari(x) {
   return { pk: semua, teman: teman, total: semua.reduce(function (s, p) { return s + rincian(p).totalTagihan; }, 0), kontak: ku && ku.wa ? ku : (kand[0] ? kand[0].k : null) };
 }
 /* Rincian beberapa PK sekaligus (satu pesan WA, gambar per PK). Dari Hari ini, Grup, kartu PK, atau PK yang dipilih. */
+/* ---------- 2.22 (3 Des 2026): tagihan gabungan ringkas (permintaan Hafidz: daftar nama tidak memenuhi layar) ---------- */
+var GABUNG_PENUH = 3, GABUNG_AWAL = 5;
+/** "A, B, C dan 12 PK lain" — maks n nama. */
+function namaRingkas(pks, n, pisah) {
+  var nama = pks.map(function (x) { return x.nama; }), sisa = nama.length - n;
+  return nama.slice(0, n).join(pisah || ', ') + (sisa > 0 ? ' dan ' + sisa + ' PK lain' : '');
+}
+function kartuRinciPk(z) {
+  return '<div class="kartu"><div style="font-weight:700">' + e(z.p.nama) + '</div><div class="kecil" style="margin-bottom:6px">NPP ' + e(z.p.npp) + ' · Rp ' + ang(z.r.totalTagihan) +
+    (z.r.dendaOn ? '' : ' · tanpa denda (non-ASN)') + '</div>' + tabelRincian(z.r) + tombolCicilan(z.p, z.r) + '<img class="gambar-rinci" data-rinci="' + e(z.p.npp) + '" alt="Rincian tagihan">' + tombolGambar(z.p.npp) + '</div>';
+}
+/** Daftar ringkas semua PK (5 dulu, "Lihat semua" → seluruhnya); ketuk baris → rincian bulanan + gambar PK itu. */
+function daftarGabung(p, daftar) {
+  p.buka = p.buka || {};
+  var tampil = p.semua ? daftar : daftar.slice(0, GABUNG_AWAL);
+  var out = '<div class="kartu"><div class="sec"><h3>Rincian per PK · ' + daftar.length + ' PK</h3></div><div class="gb-daftar">' + tampil.map(function (z, i) {
+    var bk = !!p.buka[z.p.npp], n = z.r.rows.length;
+    return '<div class="gb-item' + (bk ? ' buka' : '') + '"><button class="gb-baris" data-a="gbbuka" data-v="' + e(z.p.npp) + '" aria-expanded="' + bk + '"><span class="gb-no">' + (i + 1) + '</span>' +
+      '<span class="gb-nama"><b>' + e(z.p.nama) + '</b><span class="kecil">NPP ' + e(z.p.npp) + (n ? ' · ' + n + ' bulan' : '') + (z.r.dendaOn ? '' : ' · non-ASN') + '</span></span>' +
+      '<span class="gb-rp">' + angRingkas(z.r.totalTagihan) + '</span><span class="gb-panah">' + (bk ? '▴' : '▾') + '</span></button>' +
+      (bk ? '<div class="gb-isi">' + tabelRincian(z.r) + tombolCicilan(z.p, z.r) + '<img class="gambar-rinci" data-rinci="' + e(z.p.npp) + '" alt="Rincian tagihan">' + tombolGambar(z.p.npp) + '</div>' : '') + '</div>';
+  }).join('') + '</div>' +
+    (daftar.length > GABUNG_AWAL ? '<button class="btn tipis" style="width:100%;margin-top:10px" data-a="gbsemua">' + (p.semua ? 'Ringkas lagi (tampilkan ' + GABUNG_AWAL + ')' : 'Lihat semua ' + daftar.length + ' PK') + '</button>' : '') +
+    '<p class="kecil" style="margin:8px 0 0">Ketuk nama PK untuk melihat rincian per bulan dan gambarnya.</p></div>';
+  return out;
+}
+/** Gambar rincian semua PK di panel gabungan (dibuat saat dibutuhkan, tidak hanya yang tampil). */
+function gambarSemuaGabung() {
+  var p = S.panel[S.panel.length - 1];
+  if (!p || p.j !== 'rinciangabung') return null;
+  return (p.npps || []).map(function (n) { var x = PK[n], r = x && rincian(x); return r ? { npp: n, src: gambarRincian(x, r) } : null; }).filter(Boolean);
+}
 function panelRincianGabung(p) {
   var pks = (p.npps || []).map(function (n) { return PK[n]; }).filter(Boolean);
   var daftar = pks.map(function (x) { return { p: x, r: rincian(x) }; }).filter(function (z) { return z.r; });
@@ -15885,18 +15935,16 @@ function panelRincianGabung(p) {
   var ko = kand.filter(function (o) { return o.k.id === pilih; })[0], k = ko ? ko.k : null;
   var total = daftar.reduce(function (s, z) { return s + z.r.totalTagihan; }, 0), lunas = pks.length - daftar.length;
   var out = '<div class="kartu"><div class="kecil">Total tagihan ' + daftar.length + ' PK' + (k ? ' · ' + e(k.nama) : '') + '</div><div class="total-besar">Rp ' + ang(total) + '</div>' +
-    '<div class="kecil">' + e(daftar.map(function (z) { return z.p.nama; }).join(' · ')) + '</div>' +
+    '<div class="kecil">' + e(namaRingkas(daftar.map(function (z) { return z.p; }), 3, ' · ')) + '</div>' + // 2.22: maks 3 nama
     (lunas ? '<div class="kecil" style="margin-top:4px">' + lunas + ' PK lain di daftar ini tidak punya tagihan.</div>' : '') + '</div>';
   if (kand.length > 1) out += '<div class="kartu"><label class="f" for="rkontak" style="margin-top:0">Kirim ke</label><select class="inp" id="rkontak" data-a="rkontak">' +
     kand.map(function (o) { return '<option value="' + e(o.k.id) + '"' + (o.k.id === pilih ? ' selected' : '') + '>' + e(o.k.nama + ' · ' + o.k.hp + ' (' + o.n + ' PK)') + '</option>'; }).join('') + '</select>' +
     (ko && ko.n < daftar.length ? '<div class="kecil" style="margin-top:6px">' + e(k.nama) + ' tercatat sebagai kontak ' + ko.n + ' dari ' + daftar.length + ' PK ini.</div>' : '') + '</div>';
-  daftar.forEach(function (z) {
-    out += '<div class="kartu"><div style="font-weight:700">' + e(z.p.nama) + '</div><div class="kecil" style="margin-bottom:6px">NPP ' + e(z.p.npp) + ' · Rp ' + ang(z.r.totalTagihan) +
-      (z.r.dendaOn ? '' : ' · tanpa denda (non-ASN)') + '</div>' + tabelRincian(z.r) + tombolCicilan(z.p, z.r) + '<img class="gambar-rinci" data-rinci="' + e(z.p.npp) + '" alt="Rincian tagihan">' + tombolGambar(z.p.npp) + '</div>';
-  });
+  if (daftar.length <= GABUNG_PENUH) daftar.forEach(function (z) { out += kartuRinciPk(z); });
+  else out += daftarGabung(p, daftar); // 2.22: banyak PK → daftar ringkas, rincian per PK dibuka satu-satu
   var url = k ? urlWa(k.wa, pesanRincian(k, daftar)) : '';
   // 2.19: tombol "Unduh semua gambar" hanya bila lebih dari 1 PK (dulu 1 PK → dua tombol Unduh gambar)
-  return { judul: 'Rincian tunggakan', sub: judul + ' · ' + daftar.length + ' PK', isi: out + (daftar.length > 1 ? '<div class="kartu">' + tombolGambar('', daftar.length) + '</div>' : ''),
+  return { judul: 'Rincian tunggakan', sub: judul + ' · ' + daftar.length + ' PK', isi: out + (daftar.length > 1 ? '<div class="kartu">' + (daftar.length > GABUNG_PENUH ? '<div class="kecil">Gambar rincian semua ' + daftar.length + ' PK dibuat saat diunduh/dibagikan.</div>' : '') + tombolGambar('', daftar.length) + '</div>' : ''),
     bawah: '<button class="btn" data-a="bagisemua">Bagikan ' + (daftar.length > 1 ? daftar.length + ' gambar' : 'gambar') + '</button>' +
       (url ? '<a class="btn wa"' + attrWa(daftar.map(function (z) { return z.p.npp; }), k, 'WA rincian tagihan', true) + ' href="' + e(url) + '" target="_blank" rel="noopener">' + IKON.wa + ' Kirim ke ' + e(k.nama.split(' ')[0]) + '</a>' : '<button class="btn" disabled>Belum ada nomor WA</button>') };
 }
@@ -16899,6 +16947,9 @@ var AKSI = {
     buka({ j: 'rinciangabung', npps: npps, judul: npps.length === 1 && PK[npps[0]] ? PK[npps[0]].nama : npps.length + ' PK dipilih' });
   },
   bagisemua: function () { bagikanSemuaGambar(); },
+  gbbuka: function (v) { var p = S.panel[S.panel.length - 1]; p.buka = p.buka || {}; p.buka[v] = !p.buka[v]; renderPanel(); }, // 2.22
+  ketgrup: function () { S.ketGrup = !S.ketGrup; render(); },
+  gbsemua: function () { var p = S.panel[S.panel.length - 1]; p.semua = !p.semua; renderPanel(); },
   unduhgambar: function (v) { unduhGambar(v); },
   salingambar: function (v) { salinGambar(v); },
   ubahdenda: function () { buka({ j: 'dendalalu', v: S.panel[S.panel.length - 1].v }); },
@@ -17397,9 +17448,10 @@ function labelPb(kode) {
 }
 function tombolPb() {
   if (!pbBisaDipilih(S.pbDaftar)) return '';
+  if (['hari', 'pk', 'grup', 'dasbor'].indexOf(S.layar) < 0) return ''; // 2.22: Data, Perangkat, Redaksi, Jadwal, Antrean tidak ikut pilihan pembina
   var lain = !!(S.data && S.data.binaan);
   return '<button class="chip-pb' + (lain ? ' lain' : '') + '" data-a="pilihpb" aria-label="Pilih pembina: ' + e(labelPb()) + '" title="Ganti binaan yang ditampilkan">' +
-    '<span>' + e(lain ? (S.data.binaan.semua ? 'Seluruh KC' : S.data.binaan.kode) : 'Binaan saya') + '</span> ▾</button>';
+    (lain ? '<span>' + e(S.data.binaan.semua ? 'Seluruh KC' : S.data.binaan.kode) + '</span>' : '<span class="pb-panjang">Binaan saya</span><span class="pb-pendek">Saya</span>') + ' ▾</button>'; // 2.22: HP "Saya"
 }
 function tglPbTeks(t) { var m = String(t || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? (+m[3]) + ' ' + BULAN[+m[2] - 1].slice(0, 3) + ' ' + m[1] : ''; }
 function pitaPb(d) {
@@ -17576,7 +17628,9 @@ IKON_APP.sigap = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADi
  * ====================================================================== */
 var JUDUL_LAYAR = { hari: 'Hari ini', pk: 'Perusahaan', grup: 'Grup', jadwal: 'Jadwal', dasbor: 'Dasbor', antrean: 'Antrean WA', data: 'Data & pengaturan', akses: 'Perangkat & pengguna', redaksi: 'Pustaka Redaksi WA' };
 /** Di komputer judul dasbor sama gayanya dengan Monitor SPPG ("Kepatuhan iuran …"). */
-function judulLayar(v) { return v === 'dasbor' && lebar() ? 'Kepatuhan iuran binaan' : JUDUL_LAYAR[v]; }
+/** 2.22: judul pendek di HP agar tidak menimpa tombol kepala (judul lengkap tetap di komputer). */
+var JUDUL_HP = { data: 'Data', akses: 'Perangkat', redaksi: 'Redaksi WA' };
+function judulLayar(v) { return v === 'dasbor' && lebar() ? 'Kepatuhan iuran binaan' : (!lebar() && JUDUL_HP[v]) || JUDUL_LAYAR[v]; }
 var IKON_PC = {
   kunci: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>', // 2.9.2
   dasbor: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
@@ -17828,6 +17882,8 @@ AKSI.antreanpilih = function () { pindahLayar('pk', true); S.pilih = true; S.ter
 
 window.__lensaApp = {
   muat: function (diam) { return muat(diam); },
+  layar: function (v) { pindahLayar(v); render(); }, // 2.22: uji kepala layar
+  daftarPembina: function (d) { S.pbDaftar = d; render(); }, // 2.22: uji tombol pembina di kepala
   pilihPembina: function (kode) { return pilihPb(kode); }, // 2.17: dari Dasbor (Binaan saya / Seluruh KC / per pembina)
   bukaPilihPembina: function () { AKSI.pilihpb(); },
   toast: toast,
