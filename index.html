@@ -392,6 +392,16 @@ svg.pareto .kum{fill:none;stroke:var(--biru);stroke-width:2}svg.pareto .kum-l{fi
 .menu-kartu{display:flex;align-items:center;gap:12px;width:100%;border:0;background:#fff;border-radius:16px;box-shadow:var(--bayang);padding:14px;margin-bottom:12px;text-align:left;cursor:pointer;color:var(--teks)}
 .mk-ikon{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none;align-self:flex-start}
 .mk-ikon svg{width:24px;height:24px}.mk-ikon.biru{background:var(--biruL);color:var(--biru)}.mk-ikon.kuning{background:var(--kuningL);color:var(--kuning)}.mk-ikon.abu{background:#E9EDF0;color:#4A5A66}
+/* 2.21: Simulasi perubahan pekerja */
+.sim-dua{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sim-dua>div{min-width:0}
+.sim-orang{grid-template-columns:minmax(84px,1fr) 2fr;align-items:end}.sim-orang .f{white-space:normal;line-height:1.25}
+.sim-ubah{border:1px solid var(--garis);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:#FAFBFC}
+.sim-ubah-atas{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px}
+.sim-ket{margin-top:8px;font-size:13.5px;font-variant-numeric:tabular-nums}
+.sim-bln{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--garis)}.sim-bln:last-child{border-bottom:0}
+.sim-per{flex:none;width:64px;font-variant-numeric:tabular-nums;font-size:14px}.sim-bln .inp{flex:1;min-width:0;margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.sim-bln .btn{flex:none;min-width:74px}.sim-salin-kosong{flex:none;width:74px}
+.sim-tbl tr.beda td{background:var(--kuningL)}.sim-tk{display:block;font-size:11.5px;color:var(--pudar);white-space:nowrap}.sim-tbl td,.sim-tbl th{white-space:nowrap}.sim-tbl td[colspan]{white-space:normal;text-align:right}
 .cicil-daftar{margin:2px 0 0}.cicil-baris,.cicil-total{padding:9px 0;border-bottom:1px solid var(--garis)}.cicil-total{border-bottom:0;border-top:2px solid var(--teks)}
 .cb-atas{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.cb-ke{font-weight:700}.cb-tgl{font-size:12.5px;color:var(--pudar)}
 .cb-rp{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}.cb-rinci{font-size:12.5px;color:var(--pudar);margin-top:2px;font-variant-numeric:tabular-nums}
@@ -882,6 +892,9 @@ function gasMuatLembar(peta) {
  *  - Hanya badan usaha; pemberi kerja non-badan usaha (skala MI / non-ASN) tanpa denda — diputuskan pemanggil (dendaOn).
  * Indeks bulan = tahun × 12 + (bulan − 1), sama dengan LENSA, Monitor, dan KitJakon.
  *
+ * 3 Des 2026 (LENSA 2.21): o.iuranPer = { indeks bulan: iuran } — iuran tiap bulan boleh berbeda (simulasi perubahan pekerja);
+ *   bulan yang tidak ada di daftar memakai o.iuran (iuran terbaru). Denda tiap bulan mengikuti iuran bulan itu.
+ *
  * Cicilan (keputusan 30 Nov 2026): dibayar per bulan iuran utuh, bulan tertua dulu; iuran bulan berjalan ikut sehingga
  * cicilan terakhir = lunas s.d. bulan berjalan; denda tiap bulan dihitung per tanggal bayar cicilannya; IBR mengurangi
  * cicilan pertama; denda periode lalu masuk cicilan pertama. Paling lambat dibayar tanggal 15 tiap bulan
@@ -944,12 +957,16 @@ var KitDenda = (function () {
     o = o || {};
     var hi = String(o.hariIni || ''), M0 = idx(hi), F = +o.mulaiIdx, iur = bulat2(o.iuran), dOn = o.dendaOn !== false;
     var dl = Math.max(0, bulat2(o.dendaLalu)), ibr = Math.max(0, bulat2(o.ibr)), mulai = o.mulai === 'depan' ? 'depan' : 'ini';
+    var per = o.iuranPer && typeof o.iuranPer === 'object' ? o.iuranPer : null;
+    function iuranM(m) { return per && per[m] !== undefined && per[m] !== null && isFinite(+per[m]) ? Math.max(0, bulat2(per[m])) : iur; }
     if (M0 === null || !isFinite(F)) return { ok: false, galat: 'Data bulan tunggakan tidak lengkap.' };
-    if (!(iur > 0)) return { ok: false, galat: 'Iuran terakhir belum ada, cicilan belum bisa dihitung.' };
+    var adaIuran = iur > 0;
+    if (per) for (var m0 = F; m0 <= M0 && !adaIuran; m0++) adaIuran = iuranM(m0) > 0;
+    if (!adaIuran) return { ok: false, galat: 'Iuran terakhir belum ada, cicilan belum bisa dihitung.' };
     if (F > M0) return { ok: false, galat: 'Tidak ada tunggakan iuran.' };
     // denda bila dilunasi hari ini (pembanding)
     var dendaLunas = 0;
-    for (var M = F; M <= M0; M++) dendaLunas += dOn ? denda(iur, umur(M, hi)) : 0;
+    for (var M = F; M <= M0; M++) dendaLunas += dOn ? denda(iuranM(M), umur(M, hi)) : 0;
     dendaLunas = bulat2(dendaLunas);
 
     var jadwal = [], galat = '';
@@ -958,7 +975,7 @@ var KitDenda = (function () {
       for (var k = 0; k < MAKS_CICILAN; k++) {
         var batas = batasCicilan(hi, mulai, k), Mt = idx(batas);
         while (next <= Mt) sisa.push(next++); // bulan iuran yang sudah wajib s.d. bulan cicilan (bulan berjalan ikut)
-        var calon = sisa.map(function (m) { return biayaBulan(m, batas, iur, dOn); });
+        var calon = sisa.map(function (m) { return biayaBulan(m, batas, iuranM(m), dOn); });
         var n = perCicilan(k, batas, calon, J);
         if (n === null) return null;
         var bs = calon.slice(0, n);
@@ -986,7 +1003,7 @@ var KitDenda = (function () {
       });
       if (!jadwal) return { ok: false, galat: galat };
       if (jadwal.length && jadwal[jadwal.length - 1].belumLunas) {
-        var c12 = cicilan({ hariIni: hi, mulaiIdx: F, iuran: iur, dendaOn: dOn, dendaLalu: dl, ibr: ibr, cara: 'kali', kali: MAKS_CICILAN, mulai: mulai }), minimal = 0;
+        var c12 = cicilan({ hariIni: hi, mulaiIdx: F, iuran: iur, iuranPer: per, dendaOn: dOn, dendaLalu: dl, ibr: ibr, cara: 'kali', kali: MAKS_CICILAN, mulai: mulai }), minimal = 0;
         if (c12.ok) c12.jadwal.forEach(function (c) { if (c.jumlah > minimal) minimal = c.jumlah; });
         return { ok: false, minimal: minimal, galat: 'Dengan Rp ' + rupiah(nom) + ' per bulan, tunggakan belum lunas dalam ' + MAKS_CICILAN + ' kali cicilan (setiap bulan ada iuran baru).' +
           (minimal ? ' Paling sedikit ± Rp ' + rupiah(minimal) + ' per bulan (' + MAKS_CICILAN + ' kali), atau pilih "Berapa kali".' : ' Naikkan nominalnya atau pilih "Berapa kali".') };
@@ -1004,14 +1021,14 @@ var KitDenda = (function () {
     Object.keys(t).forEach(function (k) { t[k] = bulat2(t[k]); });
     var akhir = jadwal[jadwal.length - 1].bulan, lunasSd = akhir.length ? blth(akhir[akhir.length - 1].idx) : '';
     return { ok: true, jadwal: jadwal, total: t, dendaLunas: dendaLunas, tambahDenda: bulat2(Math.max(0, t.denda - dendaLunas)), lunasSd: lunasSd,
-      cara: o.cara === 'nominal' ? 'nominal' : 'kali', mulai: mulai, dendaOn: dOn, iuranBulan: iur };
+      cara: o.cara === 'nominal' ? 'nominal' : 'kali', mulai: mulai, dendaOn: dOn, iuranBulan: iur, iuranBeda: !!per };
   }
   function rupiah(n) {
     var s = bulat2(n).toFixed(2).split('.');
     return s[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + s[1];
   }
 
-  return { VERSI: '1.0', JATUH_TEMPO: JATUH_TEMPO, PERSEN: PERSEN, MAKS: MAKS, MAKS_CICILAN: MAKS_CICILAN,
+  return { VERSI: '1.1', JATUH_TEMPO: JATUH_TEMPO, PERSEN: PERSEN, MAKS: MAKS, MAKS_CICILAN: MAKS_CICILAN,
     idx: idx, blth: blth, umur: umur, umurIdx: umurIdx, pengali: pengali, denda: denda, berlakuSampai: berlakuSampai,
     batasCicilan: batasCicilan, cicilan: cicilan, labelBulan: labelBulan };
 })();
@@ -3527,7 +3544,7 @@ var CSS_PESAN_WA = "*{box-sizing:border-box}\n.modul-wa{font:15px/1.45 system-ui
  * ==========================================================================
  */
 
-var VERSI = '1.40'; // 1.40 (3 Des 2026): centang di daftar Tagih (ringkasan "Tagih …") dicatat & bisa dibatalkan seperti centang piutang · 1.39 (30 Nov 2026): tanda "Ditagih lewat surat" per PK (PERUSAHAAN/PK_LAIN.tagih_surat; dari LENSA atau centang tagihan MyTagihan lewat Hub 1.11) — dilewati daftar Hubungi Hari ini, tetap dihitung target; apiTagihSurat; templat L-cicilan ditambahkan ke REDAKSI; rumus denda jatuh tempo tgl 15 (kit/denda.js, di aplikasi). // 1.38: Pilih pembina — binaan pembina lain & seluruh KC (paket dari Gudang lewat Hub 1.10, apiMuatBinaan/apiPaketBinaan/apiDaftarPembina), perubahan PK pembina lain di tab PK_LAIN, catatan bertanda pembina (tidak dihitung ke KPI sendiri), Analisa KC juga untuk Pelaksana, pembina utama per perangkat · 1.37: centang "Tindak lanjut piutang" (per kelas / per tahun) tercatat di LOG_INTERAKSI dengan judulnya sendiri · 1.36 (Tahap 7 bagian 2): Gudang menyimpan salinan laporan Proyek Jakon Aktif dari SIGAP Jakon (Hub 1.9), tombol Ambil sekarang di Pusat Kendali · 1.35 (LENSA Suite Tahap 6): Analisa KC (tab ANALISA_KC dari Hub, apiAnalisaKc di perangkat Pemilik, apiPerbaruiAnalisaKc) ·
+var VERSI = '1.41'; // 1.41 (3 Des 2026): data PK untuk aplikasi membawa rate JKK (rateJkk, dari PERUSAHAAN.rate_jkk) untuk Simulasi perubahan pekerja · 1.40 (3 Des 2026): centang di daftar Tagih (ringkasan "Tagih …") dicatat & bisa dibatalkan seperti centang piutang · 1.39 (30 Nov 2026): tanda "Ditagih lewat surat" per PK (PERUSAHAAN/PK_LAIN.tagih_surat; dari LENSA atau centang tagihan MyTagihan lewat Hub 1.11) — dilewati daftar Hubungi Hari ini, tetap dihitung target; apiTagihSurat; templat L-cicilan ditambahkan ke REDAKSI; rumus denda jatuh tempo tgl 15 (kit/denda.js, di aplikasi). // 1.38: Pilih pembina — binaan pembina lain & seluruh KC (paket dari Gudang lewat Hub 1.10, apiMuatBinaan/apiPaketBinaan/apiDaftarPembina), perubahan PK pembina lain di tab PK_LAIN, catatan bertanda pembina (tidak dihitung ke KPI sendiri), Analisa KC juga untuk Pelaksana, pembina utama per perangkat · 1.37: centang "Tindak lanjut piutang" (per kelas / per tahun) tercatat di LOG_INTERAKSI dengan judulnya sendiri · 1.36 (Tahap 7 bagian 2): Gudang menyimpan salinan laporan Proyek Jakon Aktif dari SIGAP Jakon (Hub 1.9), tombol Ambil sekarang di Pusat Kendali · 1.35 (LENSA Suite Tahap 6): Analisa KC (tab ANALISA_KC dari Hub, apiAnalisaKc di perangkat Pemilik, apiPerbaruiAnalisaKc) ·
 // 1.34: 1.34 (LENSA Suite 5D): menu nyala/mati per peran (akses-inti + AKSES_CFG.menu, perintah aturMenu) ·
 // 1.33: 1.33 (LENSA Suite 5C.1): Kartu 360° per NPP (apiKartu360, dihitung di perangkat dari tab LENSA, NPP terkait digabung) +
 // tab RINGKAS_360 (ringkasan aplikasi lain, diisi Hub tiap pagi / apiPerbarui360; hanya ke perangkat Pemilik).
@@ -7899,7 +7916,7 @@ function pkApi_(s, m, kontak, alias) {
     iuran: angka_(s.iuran_terakhir), blthPosting: keBlth_(s.blth_posting), bln: angka_(s.bln_belum_posting), ibr: angka_(s.ibr_nilai), tk: angka_(s.tk_aktif), hariBayar: angka_(s.hari_bayar_tipikal) || null, kebiasaan: teksApi_(s.kebiasaan_bayar),
     kebiasaanSumber: teksApi_(s.kebiasaan_sumber), aksi: teksApi_(s.aksi), risiko: teksApi_(s.risiko_migrasi), flags: teksApi_(s.flags),
     nonAsn: teksApi_(m.non_asn), telp: teksApi_(m.telp_kantor), email: teksApi_(m.email_perusahaan), caraTagih: teksApi_(m.cara_tagih), tagihSurat: teksApi_(m.tagih_surat),
-    sipp: teksApi_(m.punya_sipp), catatan: teksApi_(m.catatan), keps: teksApi_(m.keps_awal), program: teksApi_(m.program),
+    sipp: teksApi_(m.punya_sipp), catatan: teksApi_(m.catatan), keps: teksApi_(m.keps_awal), program: teksApi_(m.program), rateJkk: angka_(m.rate_jkk) || null, // 1.41
     alias: alias || [], kontak: kontak || []
   };
 }
@@ -10563,7 +10580,7 @@ function gambarRincian(p, r) {
  *  + pengaturan aplikasi + antrean sinkron. Bila PIN dipasang, isi disandikan
  *  AES-GCM dengan kunci turunan PIN (PBKDF2-SHA256); tanpa PIN data tidak terbaca.
  * ---------------------------------------------------------------------- */
-var VERSI_APP = '2.20.0'; // 2.20.0 (3 Des 2026, Paket 2): Hari ini › Tagih satu daftar (saring cepat, kelompokkan, saringan), pita target + Quick Review dibuka-tutup, halaman PK bertab + Berikutnya/Sebelumnya + tab Terkait, panel kanan berdampingan (≥ 1340 px) + jejak, cari dari mana saja, satu tab per aplikasi lain · 2.19.0 (2 Des 2026): "Sudah terkirim?" di semua tombol WA + Rekap dihubungi, panel kanan diingat per menu, tabel geser & keterangan ringkas di HP, rincian gabungan: cicilan + tombol gambar tidak dobel · 2.18.0 (30 Nov 2026): denda jatuh tempo tgl 15 (kit/denda.js) + masa berlaku rincian, Simulasi cicilan tunggakan (teks WA + gambar), tanda "Ditagih lewat surat" (Hari ini, halaman PK, Pilih beberapa; dari MyTagihan lewat Hub) · 2.17.0: 2.17.0: Pilih pembina — data perusahaan, piutang, Hari ini, Dasbor untuk binaan pembina lain & seluruh KC (paket dari Gudang, 3 terakhir tersimpan), jendela pilihan tiap aplikasi dibuka, pita kuning, pembina utama Pelaksana · 2.16.1: heat maps — sorot kecamatan bercahaya sewarna wilayah (tanpa garis hitam), bayangan lembut · 2.16.0: Perangkat & pengguna bertab (Ringkasan · Pengguna · Aplikasi · Pusat Kendali), versi yang terbaca tanggal diperbaiki, galat bisa ditandai dibaca; Tindak lanjut piutang per kelas & per tahun; Pelaksana: Redaksi WA hanya lihat, tanpa Perangkat & Aplikasi lain · 2.15.0 (Tahap 7 bagian 2): Pusat Kendali — laporan Proyek Jakon SIGAP → Gudang (Ambil sekarang); istilah Heat maps · 2.14.0 (LENSA Suite Tahap 6): Analisa KC di Dasbor (cakupan Binaan saya / Seluruh KC / per pembina, peringkat, tren, churn, peta panas sektor × kecamatan) · 2.13.0 (LENSA Suite 5D): menu nyala/mati + Perlu perhatian di Pusat Kendali
+var VERSI_APP = '2.21.0'; // 2.21.0 (3 Des 2026): Simulasi perubahan pekerja — tunggakan dihitung ulang bila PK menambah/mengurangi pekerja (per perubahan: bulan mulai, orang, jumlah upah; atau iuran per bulan + salin ke bulan berikutnya), denda dari iuran final tiap bulan, gambar + WA, lanjut ke Simulasi cicilan (mesin 1.41: rate JKK) · 2.20.0 (3 Des 2026, Paket 2): Hari ini › Tagih satu daftar (saring cepat, kelompokkan, saringan), pita target + Quick Review dibuka-tutup, halaman PK bertab + Berikutnya/Sebelumnya + tab Terkait, panel kanan berdampingan (≥ 1340 px) + jejak, cari dari mana saja, satu tab per aplikasi lain · 2.19.0 (2 Des 2026): "Sudah terkirim?" di semua tombol WA + Rekap dihubungi, panel kanan diingat per menu, tabel geser & keterangan ringkas di HP, rincian gabungan: cicilan + tombol gambar tidak dobel · 2.18.0 (30 Nov 2026): denda jatuh tempo tgl 15 (kit/denda.js) + masa berlaku rincian, Simulasi cicilan tunggakan (teks WA + gambar), tanda "Ditagih lewat surat" (Hari ini, halaman PK, Pilih beberapa; dari MyTagihan lewat Hub) · 2.17.0: 2.17.0: Pilih pembina — data perusahaan, piutang, Hari ini, Dasbor untuk binaan pembina lain & seluruh KC (paket dari Gudang, 3 terakhir tersimpan), jendela pilihan tiap aplikasi dibuka, pita kuning, pembina utama Pelaksana · 2.16.1: heat maps — sorot kecamatan bercahaya sewarna wilayah (tanpa garis hitam), bayangan lembut · 2.16.0: Perangkat & pengguna bertab (Ringkasan · Pengguna · Aplikasi · Pusat Kendali), versi yang terbaca tanggal diperbaiki, galat bisa ditandai dibaca; Tindak lanjut piutang per kelas & per tahun; Pelaksana: Redaksi WA hanya lihat, tanpa Perangkat & Aplikasi lain · 2.15.0 (Tahap 7 bagian 2): Pusat Kendali — laporan Proyek Jakon SIGAP → Gudang (Ambil sekarang); istilah Heat maps · 2.14.0 (LENSA Suite Tahap 6): Analisa KC di Dasbor (cakupan Binaan saya / Seluruh KC / per pembina, peringkat, tren, churn, peta panas sektor × kecamatan) · 2.13.0 (LENSA Suite 5D): menu nyala/mati + Perlu perhatian di Pusat Kendali
 var ID_HALAMAN = 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 var SIMPAN = { db: null, jenis: 'memori', tertunda: null, galat: '', terakhir: '', dimuat: 0, kunci: null, garam: null, setelahMuatUlang: null };
 function appKosong() { return { pengaturan: { sumber: '', dataPer: '' }, impor: [], sinkron: { url: '', kunci: '', idp: '', token: '', idKlien: '', akses: null, terakhirOk: 0, hash: {}, zaman: '', seq: 0, antre: [], gagal: [], galatAntre: [], terakhir: '', galat: '', sppg: null, urlSheet: '' } }; }
@@ -12424,7 +12441,7 @@ function blokMenu(a, j) {
 
 /* ================= 2.13 · Perlu perhatian (LENSA Suite 5D) ================= */
 /** Versi server yang dikirim bersama aplikasi LENSA ini (lebih lama = perlu dipasang). */
-var VERSI_SERVER_HARAPAN = { lensa: '1.40', monitor: '1.7.0', hub: '1.11.0', mytagihan: '2.6.3', sigap: '2.5.1' }; // 2.18: centang tagihan MyTagihan 2.6.3 → tanda surat (Hub 1.11) // 2.16: SIGAP 2.5.1 = unduh surat/BA tanpa galat openById
+var VERSI_SERVER_HARAPAN = { lensa: '1.41', monitor: '1.7.0', hub: '1.11.0', mytagihan: '2.6.3', sigap: '2.5.1' }; // 2.18: centang tagihan MyTagihan 2.6.3 → tanda surat (Hub 1.11) // 2.16: SIGAP 2.5.1 = unduh surat/BA tanpa galat openById
 function versiHarapan(k) { return k === 'monitor' ? 'Hub ' + VERSI_SERVER_HARAPAN.hub : VERSI_SERVER_HARAPAN[k] || ''; }
 function bandingVersi(a, b) {
   var x = String(a || '').match(/\d+/g) || [], y = String(b || '').match(/\d+/g) || [];
@@ -13459,7 +13476,7 @@ function umurTeks(u) { return u === 0 ? '-' : String(u); }
  *  Ditambah denda periode lalu yang masih tertinggal (diisi petugas di kartu PK).
  *  2.18 (30 Nov 2026): umur & denda dari kit/denda.js — iuran bulan M jatuh tempo tgl 15 bulan M+1; mulai tgl 16 bulan lalu
  *  ikut berdenda dan bulan sebelumnya naik satu pengali. r.berlaku = rincian berlaku s.d. (tgl 15 / akhir bulan). */
-function rincian(p) {
+function rincian(p, o) { // 2.21: o = { iuranBln(M), tkBln(M) } untuk Simulasi perubahan pekerja (iuran tiap bulan boleh berbeda)
   var M0 = idxBln(S.data.hariIni.slice(0, 7)), hari = +S.data.hariIni.slice(8, 10) || 0;
   var bp = p.blthPosting ? idxBln(p.blthPosting) : (p.bln ? M0 - p.bln : null);
   var dl = bulat2(p.dendaLalu);
@@ -13468,9 +13485,10 @@ function rincian(p) {
   var dendaOn = p.nonAsn !== 'Ya', rows = [];
   var t = { tagihan: 0, dibayar: 0, piutang: 0, denda: 0, dendaDibayar: 0, dendaPiutang: 0, jumlah: 0 };
   for (var M = adaBulan ? Math.max(bp + 1, M0 - 59) : M0 + 1; M <= M0; M++) {
-    var umur = KitDenda.umurIdx(M, M0, hari), tag = bulat2(p.iuran);
+    var umur = KitDenda.umurIdx(M, M0, hari), tag = bulat2(o && o.iuranBln ? o.iuranBln(M) : p.iuran);
     var den = dendaOn ? KitDenda.denda(tag, umur) : 0;
     var r = { periode: blnDariIdx(M), idx: M, umur: umur, tagihan: tag, dibayar: 0, piutang: tag, denda: den, dendaDibayar: 0, dendaPiutang: den, jumlah: bulat2(tag + den) };
+    if (o && o.tkBln) r.tk = o.tkBln(M);
     rows.push(r);
     t.tagihan += tag; t.piutang += tag; t.denda += den; t.dendaPiutang += den; t.jumlah += r.jumlah;
   }
@@ -13527,13 +13545,15 @@ function gambarRincian(p, r) {
   var kol = [['No', 'a', 44], ['Periode', 'b', 92], ['Umur', 'c', 52], ['Tagihan', 'd', 118], ['Dibayar', 'e', 84], ['Piutang', 'f=d-e', 118],
     ['Umur', 'g', 52], ['Tagihan', 'h=dxgx2%', 108], ['Dibayar', 'i', 84], ['Piutang', 'j=h-i', 100], ['Piutang Iuran dan Denda', 'k', 168]];
   var lebar = kol.reduce(function (s, k) { return s + k[2]; }, 0), kiri = 40, W = lebar + kiri * 2, bar = 30;
-  var H = 250 + (r.rows.length + 6 + (r.dendaLalu ? 1 : 0)) * bar + 120 + (r.dendaLalu ? 20 : 0), sk = 2;
+  var ketSim = r.simulasi ? (r.ket || []) : [];
+  var H = 250 + (r.rows.length + 6 + (r.dendaLalu ? 1 : 0)) * bar + 120 + (r.dendaLalu ? 20 : 0) + (r.simulasi ? 18 * ketSim.length + 4 : 0), sk = 2;
   var c = document.createElement('canvas'); c.width = W * sk; c.height = H * sk;
   var x = c.getContext('2d'); x.scale(sk, sk);
   x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = '#111'; x.strokeStyle = '#555'; x.lineWidth = 0.8;
   function teks(t, X, Y, rata, tebal, uk) { x.font = (tebal ? 'bold ' : '') + (uk || 13) + 'px Arial, sans-serif'; x.textAlign = rata || 'left'; x.fillText(t, X, Y); }
   teks('RINCIAN TAGIHAN', W / 2, 40, 'center', true, 16);
   teks('Periode : ' + r.periode, W / 2, 62, 'center', true, 14);
+  if (r.simulasi) { x.fillStyle = '#9A3412'; teks('SIMULASI SETELAH PERUBAHAN TENAGA KERJA', W / 2, 84, 'center', true, 12.5); x.fillStyle = '#111'; } // 2.21
   [['Kantor Cabang', S.data.kantor || ''], ['NPP/Divisi', p.npp + ' / ' + (p.div || '000')], ['Nama Perusahaan', p.namaResmi]].forEach(function (b, i) {
     teks(b[0], kiri, 104 + i * 22); teks(': ' + b[1], kiri + 140, 104 + i * 22);
   });
@@ -13578,13 +13598,23 @@ function gambarRincian(p, r) {
   y += 22;
   teks('*) Denda keterlambatan pembayaran iuran >12 bulan tetap dikenakan maksimal sebesar 12 bulan' + (r.dendaOn ? '; iuran bulan lalu jatuh tempo tanggal 15 dan berdenda mulai tanggal 16' : '; pemberi kerja non-badan usaha tidak dikenakan denda'), kiri, y, 'left', false, 12);
   if (r.dendaLalu) { y += 20; teks('**) Denda periode lalu: sisa denda dari pembayaran iuran sebelumnya yang belum dilunasi.', kiri, y, 'left', false, 12); }
-  teks('Keterangan : Perhitungan berdasarkan pembayaran iuran bulan sebelumnya. Perubahan iuran karena perubahan upah atau mutasi TK dihitung kemudian.' +
+  if (r.simulasi) { // 2.21: simulasi perubahan pekerja
+    teks('Keterangan : Simulasi iuran setelah perubahan tenaga kerja (belum tercatat di sistem); denda dihitung dari iuran setelah perubahan.' +
+      (r.berlaku ? ' Berlaku untuk pembayaran s.d. ' + tglIndo(r.berlaku) + '.' : ''), kiri, y + 20, 'left', false, 12);
+    ketSim.forEach(function (k, i) { teks('• ' + k, kiri + 14, y + 38 + i * 18, 'left', false, 12); });
+    y += 18 * ketSim.length + 4;
+  } else teks('Keterangan : Perhitungan berdasarkan pembayaran iuran bulan sebelumnya. Perubahan iuran karena perubahan upah atau mutasi TK dihitung kemudian.' +
     (r.berlaku ? ' Berlaku untuk pembayaran s.d. ' + tglIndo(r.berlaku) + '.' : ''), kiri, y + 20, 'left', false, 12);
   x.fillStyle = '#666';
   teks('Perkiraan disusun ' + (S.data.petugas || 'petugas pembina') + ' per ' + tglIndo(S.data.hariIni) + ' dengan LENSA PK; angka final mengikuti sistem BPJS Ketenagakerjaan.', kiri, y + 44, 'left', false, 11.5);
   return c.toDataURL('image/png');
 }
 function pasangGambar() {
+  Array.prototype.forEach.call(document.querySelectorAll('img[data-rincisim]'), function (img) { // 2.21: simulasi perubahan pekerja
+    var p = PK[img.getAttribute('data-rincisim')], rs = p && hitungSimTk(p, (S.simTk || {})[p.npp]);
+    if (rs) { try { img.src = gambarRincian(p, rs); } catch (x) { img.alt = 'Gambar gagal dibuat'; } }
+    if (rs && !SENTUH && !img.onclick) { img.style.cursor = 'pointer'; img.title = 'Klik untuk mengunduh gambar'; img.onclick = function () { aksiGambarImg('unduh', 'rincisim', p.npp); }; }
+  });
   Array.prototype.forEach.call(document.querySelectorAll('img[data-cicilan]'), function (img) { // 2.18: jadwal cicilan
     var p = PK[img.getAttribute('data-cicilan')], pn = S.panel[S.panel.length - 1], c = p && pn && pn.j === 'cicilan' ? hitungCicilan(p, pn) : null;
     if (c && c.ok) { try { img.src = gambarCicilan(p, c); } catch (x) { img.alt = 'Gambar gagal dibuat'; } }
@@ -15102,7 +15132,7 @@ function renderPanel() {
   if (!p) { lap.innerHTML = ''; document.body.style.overflow = ''; return; }
   document.body.style.overflow = 'hidden';
   var f = { pk: panelPk, grup: panelGrup, rincian: panelRincian, rinciangabung: panelRincianGabung, alamat: formAlamat, kontak: formKontak, catat: formCatat, jadwalform: formJadwal, jadwal: panelJadwal,
-    kelompok: formKelompok, geomanual: formGeoManual, info: formInfo, gantikel: formGantiKelompok, orang: panelOrang, formorang: formOrang, pilihorang: panelPilihOrang, antre: panelAntre, hubungi: panelHubungi, cicilan: panelCicilan, rekapwa: panelRekapWa, saringtagih: panelSaringTagih, cari: panelCari, surat: panelSurat, tandasurat: panelTandaSurat, migrasi: panelMigrasi, janji: panelJanji, saring: panelSaring, cocok: panelCocok, blast: panelBlast, dendalalu: formDendaLalu, tunggakan: panelTunggakan, tinjau: panelTinjau,
+    kelompok: formKelompok, geomanual: formGeoManual, info: formInfo, gantikel: formGantiKelompok, orang: panelOrang, formorang: formOrang, pilihorang: panelPilihOrang, antre: panelAntre, hubungi: panelHubungi, cicilan: panelCicilan, simtk: panelSimTk, rekapwa: panelRekapWa, saringtagih: panelSaringTagih, cari: panelCari, surat: panelSurat, tandasurat: panelTandaSurat, migrasi: panelMigrasi, janji: panelJanji, saring: panelSaring, cocok: panelCocok, blast: panelBlast, dendalalu: formDendaLalu, tunggakan: panelTunggakan, tinjau: panelTinjau,
     namagrup: formNamaGrup, gabunggrup: panelGabungGrup, pindahpk: panelPindahPk, bentukgrup: panelBentukGrup, grupbubar: panelGrupBubar, kartu360: panelKartu360, pilihpb: panelPilihPb, daftarpk: panelDaftarPk }[p.j];
   var h = f(p);
   var kunci = S.panel.length + ':' + p.j + (p.v || ''), lama = lap.querySelector('.panel'), sama = lama && lama.getAttribute('data-k') === kunci;
@@ -15246,7 +15276,8 @@ function tabTagihanPk(x) {
     out += '<div class="kecil">Total tagihan s.d. ' + e(r.periode) + '</div><div class="total-besar">Rp ' + ang(r.totalTagihan) + '</div>' +
       '<div class="kecil">' + (r.rows.length ? r.rows.length + ' bulan iuran Rp ' + ang(r.total.piutang) + (r.dendaOn ? ' + denda Rp ' + ang(r.total.dendaPiutang) : ' · tanpa denda (non-ASN)') : 'Iuran bulanan sudah terbayar') +
       (r.dendaLalu ? ' + denda periode lalu Rp ' + ang(r.dendaLalu) : '') + (r.ibr ? ' − IBR Rp ' + ang(r.ibr) : '') + '</div>' +
-      '<div class="baris-btn" style="margin-top:10px"><button class="btn utama" data-a="rincian">Rincian tabel</button>' + (tombolCicilan(x, r) ? '<button class="btn" data-a="bukacicilan" data-v="' + e(x.npp) + '">Simulasi cicilan</button>' : '') + '</div>';
+      '<div class="baris-btn" style="margin-top:10px"><button class="btn utama" data-a="rincian">Rincian tabel</button>' + (tombolCicilan(x, r) ? '<button class="btn" data-a="bukacicilan" data-v="' + e(x.npp) + '">Simulasi cicilan</button>' : '') + '</div>' +
+      tombolSimTk(x, r); // 2.21
     var kt = (x.kontak || []).filter(function (c) { return c.wa; });
     out += kt.length ? '<div class="kecil" style="margin-top:12px">Kirim rincian ke</div>' + kt.map(function (k) {
       return '<div class="kontak-baris"><div class="tengah"><b>' + e(k.nama) + '</b><div class="kecil">' + e(k.jabatan || k.peran || '') + '</div></div><a class="btn wa"' + attrWa([x.npp], k, 'WA rincian tagihan', true) +
@@ -15318,7 +15349,7 @@ function panelRincian(p) {
     (r.iuranKosong ? '<div class="peringatan" style="margin:10px 0 0">Iuran terakhir belum ada di laporan ITW/ITB, jadi nilainya nol.</div>' : '') +
     (r.terpotong ? '<div class="kecil">Ditampilkan 60 bulan terakhir.</div>' : '') + '</div>';
   out += '<div class="kartu">' + tabelRincian(r) + '<p class="kecil" style="margin-bottom:0">Umur = bulan keterlambatan; denda 2% × umur, maks. 12 bulan' + (r.dendaOn ? '; iuran bulan lalu jatuh tempo tgl 15 dan berdenda mulai tgl 16' : '; PK non-ASN tidak dikenakan denda') +
-    '. Dihitung dari iuran bulan terakhir (Rp ' + ang(x.iuran) + '). <b>Berlaku untuk pembayaran s.d. ' + e(tglIndo(r.berlaku)) + '.</b></p>' + tombolCicilan(x, r) + '</div>';
+    '. Dihitung dari iuran bulan terakhir (Rp ' + ang(x.iuran) + '). <b>Berlaku untuk pembayaran s.d. ' + e(tglIndo(r.berlaku)) + '.</b></p>' + tombolCicilan(x, r) + tombolSimTk(x, r) + '</div>';
   out += '<div class="kartu"><div class="sec"><h3>Format rincian (gambar)</h3></div><img class="gambar-rinci" data-rinci="' + e(x.npp) + '" alt="Rincian tagihan">' +
     tombolGambar(x.npp) + '</div>';
   if (kt.length > 1) out += '<div class="kartu"><label class="f" for="rkontak" style="margin-top:0">Kirim ke</label><select class="inp" id="rkontak" data-a="rkontak">' +
@@ -15336,15 +15367,17 @@ function tombolCicilan(x, r) {
   return '<button class="btn tipis" style="width:100%;margin-top:10px" data-a="bukacicilan" data-v="' + e(x.npp) + '">' + IKON.jadwal + ' Simulasi cicilan tunggakan</button>';
 }
 function hitungCicilan(x, p) {
-  var r = rincian(x);
+  var rs = p.sim ? simAktif(x) : null, r = rs || rincian(x); // 2.21: iuran per bulan dari Simulasi perubahan pekerja
   if (!r || !r.rows.length) return { ok: false, galat: 'Tidak ada tunggakan iuran.' };
-  return KitDenda.cicilan({ hariIni: S.data.hariIni, mulaiIdx: r.mulaiIdx, iuran: x.iuran, dendaOn: r.dendaOn, dendaLalu: r.dendaLalu, ibr: r.ibr,
+  var c = KitDenda.cicilan({ hariIni: S.data.hariIni, mulaiIdx: r.mulaiIdx, iuran: rs ? rs.iuranAkhir : x.iuran, iuranPer: rs ? rs.iuranPer : null, dendaOn: r.dendaOn, dendaLalu: r.dendaLalu, ibr: r.ibr,
     cara: p.cara, kali: p.kali, nominal: p.nominal, mulai: p.mulai });
+  if (rs) c.sim = rs;
+  return c;
 }
 function subjekCicilan(x) { return { nama: x.namaResmi, npp: x.npp, div: x.div, kode: kodeIuran(x) }; }
 function pesanCicilan(k, x, c) {
   return pesanKunci('cicilan', k, { jadwal_cicilan: KR.teksCicilan(subjekCicilan(x), c, tandaDaftar()), jumlah_cicilan: c.jadwal.length + ' kali',
-    catatan_rincian: KR.catatanRincian(!c.dendaOn), ada_kode: !!kodeIuran(x), nama_subjek: x.namaResmi, npp: x.npp, kode_iuran: kodeIuran(x),
+    catatan_rincian: c.sim ? catatanSimTk(c.sim, true) : KR.catatanRincian(!c.dendaOn), ada_kode: !!kodeIuran(x), nama_subjek: x.namaResmi, npp: x.npp, kode_iuran: kodeIuran(x),
     total: 'Rp ' + ang(c.total.jumlah) });
 }
 function tglBatas(s) { var d = tglObj(s); return d ? d.getDate() + ' ' + BULAN[d.getMonth()].slice(0, 3) + ' ' + d.getFullYear() : ''; }
@@ -15364,7 +15397,8 @@ function tabelCicilan(c) {
     (c.total.dendaLalu ? ' + denda periode lalu ' + angRingkas(c.total.dendaLalu) : '') + (c.total.ibr ? ' − IBR ' + angRingkas(c.total.ibr) : '') + '</div></div></div>';
 }
 function panelCicilan(p) {
-  var x = PK[p.v], r = x && rincian(x);
+  var x = PK[p.v], rs = x && simAktif(x), r = x && (p.sim && rs ? rs : rincian(x));
+  if (p.sim && !rs) p.sim = false;
   if (!x || !r || !r.rows.length) return { judul: 'Simulasi cicilan', sub: x ? x.nama : '', isi: '<div class="kartu kosong">Tidak ada tunggakan iuran untuk dicicil.</div>' };
   if (!p.cara) p.cara = 'kali';
   if (!p.kali) p.kali = 3;
@@ -15375,9 +15409,12 @@ function panelCicilan(p) {
   var seg = function (aksi, nilaiP, opsi) {
     return '<div class="seg-piut">' + opsi.map(function (o) { return '<button class="' + (nilaiP === o[0] ? 'on' : '') + '" data-a="' + aksi + '" data-v="' + o[0] + '">' + e(o[1]) + '</button>'; }).join('') + '</div>';
   };
-  var out = '<div class="kartu"><div class="kecil">Tunggakan bila dilunasi s.d. ' + e(tglIndo(r.berlaku)) + '</div><div class="total-besar">Rp ' + ang(r.totalTagihan) + '</div>' +
-    '<div class="kecil">' + r.rows.length + ' bulan iuran (' + e(b0.periode) + ' s.d. ' + e(b1.periode) + ') × Rp ' + ang(x.iuran) + (r.dendaOn ? ' + denda Rp ' + ang(r.total.dendaPiutang) : ' · tanpa denda (non-ASN)') +
+  var out = (rs ? '<div class="kartu"><div class="kecil" style="margin-bottom:6px">Iuran yang dicicil</div><div class="seg-piut"><button class="' + (p.sim ? '' : 'on') + '" data-a="csim" data-v="">Dari laporan</button>' +
+    '<button class="' + (p.sim ? 'on' : '') + '" data-a="csim" data-v="1">Setelah perubahan pekerja</button></div></div>' : '') + // 2.21
+    '<div class="kartu"><div class="kecil">Tunggakan bila dilunasi s.d. ' + e(tglIndo(r.berlaku)) + (p.sim ? ' · simulasi perubahan pekerja' : '') + '</div><div class="total-besar">Rp ' + ang(r.totalTagihan) + '</div>' +
+    '<div class="kecil">' + r.rows.length + ' bulan iuran (' + e(b0.periode) + ' s.d. ' + e(b1.periode) + ')' + (p.sim ? ' Rp ' + ang(r.total.piutang) : ' × Rp ' + ang(x.iuran)) + (r.dendaOn ? ' + denda Rp ' + ang(r.total.dendaPiutang) : ' · tanpa denda (non-ASN)') +
     (r.dendaLalu ? ' + denda periode lalu Rp ' + ang(r.dendaLalu) : '') + (r.ibr ? ' − IBR Rp ' + ang(r.ibr) : '') + '</div></div>';
+  if (!rs) out += '<button class="btn tipis" style="width:100%;margin:-2px 0 10px" data-a="bukasimtk" data-v="' + e(x.npp) + '">' + IKON.grup + ' Pekerja berubah? Simulasikan dulu</button>'; // 2.21
   out += '<div class="kartu"><div class="sec"><h3>Cara mencicil</h3></div>' + seg('ccara', p.cara, [['kali', 'Berapa kali'], ['nominal', 'Sanggup per bulan']]) +
     (p.cara === 'kali'
       ? '<label class="f" for="ckali" style="margin-top:4px">Jumlah cicilan</label><select class="inp" id="ckali" data-a="ckali">' +
@@ -15393,7 +15430,7 @@ function panelCicilan(p) {
     out += '<div class="kartu"><div class="sec"><h3>Jadwal ' + c.jadwal.length + ' kali cicilan</h3></div>' + tabelCicilan(c) +
       '<p class="kecil" style="margin-bottom:0">Lunas s.d. <b>' + e(akhir) + '</b> setelah cicilan ke-' + c.jadwal.length + '. ' +
       (c.dendaOn ? 'Total denda Rp ' + ang(c.total.denda) + (c.tambahDenda ? ' — <b>bertambah Rp ' + ang(c.tambahDenda) + '</b> dibanding dilunasi sekarang (Rp ' + ang(c.dendaLunas) + ').' : ' — sama dengan bila dilunasi sekarang.') : 'PK non-ASN: tanpa denda.') +
-      ' Perkiraan dari iuran terakhir; angka final mengikuti sistem.</p></div>';
+      (p.sim ? ' Perkiraan dari iuran setelah perubahan pekerja (simulasi); iuran bulan berikutnya Rp ' + ang(rs.iuranAkhir) + '; angka final mengikuti sistem.' : ' Perkiraan dari iuran terakhir; angka final mengikuti sistem.') + '</p></div>';
     out += '<div class="kartu"><div class="sec"><h3>Format jadwal (gambar)</h3></div><img class="gambar-rinci" data-cicilan="' + e(x.npp) + '" alt="Jadwal cicilan">' +
       '<div class="baris-btn" style="margin-top:8px;flex-wrap:wrap"><button class="btn" data-a="unduhcicilan" data-v="' + e(x.npp) + '">' + IKON.unduh + ' Unduh gambar</button>' +
       (!SENTUH && window.ClipboardItem && navigator.clipboard && navigator.clipboard.write ? '<button class="btn" data-a="salincicilan" data-v="' + e(x.npp) + '">' + IKON.salin + ' Salin gambar</button>' : '') + '</div></div>';
@@ -15404,6 +15441,239 @@ function panelCicilan(p) {
     bawah: c.ok ? '<button class="btn" data-a="bagicicilan" data-v="' + e(x.npp) + '">Bagikan gambar</button>' +
       (url ? '<a class="btn wa"' + attrWa([x.npp], k, 'WA rencana cicilan', true) + ' href="' + e(url) + '" target="_blank" rel="noopener">' + IKON.wa + ' Kirim teks WA</a>' : '<button class="btn" disabled>Belum ada nomor WA</button>') : '' };
 }
+/* ---------- 2.21 (3 Des 2026): Simulasi tunggakan bila pekerja berubah ----------
+   Keputusan Hafidz 3 Des 2026: PK menunggak lalu mengonfirmasi pengurangan/penambahan pekerja. Diisi per perubahan
+   (iuran berubah mulai bulan …, berkurang/bertambah, jumlah orang, JUMLAH upah semua orang itu — upah tiap orang bisa berbeda),
+   atau iuran final per bulan diketik langsung (+ salin ke bulan-bulan berikutnya). Denda tiap bulan = 2% × umur × iuran final
+   bulan itu. Simulasi + kirim saja (tidak disimpan; hilang bila aplikasi ditutup); bisa lanjut ke Simulasi cicilan.
+   Tarif Penerima Upah dari upah: JKK (rate PK) + JKM 0,30% + JHT 5,70% (3P/4P) + JP 3% (4P); dasar JP maks. batas upah JP
+   per orang (berlaku mulai iuran Maret tiap tahun). JKP tidak dibayar pemberi kerja (rekomposisi), jadi tidak ditambahkan. */
+var BATAS_UPAH_JP = [['2021-03', 8754600], ['2022-03', 9077600], ['2023-03', 9559600], ['2024-03', 10042300], ['2025-03', 10547400], ['2026-03', 11086300]];
+var RATE_JKK = [0.24, 0.54, 0.89, 1.27, 1.74];
+function batasUpahJp(M) { var b = BATAS_UPAH_JP[0][1]; BATAS_UPAH_JP.forEach(function (x) { if (idxBln(x[0]) <= M) b = x[1]; }); return b; }
+function blnSim(M) { return BULAN[M % 12].slice(0, 3) + ' ' + Math.floor(M / 12); }
+function persen2(v) { return (Math.round(v * 100) / 100).toFixed(2).replace('.', ',') + '%'; }
+function rateJkkPk(x) { var v = +(x && x.rateJkk); if (!(v > 0)) return null; if (v < 0.1) v *= 100; return Math.round(v * 100) / 100; }
+function programPk(x) { var m = String((x && x.program) || '').toUpperCase().match(/([234])\s*P/); return m ? m[1] + 'P' : ''; }
+/** Tarif (% dari upah) menurut program & rate JKK pilihan; null bila belum lengkap. */
+function tarifSim(s) {
+  if (!s || !/^[234]P$/.test(s.prog || '') || !(+s.jkk > 0)) return null;
+  var t = { prog: s.prog, jkk: +s.jkk, jkm: 0.3, jht: s.prog === '2P' ? 0 : 5.7, jp: s.prog === '4P' ? 3 : 0 };
+  t.total = Math.round((t.jkk + t.jkm + t.jht + t.jp) * 100) / 100;
+  return t;
+}
+/** Iuran sebulan dari jumlah upah sekelompok pekerja (dasar JP dibatasi orang × batas upah JP bulan itu);
+ *  tiap komponen dibulatkan ke rupiah (seperti MyTagihan; sistem membulatkan per orang — selisih beberapa rupiah mungkin). */
+function iuranDariUpah(upah, orang, M, t) {
+  var u = +upah || 0, dasarJp = Math.min(u, Math.max(1, +orang || 1) * batasUpahJp(M));
+  return Math.round(u * t.jkk / 100) + Math.round(u * t.jkm / 100) + Math.round(u * t.jht / 100) + Math.round(dasarJp * t.jp / 100);
+}
+function simBaru(x, r0) { return { cara: 'tk', prog: programPk(x), jkk: rateJkkPk(x), ubah: [{ mulai: r0.rows[0].idx, arah: '-', orang: 0, upah: 0 }], iuran: {} }; }
+/** Isian simulasi per PK (hanya di memori; hilang bila aplikasi ditutup). */
+function simTk(x) {
+  var r0 = x && rincian(x);
+  if (!r0 || !r0.rows.length) return null;
+  S.simTk = S.simTk || {};
+  return S.simTk[x.npp] || (S.simTk[x.npp] = simBaru(x, r0));
+}
+function ubahLengkap(u) { return +u.orang > 0 && +u.upah > 0; }
+/** Rincian setelah perubahan pekerja: sama dengan rincian(), iuran & TK per bulan dari isian. */
+function hitungSimTk(x, s) {
+  var r0 = x && rincian(x);
+  if (!r0 || !r0.rows.length || !s) return null;
+  var t = tarifSim(s), base = bulat2(x.iuran), tk0 = +x.tk || 0, minus = false, tkMinus = false;
+  var pakai = s.cara === 'tk' && t ? (s.ubah || []).filter(ubahLengkap) : [];
+  function iuranBln(M) {
+    if (s.cara === 'iuran') { var v = s.iuran[M]; return v !== undefined && v !== null && v !== '' && isFinite(+v) ? Math.max(0, bulat2(v)) : base; }
+    var i = base;
+    pakai.forEach(function (u) { if (+u.mulai <= M) i += (u.arah === '+' ? 1 : -1) * iuranDariUpah(u.upah, u.orang, M, t); });
+    i = bulat2(i);
+    if (i < 0) { minus = true; i = 0; }
+    return i;
+  }
+  function tkBln(M) {
+    if (s.cara !== 'tk' || !tk0) return null;
+    var n = tk0;
+    pakai.forEach(function (u) { if (+u.mulai <= M) n += (u.arah === '+' ? 1 : -1) * Math.round(+u.orang); });
+    if (n < 0) { tkMinus = true; n = 0; }
+    return n;
+  }
+  var r = rincian(x, { iuranBln: iuranBln, tkBln: tkBln });
+  r.simulasi = true; r.lama = r0; r.cara = s.cara; r.tarif = t; r.minus = minus; r.tkMinus = tkMinus; r.iuranPer = {};
+  r.rows.forEach(function (b) { r.iuranPer[b.idx] = b.tagihan; b.beda = Math.abs(b.tagihan - base) > 0.004; });
+  r.iuranAkhir = r.rows[r.rows.length - 1].tagihan;
+  r.ada = r.rows.some(function (b) { return b.beda; });
+  r.selisih = bulat2(r.totalTagihan - r0.totalTagihan);
+  r.ket = [];
+  if (s.cara === 'tk') pakai.forEach(function (u) {
+    r.ket.push('mulai iuran ' + blnSim(+u.mulai) + ': ' + (u.arah === '+' ? 'bertambah ' : 'berkurang ') + Math.round(+u.orang) + ' TK, jumlah upah Rp ' + angRingkas(u.upah) +
+      ' → iuran ' + (u.arah === '+' ? '+' : '−') + ' Rp ' + angRingkas(iuranDariUpah(u.upah, u.orang, +u.mulai, t)) + '/bulan');
+  });
+  else { // rentang bulan berturut-turut dengan iuran sama yang berbeda dari laporan
+    var a = null;
+    r.rows.concat([{ idx: -1 }]).forEach(function (b) {
+      if (a && (b.idx !== a.akhir + 1 || b.tagihan !== a.nilai || !b.beda)) { r.ket.push(blnDariIdx(a.awal) + (a.akhir > a.awal ? ' s.d. ' + blnDariIdx(a.akhir) : '') + ': iuran Rp ' + angRingkas(a.nilai)); a = null; }
+      if (b.idx >= 0 && b.beda && !a) a = { awal: b.idx, akhir: b.idx, nilai: b.tagihan };
+      else if (a && b.idx === a.akhir + 1 && b.tagihan === a.nilai) a.akhir = b.idx;
+    });
+  }
+  if (r.ada) r.ket.push('iuran laporan sebelumnya Rp ' + angRingkas(base) + '/bulan' + (tk0 ? ' (' + tk0 + ' TK)' : ''));
+  return r;
+}
+/** Hasil simulasi yang benar-benar mengubah iuran (dipakai Simulasi cicilan). */
+function simAktif(x) { var s = x && (S.simTk || {})[x.npp], rs = s && hitungSimTk(x, s); return rs && rs.ada ? rs : null; }
+function catatanSimTk(rs, cicil) {
+  var k = rs.ket.filter(function (t) { return !/^iuran laporan sebelumnya/.test(t); });
+  return 'ℹ️ Simulasi setelah perubahan tenaga kerja (belum tercatat di sistem): ' + k.join('; ') + '. ' +
+    (rs.dendaOn ? 'Denda 2% per bulan keterlambatan dihitung dari iuran setelah perubahan (maks. 12 bulan). ' : 'Pemberi kerja non-badan usaha tidak dikenakan denda. ') +
+    'Angka final mengikuti sistem setelah perubahan dilaporkan.' + (!cicil && rs.berlaku ? ' Rincian ini berlaku untuk pembayaran s.d. ' + tglIndo(rs.berlaku) + '.' : '');
+}
+function pesanSimTk(k, x, rs) { var v = nilaiTagihan([{ p: x, r: rs }]); v.catatan_rincian = catatanSimTk(rs); return pesanKunci('rincian', k, v); }
+function tombolSimTk(x, r) {
+  if (!r || !r.rows || !r.rows.length) return '';
+  var rs = simAktif(x);
+  return '<button class="btn tipis" style="width:100%;margin-top:10px" data-a="bukasimtk" data-v="' + e(x.npp) + '">' + IKON.grup + ' Simulasi perubahan pekerja' +
+    (rs ? ' · Rp ' + ang(rs.totalTagihan) : '') + '</button>';
+}
+function inpRp(n) { return +n > 0 ? e(angRingkas(n)) : ''; }
+function opsiBulanSim(r0, pilih) {
+  return r0.rows.map(function (b) { return '<option value="' + b.idx + '"' + (+pilih === b.idx ? ' selected' : '') + '>' + e(BULAN[b.idx % 12] + ' ' + Math.floor(b.idx / 12)) + '</option>'; }).join('');
+}
+function ketUbahSim(x, s, u, r0) {
+  var t = tarifSim(s);
+  if (!ubahLengkap(u)) return '<span class="kecil">Isi jumlah orang dan jumlah upah.</span>';
+  if (!t) return '<span class="kecil">Pilih program & rate JKK di atas.</span>';
+  var d = iuranDariUpah(u.upah, u.orang, Math.max(+u.mulai, r0.rows[0].idx), t);
+  return '<b>' + (u.arah === '+' ? 'Iuran bertambah' : 'Iuran berkurang') + ' Rp ' + ang(d) + '/bulan</b> <span class="kecil">(' + persen2(t.total) + ' dari upah' +
+    (t.jp && +u.upah > +u.orang * batasUpahJp(+u.mulai) ? '; JP dari upah maks. Rp ' + angRingkas(batasUpahJp(+u.mulai)) + '/orang' : '') + ')</span>';
+}
+function isiSimTk(x, s, r0) {
+  var t = tarifSim(s), out = '';
+  if (s.cara === 'tk') {
+    var opsiJkk = RATE_JKK.slice();
+    if (s.jkk && opsiJkk.indexOf(+s.jkk) < 0) opsiJkk.push(+s.jkk);
+    out += '<div class="kartu"><div class="sec"><h3>Tarif iuran PK</h3></div><div class="sim-dua">' +
+      '<div><label class="f" for="simprog" style="margin-top:0">Program</label><select class="inp" id="simprog" data-sim="prog"><option value="">Pilih…</option>' +
+      ['2P', '3P', '4P'].map(function (v) { return '<option value="' + v + '"' + (s.prog === v ? ' selected' : '') + '>' + v + (v === '2P' ? ' (JKK, JKM)' : v === '3P' ? ' (+ JHT)' : ' (+ JHT, JP)') + '</option>'; }).join('') + '</select></div>' +
+      '<div><label class="f" for="simjkk" style="margin-top:0">Rate JKK</label><select class="inp" id="simjkk" data-sim="jkk"><option value="">Pilih…</option>' +
+      opsiJkk.map(function (v) { return '<option value="' + v + '"' + (+s.jkk === v ? ' selected' : '') + '>' + persen2(v) + '</option>'; }).join('') + '</select></div></div>' +
+      '<p class="kecil" style="margin:8px 0 0">' + (t ? 'JKK ' + persen2(t.jkk) + ' + JKM ' + persen2(t.jkm) + (t.jht ? ' + JHT ' + persen2(t.jht) : '') + (t.jp ? ' + JP ' + persen2(t.jp) : '') + ' = <b>' + persen2(t.total) + ' dari upah</b>' +
+        (t.jp ? '. Dasar JP maks. Rp ' + angRingkas(batasUpahJp(r0.rows[r0.rows.length - 1].idx)) + ' per orang.' : '.') : 'Pilih program dan rate JKK sesuai data PK.') +
+      (!programPk(x) || !rateJkkPk(x) ? ' <span style="color:var(--kuning)">' + (!programPk(x) && !rateJkkPk(x) ? 'Program & rate JKK' : !programPk(x) ? 'Program' : 'Rate JKK') + ' belum ada di data PK (impor Monitoring / Data Badan Usaha).</span>' : '') + '</p></div>';
+    out += '<div class="kartu"><div class="sec"><h3>Perubahan pekerja</h3></div>' + s.ubah.map(function (u, i) {
+      return '<div class="sim-ubah"><div class="sim-ubah-atas"><b>Perubahan ' + (i + 1) + '</b>' + (s.ubah.length > 1 ? '<button class="btn tipis" data-a="simhapus" data-v="' + i + '">Hapus</button>' : '') + '</div>' +
+        '<label class="f" for="simmulai' + i + '" style="margin-top:4px">Iuran berubah mulai bulan</label><select class="inp" id="simmulai' + i + '" data-sim="mulai" data-i="' + i + '">' + opsiBulanSim(r0, u.mulai) + '</select>' +
+        '<div class="seg-piut" style="margin-top:8px"><button class="' + (u.arah === '-' ? 'on' : '') + '" data-a="simarah" data-v="' + i + '~~-">Berkurang</button><button class="' + (u.arah === '+' ? 'on' : '') + '" data-a="simarah" data-v="' + i + '~~+">Bertambah</button></div>' +
+        '<div class="sim-dua sim-orang"><div><label class="f" for="simorang' + i + '">Jumlah orang</label><input class="inp" id="simorang' + i + '" data-sim="orang" data-i="' + i + '" inputmode="numeric" autocomplete="off" placeholder="mis. 3" value="' + (+u.orang > 0 ? Math.round(u.orang) : '') + '"></div>' +
+        '<div><label class="f" for="simupah' + i + '">Jumlah upah semua orang itu (Rp)</label><input class="inp" id="simupah' + i + '" data-sim="upah" data-i="' + i + '" inputmode="decimal" autocomplete="off" placeholder="mis. 7.500.000" value="' + inpRp(u.upah) + '"></div></div>' +
+        '<div class="sim-ket" id="simket' + i + '">' + ketUbahSim(x, s, u, r0) + '</div></div>';
+    }).join('') + '<button class="btn tipis" style="width:100%;margin-top:8px" data-a="simtambah">' + IKON.tambah + ' Tambah perubahan</button>' +
+      '<p class="kecil" style="margin:8px 0 0">Bulan sebelum perubahan memakai iuran laporan Rp ' + ang(x.iuran) + (x.tk ? ' (' + x.tk + ' TK)' : '') + '. Perubahan berlaku untuk bulan itu dan bulan-bulan sesudahnya.</p></div>';
+  } else {
+    out += '<div class="kartu"><div class="sec"><h3>Iuran final per bulan</h3></div><div class="sim-bulan">' + r0.rows.map(function (b, i) {
+      var v = s.iuran[b.idx];
+      return '<div class="sim-bln"><span class="sim-per">' + e(b.periode) + '</span><input class="inp" id="simiur' + b.idx + '" data-sim="iuran" data-m="' + b.idx + '" inputmode="decimal" autocomplete="off" aria-label="Iuran ' + e(b.periode) + '" placeholder="' +
+        e(angRingkas(x.iuran)) + '" value="' + (v !== undefined && v !== null && v !== '' ? e(angRingkas(v)) : '') + '">' +
+        (i < r0.rows.length - 1 ? '<button class="btn tipis" data-a="simsalin" data-v="' + b.idx + '" title="Salin iuran ini ke bulan-bulan berikutnya">Salin ↓</button>' : '<span class="sim-salin-kosong"></span>') + '</div>';
+    }).join('') + '</div><p class="kecil" style="margin:8px 0 0">Kosong = iuran laporan Rp ' + ang(x.iuran) + '. <b>Salin ↓</b> menyalin iuran bulan itu ke semua bulan sesudahnya.</p>' +
+      '<button class="btn tipis" style="width:100%;margin-top:8px" data-a="simkosong">Kembalikan semua ke iuran laporan</button></div>';
+  }
+  return out;
+}
+/** Tabel ringkas (4 kolom, rupiah tanpa ",00") agar muat di HP 390 px; umur & TK di bawah periode. */
+function tabelSimTk(rs) {
+  return '<div class="tbl-wrap"><table class="rinci sim-tbl"><thead><tr><th>Periode</th><th>Iuran</th><th>Denda</th><th>Jumlah</th></tr></thead><tbody>' +
+    rs.rows.map(function (x) {
+      var sub = '<span class="sim-tk">umur ' + umurTeks(x.umur) + '</span>' + (x.tk !== undefined && x.tk !== null ? '<span class="sim-tk">' + x.tk + ' TK</span>' : '');
+      return '<tr' + (x.beda ? ' class="beda"' : '') + '><td>' + x.periode + sub + '</td><td>' + angRingkas(x.tagihan) + '</td><td>' + angRingkas(x.denda) + '</td><td>' + angRingkas(x.jumlah) + '</td></tr>';
+    }).join('') +
+    '<tr class="tot"><td>Total</td><td>' + angRingkas(rs.total.piutang) + '</td><td>' + angRingkas(rs.total.dendaPiutang) + '</td><td>' + angRingkas(rs.total.jumlah) + '</td></tr>' +
+    (rs.dendaLalu ? '<tr><td colspan="3">' + e(labelDendaLalu(rs)) + '</td><td>' + angRingkas(rs.dendaLalu) + '</td></tr>' : '') +
+    (rs.ibr ? '<tr><td colspan="3">Sisa iuran belum rinci (IBR)</td><td>− ' + angRingkas(rs.ibr) + '</td></tr>' : '') +
+    '<tr class="tot"><td colspan="3">Total tagihan</td><td>' + angRingkas(rs.totalTagihan) + '</td></tr></tbody></table></div>';
+}
+function hasilSimTk(x, rs) {
+  if (!rs.ada) return '<div class="kartu kosong">' + (rs.cara === 'tk' ? (rs.tarif ? 'Isi perubahan pekerja (jumlah orang dan jumlah upah) untuk melihat tunggakan baru.' : 'Pilih program dan rate JKK, lalu isi perubahan pekerja.') :
+    'Ketik iuran final pada bulan yang berubah.') + '<br>Tunggakan menurut laporan: <b>Rp ' + ang(rs.lama.totalTagihan) + '</b></div>';
+  var naik = rs.selisih > 0;
+  var out = '<div class="kartu"><div class="kecil">Tunggakan setelah perubahan · bila dilunasi s.d. ' + e(tglIndo(rs.berlaku)) + '</div><div class="total-besar">Rp ' + ang(rs.totalTagihan) + '</div>' +
+    '<div class="kecil">Menurut laporan Rp ' + ang(rs.lama.totalTagihan) + ' · <b style="color:var(--' + (naik ? 'merah' : 'hijau') + ')">' + (rs.selisih ? (naik ? 'bertambah' : 'berkurang') + ' Rp ' + ang(Math.abs(rs.selisih)) : 'sama') + '</b>' +
+    (rs.dendaOn ? ' · denda Rp ' + ang(rs.total.dendaPiutang) + ' (sebelumnya Rp ' + ang(rs.lama.total.dendaPiutang) + ')' : ' · tanpa denda (non-ASN)') + '</div>' +
+    (rs.minus ? '<div class="peringatan" style="margin:10px 0 0">Ada bulan yang iurannya menjadi minus (dihitung Rp 0). Periksa jumlah upah pekerja yang berkurang.</div>' : '') +
+    (rs.tkMinus ? '<div class="peringatan" style="margin:10px 0 0">Jumlah TK menjadi kurang dari nol. Periksa jumlah orang yang berkurang.</div>' : '') + '</div>';
+  out += '<div class="kartu">' + tabelSimTk(rs) + '<p class="kecil" style="margin-bottom:0">Baris berwarna = iuran berubah. Denda = 2% × umur × iuran setelah perubahan, maks. 12 bulan' +
+    (rs.dendaOn ? '; iuran bulan lalu jatuh tempo tgl 15 dan berdenda mulai tgl 16' : '') + '. Iuran bulan berikutnya Rp ' + ang(rs.iuranAkhir) + '.</p></div>';
+  out += '<div class="kartu"><div class="sec"><h3>Format rincian (gambar)</h3></div><img class="gambar-rinci" data-rincisim="' + e(x.npp) + '" alt="Simulasi rincian tagihan">' +
+    '<div class="baris-btn" style="margin-top:8px;flex-wrap:wrap"><button class="btn" data-a="unduhsim" data-v="' + e(x.npp) + '">' + IKON.unduh + ' Unduh gambar</button>' +
+    (!SENTUH && window.ClipboardItem && navigator.clipboard && navigator.clipboard.write ? '<button class="btn" data-a="salinsim" data-v="' + e(x.npp) + '">' + IKON.salin + ' Salin gambar</button>' : '') +
+    (SENTUH ? '<button class="btn" data-a="bagisim" data-v="' + e(x.npp) + '">Bagikan gambar</button>' : '') + '</div></div>';
+  return out;
+}
+function urlWaSim(p, x, rs) {
+  var kt = (x.kontak || []).filter(function (k) { return k.wa; }), pilih = p.kontak !== undefined ? p.kontak : (kt[0] ? kt[0].id : '');
+  var k = kt.filter(function (c) { return c.id === pilih; })[0];
+  return { kt: kt, pilih: pilih, k: k, url: k && rs && rs.ada ? urlWa(k.wa, pesanSimTk(k, x, rs)) : '' };
+}
+function bawahSimTk(p, x, rs) {
+  var w = urlWaSim(p, x, rs), bisaCicil = rs && rs.ada && rs.rows.length >= 2;
+  return '<button class="btn" data-a="simcicilan" data-v="' + e(x.npp) + '"' + (bisaCicil ? '' : ' disabled') + '>' + IKON.jadwal + ' Simulasi cicilan</button>' +
+    (w.url ? '<a class="btn wa" id="simwa"' + attrWa([x.npp], w.k, 'WA simulasi perubahan pekerja', true) + ' href="' + e(w.url) + '" target="_blank" rel="noopener">' + IKON.wa + ' Kirim teks WA</a>'
+      : '<button class="btn" id="simwa" disabled>' + (w.kt.length ? 'Kirim teks WA' : 'Belum ada nomor WA') + '</button>');
+}
+function panelSimTk(p) {
+  var x = PK[p.v], r0 = x && rincian(x);
+  if (!x || !r0 || !r0.rows.length) return { judul: 'Simulasi perubahan pekerja', sub: x ? x.nama : '', isi: '<div class="kartu kosong">Tidak ada tunggakan iuran untuk disimulasikan.</div>' };
+  var s = simTk(x), rs = hitungSimTk(x, s);
+  var out = '<div class="kartu"><div class="kecil">Menurut laporan · s.d. ' + e(r0.periode) + '</div><div class="total-besar" style="font-size:20px">Rp ' + ang(r0.totalTagihan) + '</div>' +
+    '<div class="kecil">' + r0.rows.length + ' bulan × iuran Rp ' + ang(x.iuran) + (x.tk ? ' (' + x.tk + ' TK)' : '') + (r0.dendaOn ? ' + denda Rp ' + ang(r0.total.dendaPiutang) : ' · tanpa denda (non-ASN)') +
+    (r0.dendaLalu ? ' + denda periode lalu Rp ' + ang(r0.dendaLalu) : '') + (r0.ibr ? ' − IBR Rp ' + ang(r0.ibr) : '') + '</div>' +
+    '<div class="kecil" style="margin:10px 0 6px">Cara mengisi</div><div class="seg-piut"><button class="' + (s.cara === 'tk' ? 'on' : '') + '" data-a="simcara" data-v="tk">Perubahan pekerja</button>' +
+    '<button class="' + (s.cara === 'iuran' ? 'on' : '') + '" data-a="simcara" data-v="iuran">Iuran per bulan</button></div></div>';
+  out += isiSimTk(x, s, r0) + '<div id="simhasil">' + hasilSimTk(x, rs) + '</div>';
+  var w = urlWaSim(p, x, rs);
+  if (w.kt.length > 1) out += '<div class="kartu"><label class="f" for="rkontak" style="margin-top:0">Kirim ke</label><select class="inp" id="rkontak" data-a="rkontak">' +
+    w.kt.map(function (z) { return '<option value="' + e(z.id) + '"' + (z.id === w.pilih ? ' selected' : '') + '>' + e(z.nama + ' · ' + z.hp) + '</option>'; }).join('') + '</select></div>';
+  out += '<p class="kecil" style="margin:4px 4px 0">Simulasi tidak disimpan ke data PK dan hilang bila aplikasi ditutup. Tunggakan di Hari ini tetap dari laporan sampai perubahan tercatat di sistem.</p>';
+  return { judul: 'Simulasi perubahan pekerja', sub: x.nama, isi: out, bawah: bawahSimTk(p, x, rs) };
+}
+/** Ketikan angka: perbarui hasil tanpa menggambar ulang isian (fokus & papan ketik tetap). */
+var simTunda = null;
+function segarkanSimTk() {
+  clearTimeout(simTunda);
+  simTunda = setTimeout(function () {
+    var p = S.panel[S.panel.length - 1], x = p && p.j === 'simtk' && PK[p.v], s = x && (S.simTk || {})[x.npp];
+    if (!s) return;
+    var r0 = rincian(x), rs = hitungSimTk(x, s), h = document.getElementById('simhasil');
+    if (s.cara === 'tk') s.ubah.forEach(function (u, i) { var k = document.getElementById('simket' + i); if (k) k.innerHTML = ketUbahSim(x, s, u, r0); });
+    if (h) h.innerHTML = hasilSimTk(x, rs);
+    var b = document.querySelector('#panelbox .aksi-bawah .dalam');
+    if (b) b.innerHTML = bawahSimTk(p, x, rs);
+    pasangGambar();
+  }, 250);
+}
+/** 2.21: isian Simulasi perubahan pekerja. selesai = event change (keluar dari kotak): angka dirapikan. */
+function ubahIsianSim(el, selesai) {
+  var p = S.panel[S.panel.length - 1], x = p && p.j === 'simtk' && PK[p.v], s = x && simTk(x);
+  if (!s) return;
+  var k = el.getAttribute('data-sim'), i = +el.getAttribute('data-i'), v = el.value;
+  if (k === 'prog') { if (selesai) { s.prog = v; renderPanel(); } return; }
+  if (k === 'jkk') { if (selesai) { s.jkk = +v || null; renderPanel(); } return; }
+  if (k === 'mulai') { if (s.ubah[i]) s.ubah[i].mulai = +v; return segarkanSimTk(); }
+  if (k === 'orang') {
+    var n = Math.round(+String(v).replace(/\D/g, '')) || 0;
+    if (s.ubah[i]) s.ubah[i].orang = n;
+    if (selesai) el.value = n || '';
+    return segarkanSimTk();
+  }
+  if (k === 'upah' || k === 'iuran') {
+    var a = String(v).trim() === '' ? null : bacaNominal(v);
+    if (a !== null && isNaN(a)) { if (selesai) toast('Angka tidak terbaca: ' + v, true); return; }
+    if (k === 'upah') { if (s.ubah[i]) s.ubah[i].upah = a || 0; }
+    else { var m = +el.getAttribute('data-m'); if (a === null) delete s.iuran[m]; else s.iuran[m] = a; }
+    if (selesai && a !== null) el.value = angRingkas(a);
+    return segarkanSimTk();
+  }
+}
 /** Gambar jadwal cicilan (gaya sama dengan gambar Rincian Tagihan). */
 function gambarCicilan(p, c) {
   var adaDl = c.jadwal.some(function (j) { return j.dendaLalu; }), adaIbr = c.jadwal.some(function (j) { return j.ibr; });
@@ -15412,7 +15682,7 @@ function gambarCicilan(p, c) {
   if (adaIbr) kol.push(['Sisa IBR', 112, 'r']);
   kol.push(['Jumlah cicilan', 150, 'r']);
   var lebar = kol.reduce(function (s, k) { return s + k[1]; }, 0), kiri = 40, W = Math.max(lebar + kiri * 2, 760), bar = 30, sk = 2;
-  var H = 196 + (c.jadwal.length + 2) * bar + 24 + 84 + 24;
+  var H = 196 + (c.jadwal.length + 2) * bar + 24 + 84 + 24 + (c.sim ? 18 * (c.sim.ket || []).length : 0);
   var cv = document.createElement('canvas'); cv.width = W * sk; cv.height = H * sk;
   var x = cv.getContext('2d'); x.scale(sk, sk);
   x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.fillStyle = '#111'; x.strokeStyle = '#555'; x.lineWidth = 0.8;
@@ -15420,7 +15690,7 @@ function gambarCicilan(p, c) {
   function garis(x1, y1, x2, y2) { x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke(); }
   teks('JADWAL CICILAN TUNGGAKAN IURAN', W / 2, 40, 'center', true, 16);
   teks('Simulasi per ' + tglIndo(S.data.hariIni) + ' · ' + c.jadwal.length + ' kali cicilan', W / 2, 62, 'center', true, 13.5);
-  [['Kantor Cabang', S.data.kantor || ''], ['NPP/Divisi', p.npp + ' / ' + (p.div || '000')], ['Nama Perusahaan', p.namaResmi], ['Iuran per bulan', 'Rp ' + ang(c.iuranBulan) + ' (iuran terakhir)']].forEach(function (b, i) {
+  [['Kantor Cabang', S.data.kantor || ''], ['NPP/Divisi', p.npp + ' / ' + (p.div || '000')], ['Nama Perusahaan', p.namaResmi], ['Iuran per bulan', c.sim ? 'berbeda tiap bulan (simulasi perubahan pekerja); bulan berikutnya Rp ' + ang(c.iuranBulan) : 'Rp ' + ang(c.iuranBulan) + ' (iuran terakhir)']].forEach(function (b, i) {
     teks(b[0], kiri, 100 + i * 22); teks(': ' + b[1], kiri + 140, 100 + i * 22);
   });
   var xs = [kiri]; kol.forEach(function (k) { xs.push(xs[xs.length - 1] + k[1]); });
@@ -15449,7 +15719,11 @@ function gambarCicilan(p, c) {
   teks('*) Setiap cicilan dibayar paling lambat tanggal yang tertera agar denda tidak bertambah. Iuran dibayar per bulan utuh, mulai bulan tertua.', kiri, y, 'left', false, 12);
   teks(c.dendaOn ? '**) Denda 2% per bulan keterlambatan (maks. 12 bulan); iuran bulan lalu jatuh tempo tanggal 15 dan berdenda mulai tanggal 16.' : '**) Pemberi kerja non-badan usaha tidak dikenakan denda.', kiri, y + 20, 'left', false, 12);
   if (c.dendaOn) teks('     Total denda Rp ' + ang(c.total.denda) + (c.tambahDenda ? ' (bertambah Rp ' + ang(c.tambahDenda) + ' dibanding dilunasi sekarang, Rp ' + ang(c.dendaLunas) + ').' : ' (sama dengan bila dilunasi sekarang).'), kiri, y + 38, 'left', false, 12);
-  teks('Keterangan : Perhitungan berdasarkan iuran bulan terakhir. Perubahan iuran karena perubahan upah atau mutasi TK dihitung kemudian.', kiri, y + 60, 'left', false, 12);
+  if (c.sim) { // 2.21
+    teks('Keterangan : Simulasi iuran setelah perubahan tenaga kerja (belum tercatat di sistem); denda dihitung dari iuran setelah perubahan.', kiri, y + 60, 'left', false, 12);
+    (c.sim.ket || []).forEach(function (k, i) { teks('• ' + k, kiri + 14, y + 78 + i * 18, 'left', false, 12); });
+    y += 18 * (c.sim.ket || []).length;
+  } else teks('Keterangan : Perhitungan berdasarkan iuran bulan terakhir. Perubahan iuran karena perubahan upah atau mutasi TK dihitung kemudian.', kiri, y + 60, 'left', false, 12);
   x.fillStyle = '#666';
   teks('Simulasi disusun ' + (S.data.petugas || 'petugas pembina') + ' per ' + tglIndo(S.data.hariIni) + ' dengan LENSA PK; angka final mengikuti sistem BPJS Ketenagakerjaan.', kiri, y + 84, 'left', false, 11.5);
   return cv.toDataURL('image/png');
@@ -15460,17 +15734,20 @@ function berkasDariImg(img, nama) {
   return new File([u], nama, { type: 'image/png' });
 }
 function namaBerkasCicilan(npp) { return namaBerkasGambar(npp).replace(/^Rincian_tagihan_/, 'Jadwal_cicilan_'); }
-function aksiGambarCicilan(jenis, npp) {
-  var img = document.querySelector('#panelbox .panel img[data-cicilan="' + npp + '"]');
+function aksiGambarCicilan(jenis, npp) { aksiGambarImg(jenis, 'cicilan', npp); }
+/** 2.21: unduh / salin / bagikan gambar di panel — atr 'cicilan' (Jadwal cicilan) atau 'rincisim' (Simulasi perubahan pekerja). */
+function aksiGambarImg(jenis, atr, npp) {
+  var img = document.querySelector('#panelbox .panel img[data-' + atr + '="' + npp + '"]');
+  var nama = atr === 'rincisim' ? namaBerkasGambar(npp).replace(/^Rincian_tagihan_/, 'Simulasi_tagihan_') : namaBerkasCicilan(npp);
   if (!img || !img.src) return toast('Gambar belum siap', true);
-  if (jenis === 'unduh') { var a = document.createElement('a'); a.href = img.src; a.download = namaBerkasCicilan(npp); document.body.appendChild(a); a.click(); a.remove(); return toast('Gambar diunduh'); }
+  if (jenis === 'unduh') { var a = document.createElement('a'); a.href = img.src; a.download = nama; document.body.appendChild(a); a.click(); a.remove(); return toast('Gambar diunduh'); }
   try {
-    var f = berkasDariImg(img, namaBerkasCicilan(npp));
+    var f = berkasDariImg(img, nama);
     if (jenis === 'salin') {
       navigator.clipboard.write([new ClipboardItem({ 'image/png': f })]).then(function () { toast('Gambar disalin. Tempel (Ctrl+V) di WhatsApp Web'); }, function () { toast('Tidak bisa menyalin; pakai Unduh gambar', true); });
       return;
     }
-    if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: 'Jadwal cicilan' }).catch(function () { toast('Tekan lama gambar, lalu pilih Bagikan atau Unduh gambar'); }); return; }
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: atr === 'rincisim' ? 'Simulasi tagihan' : 'Jadwal cicilan' }).catch(function () { toast('Tekan lama gambar, lalu pilih Bagikan atau Unduh gambar'); }); return; }
   } catch (x) { /* abaikan */ }
   toast(jenis === 'salin' ? 'Tidak bisa menyalin; pakai Unduh gambar' : 'Tekan lama gambar, lalu pilih Bagikan atau Unduh gambar', jenis === 'salin');
 }
@@ -16654,6 +16931,38 @@ var AKSI = {
     p.nominal = n; renderPanel();
   },
   bagicicilan: function (v) { aksiGambarCicilan('bagi', v); },
+  // 2.21: simulasi perubahan pekerja
+  bukasimtk: function (v) { buka({ j: 'simtk', v: String(v || S.panel[S.panel.length - 1].v) }); },
+  simcara: function (v) {
+    var p = S.panel[S.panel.length - 1], x = PK[p.v], s = simTk(x);
+    if (!s || s.cara === v) return;
+    if (v === 'iuran' && !Object.keys(s.iuran).length) { // isi awal dari hitungan perubahan pekerja (bila ada)
+      var rs = hitungSimTk(x, s);
+      if (rs && rs.ada) rs.rows.forEach(function (b) { if (b.beda) s.iuran[b.idx] = b.tagihan; });
+    }
+    s.cara = v; renderPanel();
+  },
+  simarah: function (v) { var p = S.panel[S.panel.length - 1], s = simTk(PK[p.v]), a = String(v).split('~~'); if (s && s.ubah[+a[0]]) { s.ubah[+a[0]].arah = a[1] === '+' ? '+' : '-'; renderPanel(); } },
+  simtambah: function () {
+    var p = S.panel[S.panel.length - 1], x = PK[p.v], s = simTk(x), r0 = rincian(x);
+    if (!s) return;
+    var akhir = s.ubah[s.ubah.length - 1], m = akhir ? Math.min(+akhir.mulai + 1, r0.rows[r0.rows.length - 1].idx) : r0.rows[0].idx;
+    s.ubah.push({ mulai: m, arah: '+', orang: 0, upah: 0 }); renderPanel();
+  },
+  simhapus: function (v) { var p = S.panel[S.panel.length - 1], s = simTk(PK[p.v]); if (s && s.ubah.length > 1) { s.ubah.splice(+v, 1); renderPanel(); } },
+  simsalin: function (v) {
+    var p = S.panel[S.panel.length - 1], x = PK[p.v], s = simTk(x), r0 = rincian(x), m = +v;
+    if (!s) return;
+    var nilai = s.iuran[m] !== undefined && s.iuran[m] !== '' ? s.iuran[m] : bulat2(x.iuran), n = 0;
+    r0.rows.forEach(function (b) { if (b.idx > m) { s.iuran[b.idx] = nilai; n++; } });
+    renderPanel(); toast('Iuran Rp ' + angRingkas(nilai) + ' disalin ke ' + n + ' bulan berikutnya');
+  },
+  simkosong: function () { var p = S.panel[S.panel.length - 1], s = simTk(PK[p.v]); if (s) { s.iuran = {}; renderPanel(); } },
+  simcicilan: function (v) { buka({ j: 'cicilan', v: String(v), sim: true }); },
+  csim: function (v) { var p = S.panel[S.panel.length - 1]; p.sim = !!v; renderPanel(); },
+  unduhsim: function (v) { aksiGambarImg('unduh', 'rincisim', v); },
+  salinsim: function (v) { aksiGambarImg('salin', 'rincisim', v); },
+  bagisim: function (v) { aksiGambarImg('bagi', 'rincisim', v); },
   unduhcicilan: function (v) { aksiGambarCicilan('unduh', v); },
   salincicilan: function (v) { aksiGambarCicilan('salin', v); },
   // 2.18: ditagih lewat surat
@@ -17525,6 +17834,7 @@ window.__lensaApp = {
   layar: function (v) { S.menu = false; pindahLayar(v, true); },
   bukaPk: function (npp) { buka({ j: 'pk', v: String(npp) }); },
   rincian: function (npp) { return PK[npp] ? rincian(PK[npp]) : null; }, // 2.18: uji denda tgl 15 & cicilan
+  simTk: function (npp) { var x = PK[npp]; return x ? { isian: simTk(x), hasil: hitungSimTk(x, simTk(x)) } : null; }, // 2.21: uji simulasi perubahan pekerja
   buka: function (o) { buka(o); },
   pk: function (npp) { return PK[npp] || null; }, // 2.18: data aplikasi (bukan salinan mesin) untuk uji
   data: function () { return S.data; },
@@ -17672,6 +17982,7 @@ document.addEventListener('change', function (ev) {
   if (el.getAttribute('data-a') === 'kel') { S.kelompok = el.value; S.batas = 60; render(); }
   if (el.getAttribute('data-a') === 'rkontak') { S.panel[S.panel.length - 1].kontak = el.value; renderPanel(); }
   if (el.getAttribute('data-a') === 'ckali') { S.panel[S.panel.length - 1].kali = +el.value; renderPanel(); } // 2.18: simulasi cicilan
+  if (el.hasAttribute && el.hasAttribute('data-sim')) ubahIsianSim(el, true); // 2.21: simulasi perubahan pekerja
   if (el.getAttribute('data-a') === 'urutgrup') { S.urutGrup = el.value; simpanPilihanGrup(); render(); }
 });
 /* Semua kontak unik (per orang) beserta PK yang dipegang — untuk "pakai kontak yang sudah ada". */
@@ -17699,6 +18010,7 @@ function usulKontak(q) {
 }
 var tCari = null;
 document.addEventListener('input', function (ev) {
+  if (ev.target.hasAttribute && ev.target.hasAttribute('data-sim') && ev.target.tagName === 'INPUT') return ubahIsianSim(ev.target, false); // 2.21
   if (ev.target.id === 'kcari') return usulKontak(ev.target.value);
   if (ev.target.id === 'caripanel') { var pc = S.panel[S.panel.length - 1]; if (pc && pc.j === 'cari') { pc.q = ev.target.value; var hc = document.getElementById('hasilcari'); if (hc) hc.innerHTML = hasilCariSemua(pc.q); } return; } // 2.20
   if (ev.target.id === 'gcari') { S.cariGrup = ev.target.value; var hg = document.getElementById('hasilgrup'); if (hg) hg.innerHTML = isiGrup(); return; }
