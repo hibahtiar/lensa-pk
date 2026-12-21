@@ -80,3 +80,6 @@ Bila sinkron aktif, laporan ikut dikirim dan diimpor juga di spreadsheet (lalu d
 - Hubungan dengan Monitor SPPG tetap lewat spreadsheet (setiap 5 menit). Menu ⋮ › Sinkron dengan Monitor SPPG
   di HP memicunya langsung (perlu sinyal).
 - Cadangan: Data & pengaturan › Unduh cadangan (.json). Kunci / token perangkat tidak ikut; bila PIN aktif cadangan ikut terkunci PIN.
+
+## Huruf
+Tampilan 2.26 memakai huruf **Plus Jakarta Sans** (tertanam di index.html agar tetap jalan tanpa sinyal), lisensi SIL Open Font License 1.1 — lihat `LISENSI-HURUF.txt`.
