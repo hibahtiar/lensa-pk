@@ -1,7 +1,7 @@
 # LENSA PK 2.0 · BPJS Ketenagakerjaan KC Pamekasan
 
 Layanan Evaluasi & Analisa Pemberi Kerja, versi aplikasi mandiri untuk komputer dan HP.
-Versi 2.3.0 · butuh `LENSA_PK.gs` 1.21 (18 Nov 2026).
+Versi 2.28.0 · butuh `LENSA_PK.gs` 1.45 dan `Hub.gs` 1.13.0 (23 Des 2026).
 
 **Kode di folder ini publik, tetapi tidak berisi data apa pun.** Data PK, kontak, dan catatan hanya ada di
 spreadsheet LENSA PK milik Anda dan di browser perangkat Anda (tersandi bila PIN dipasang).
