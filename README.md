@@ -1,17 +1,18 @@
 # LENSA PK 2.0 · BPJS Ketenagakerjaan KC Pamekasan
 
 Layanan Evaluasi & Analisa Pemberi Kerja, versi aplikasi mandiri untuk komputer dan HP.
-Versi 2.28.0 · butuh `LENSA_PK.gs` 1.45 dan `Hub.gs` 1.13.0 (23 Des 2026).
+Versi 2.29.0 · butuh `LENSA_PK.gs` 1.46 dan `Hub.gs` 1.13.0 (23 Des 2026).
 
 **Kode di folder ini publik, tetapi tidak berisi data apa pun.** Data PK, kontak, dan catatan hanya ada di
 spreadsheet LENSA PK milik Anda dan di browser perangkat Anda (tersandi bila PIN dipasang).
 
 - `index.html` — satu aplikasi untuk komputer dan HP: aplikasi LENSA yang sama dengan versi Apps Script
-  (Hari ini, Perusahaan, Grup, Jadwal, kontak, catat, templat, pesan massal) ditambah **Dasbor**, **Antrean WA**,
+  (Hari ini, Perusahaan, Grup, Jadwal, kontak, catat, templat, pesan massal) ditambah **Dasbor**, **Kirim WA berurutan**,
   dan **Data & pengaturan** (sinkron, PIN, impor, cadangan). Jalan walau tanpa sinyal.
   - Komputer: tata letak sama dengan Monitor SPPG — menu kiri (≥ 1100 px; 760–1099 px menu ikon), isi di tengah
-    (maks 1320 px), rincian PK di laci kanan 560 px (tutup dengan ×, Esc, atau klik di luar laci).
-  - HP: navigasi bawah seperti biasa; Dasbor, Antrean WA, Data, dan Perangkat & pengguna ada di menu ⋮.
+    (maks 1320 px), rincian PK di laci kanan 560 px (tutup dengan tombol kembali, Esc, atau klik di luar laci).
+  - HP: 5 tab bawah (Hari ini, Perusahaan, Grup, Jadwal, Lainnya); Dasbor, Kirim WA, Data, Perangkat, Tinjau, dan
+    menu ⋮ lama ada di tab **Lainnya**. Tombol status di kanan atas (Tersimpan / menunggu / ditolak) membuka Perubahan saya.
 - Tampilan Apps Script lama sudah ditutup (sejak `LENSA_PK.gs` 1.21): LENSA PK hanya dipakai lewat aplikasi ini.
 - `hp.html` — hanya meneruskan ke `index.html` (untuk pintasan lama).
 - `sw.js`, `manifest.webmanifest`, `ikon-32.png`, `ikon-192.png`, `ikon-512.png` — agar bisa dipasang & jalan tanpa sinyal.
@@ -33,7 +34,7 @@ perangkat terdaftar otomatis saat sinkron berikutnya. KUNCI lama masih berlaku *
 Anda menekan **Matikan KUNCI lama**), lalu perangkat baru hanya bisa masuk dengan kode undangan.
 
 **Perangkat baru (milik Anda atau orang lain):**
-1. Di perangkat pemilik: menu **Perangkat** (komputer) / ⋮ › **Perangkat & pengguna** (HP) › **Buat kode undangan**.
+1. Di perangkat pemilik: menu **Perangkat** (komputer) / Lainnya › **Perangkat dan pengguna** (HP) › **Buat kode undangan**.
    Pilih aplikasi (LENSA PK / Monitor SPPG / MyTagihan Desa), untuk siapa, hak (boleh mengubah / hanya melihat),
    dan batas akses (opsional). Kode berlaku 24 jam (bisa 3 / 7 hari), sekali pakai.
 2. **Kirim lewat WhatsApp** atau **Salin pesan undangan**.
@@ -55,7 +56,7 @@ Daftar perangkat ada di tab **PERANGKAT**, kode undangan di tab **UNDANGAN** (ha
 dari spreadsheet masing-masing; kunci admin hanya disimpan di server LENSA).
 
 Setelah tersambung: sinkron otomatis saat aplikasi dibuka, tiap 5 menit, dan beberapa detik setelah setiap
-catatan. Tombol **Sinkron sekarang** ada di menu samping (komputer) dan menu ⋮ (HP).
+catatan. Tombol **Sinkron sekarang** ada di menu samping (komputer) dan tab Lainnya (HP).
 Tanpa sinyal: catatan tetap tersimpan di perangkat dan terkirim saat sinyal kembali (tidak tercatat dua kali).
 
 ## 3. Pasang PIN (sangat dianjurkan di HP)
@@ -63,8 +64,8 @@ Data & pengaturan › **Pasang PIN**. Isi data di perangkat lalu tersandi AES-25
 terkunci lagi setelah 15 menit ditinggal. Lupa PIN → "Hapus data di perangkat ini" di layar PIN, lalu sambungkan
 ulang: data di spreadsheet tetap utuh.
 
-## Antrean WA (kirim berurutan)
-Menu **Antrean WA** → pilih daftar (Telat 2+, Telat 1, Belum bayar, Risiko migrasi, kelompok, atau pilih sendiri;
+## Kirim WA berurutan
+Menu **Kirim WA** → pilih daftar (Telat 2+, Telat 1, Belum bayar, Risiko migrasi, label, atau pilih sendiri;
 dari Dasbor juga bisa: klik angka → **Kirim pesan berurutan**) → pilih templat → kirim.
 Setelah tiap pesan jawab **Sudah terkirim?**: **Ya, lanjut** mencatat di LOG_INTERAKSI dan langsung membuka WA kontak
 berikutnya. Di komputer satu tab WhatsApp dipakai ulang; **Enter** = sudah terkirim & lanjut, **Esc** = belum.
@@ -77,8 +78,8 @@ Bila sinkron aktif, laporan ikut dikirim dan diimpor juga di spreadsheet (lalu d
 
 ## Catatan
 - Perhitungan memakai mesin LENSA (server.gs) yang sama persis dengan spreadsheet; hasil diuji identik.
-- Hubungan dengan Monitor SPPG tetap lewat spreadsheet (setiap 5 menit). Menu ⋮ › Sinkron dengan Monitor SPPG
-  di HP memicunya langsung (perlu sinyal).
+- Hubungan dengan Monitor SPPG tetap lewat spreadsheet (setiap 5 menit). Lainnya › Sinkron dengan Monitor SPPG
+  (HP) atau menu ⋮ (komputer) memicunya langsung (perlu sinyal).
 - Cadangan: Data & pengaturan › Unduh cadangan (.json). Kunci / token perangkat tidak ikut; bila PIN aktif cadangan ikut terkunci PIN.
 
 ## Huruf
