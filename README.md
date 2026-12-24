@@ -1,14 +1,14 @@
 # LENSA PK 2.0 · BPJS Ketenagakerjaan KC Pamekasan
 
 Layanan Evaluasi & Analisa Pemberi Kerja, versi aplikasi mandiri untuk komputer dan HP.
-Versi 2.29.0 · butuh `LENSA_PK.gs` 1.46 dan `Hub.gs` 1.13.0 (23 Des 2026).
+Versi 2.31.0 · butuh `LENSA_PK.gs` 1.46 dan `Hub.gs` 1.13.0 (23 Des 2026).
 
 **Kode di folder ini publik, tetapi tidak berisi data apa pun.** Data PK, kontak, dan catatan hanya ada di
 spreadsheet LENSA PK milik Anda dan di browser perangkat Anda (tersandi bila PIN dipasang).
 
 - `index.html` — satu aplikasi untuk komputer dan HP: aplikasi LENSA yang sama dengan versi Apps Script
-  (Hari ini, Perusahaan, Grup, Jadwal, kontak, catat, templat, pesan massal) ditambah **Dasbor**, **Kirim WA berurutan**,
-  dan **Data & pengaturan** (sinkron, PIN, impor, cadangan). Jalan walau tanpa sinyal.
+  (Hari ini, Perusahaan, Grup, Jadwal, kontak, catat, templat, pesan massal) ditambah **Dasbor**, **Ambil rekap**, **Kirim WA berurutan**,
+  dan **Data dan pengaturan** (unggah laporan, PIN, cadangan). Jalan walau tanpa sinyal.
   - Komputer: tata letak sama dengan Monitor SPPG — menu kiri (≥ 1100 px; 760–1099 px menu ikon), isi di tengah
     (maks 1320 px), rincian PK di laci kanan 560 px (tutup dengan tombol kembali, Esc, atau klik di luar laci).
   - HP: 5 tab bawah (Hari ini, Perusahaan, Grup, Jadwal, Lainnya); Dasbor, Kirim WA, Data, Perangkat, Tinjau, dan
@@ -34,20 +34,20 @@ perangkat terdaftar otomatis saat sinkron berikutnya. KUNCI lama masih berlaku *
 Anda menekan **Matikan KUNCI lama**), lalu perangkat baru hanya bisa masuk dengan kode undangan.
 
 **Perangkat baru (milik Anda atau orang lain):**
-1. Di perangkat pemilik: menu **Perangkat** (komputer) / Lainnya › **Perangkat dan pengguna** (HP) › **Buat kode undangan**.
+1. Di perangkat pemilik: menu **Perangkat** (komputer) / Lainnya › **Perangkat dan pengguna** (HP) › **Tambah perangkat**.
    Pilih aplikasi (LENSA PK / Monitor SPPG / MyTagihan Desa), untuk siapa, hak (boleh mengubah / hanya melihat),
    dan batas akses (opsional). Kode berlaku 24 jam (bisa 3 / 7 hari), sekali pakai.
 2. **Kirim lewat WhatsApp** atau **Salin pesan undangan**.
 3. Di perangkat baru: buka alamat aplikasi → tempel pesan / kode undangan (`LPK.…`) → **Masuk**.
    Bila perangkat itu masih menyimpan perubahan yang belum terkirim, perubahan itu dikirim lebih dulu.
 
-**Mencabut:** Perangkat & pengguna › **Nonaktifkan**:
+**Mencabut:** Perangkat › pilih perangkatnya › **Nonaktifkan**:
 - **Setelah terkirim**: perubahan terakhir di perangkat itu diterima dulu saat ia sinkron, lalu aksesnya dicabut.
 - **Cabut sekarang**: semua kiriman ditolak (HP hilang / dicuri).
 Setelah dicabut, data aplikasi di perangkat itu dihapus begitu ia tersambung. Perangkat yang **7 hari tidak sinkron**
 terkunci (data tetap ada) sampai sinkron berhasil.
 
-**Keluar** dari perangkat sendiri: Data & pengaturan › **Keluar dari perangkat ini** (perubahan dikirim dulu, lalu data dihapus).
+**Keluar** dari perangkat sendiri: Data dan pengaturan › Lanjutan › **Keluar dari perangkat ini** (perubahan dikirim dulu, lalu data dihapus).
 
 **Log:** setiap perubahan dari setiap perangkat tercatat di tab **LOG_AKSES** (waktu, pengguna, perangkat, tindakan, hasil).
 Daftar perangkat ada di tab **PERANGKAT**, kode undangan di tab **UNDANGAN** (hanya sidik, bukan kodenya).
