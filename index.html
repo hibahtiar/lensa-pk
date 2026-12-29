@@ -1462,8 +1462,16 @@ button.pt-atas{width:100%;border:0;background:none;color:inherit;font:inherit;te
 @media (max-width:759px){html[data-malam] .app>.atas>.ikon-btn:not(.utama){background:none!important}}
 .kisi-das.b>.kartu{container-type:inline-size}@container (min-width:500px){.deret-bar.dua{columns:2;column-gap:28px}.deret-bar.dua .bar-b{break-inside:avoid;grid-template-columns:minmax(80px,104px) minmax(30px,1fr) auto;gap:10px}.deret-bar.dua .bar-b b{min-width:84px}}
 @media (min-width:1000px){.baris-laporan>button:first-child>svg{display:none}}
-@media (min-width:1000px) and (max-width:1439px){.chips.tg-cepat{gap:6px}.chips.tg-cepat .chip{padding:0 10px}}
+@media (min-width:1000px) and (max-width:1599px){.chips.tg-cepat{gap:6px}.chips.tg-cepat .chip{padding:0 10px}}@media (min-width:1000px) and (max-width:1439px){.chips.tg-cepat{gap:5px}.chips.tg-cepat .chip{padding:0 8px;font-size:13px;gap:5px}}
 .lap-pilih>.rek-isian:first-child{margin-top:0}@media (min-width:1000px){.lap-pilih>.rek-isian{margin-top:0}}
+
+/* ---------- 2.32 (29 Des 2026): Janji bayar, kolom Tagihan ---------- */
+.tg-b.b-janji{background:#FBF0D6;color:#74500A}.tg-b.b-janji.lewat{background:var(--merahL);color:#8F2B25}
+.item .jb-lencana{margin-top:3px}.item .jb-lencana .tg-b{margin:0}.tabel-pk td .b-janji{display:table;margin:5px 0 0;white-space:nowrap}
+.kartu-janji .kg-baris .btn{flex:none}.kartu-janji.k-lewat .kg-ikon,.kartu-janji.k-lewat .kg-baris b,.jb.k-lewat .jb-kapan,.jb-gol.lewat h2{color:var(--merah)}
+.jb-nama{display:block;font-size:15px;line-height:21px;font-weight:700}.jb-ket{margin:-4px 0 10px}.jb .tgs-atas{cursor:default}.jb .ketuk{cursor:pointer}
+#panelbox .kartu>.rek-dua{margin-top:14px}#panelbox .kartu>.rek-dua>label,#panelbox .kartu>.rek-dua .inp{font-weight:400}.jb-tgl{margin-top:8px}@media (min-width:1000px){.saring-aktif{margin-top:10px}}.baris-janji>button:first-child{padding-right:14px}.baris-pilih.satu{cursor:default}.jb-lunas{margin-top:18px}
+.ringkas-pk b{font-weight:700;color:var(--teks)}.tabel-pk .k-tg{font-weight:600}
 
 </style>
 <style id="gaya-malam">
@@ -2216,6 +2224,10 @@ html[data-malam] .kisi-bulanan .rek-dua label{color:var(--teks)}
 html[data-malam] button.pt-atas{border:0;background:none;color:inherit}
 html[data-malam] .cek:not(.on){border-color:var(--garis2);background:var(--putih)}
 @media (max-width:759px){html[data-malam][data-malam] .app>.atas>.ikon-btn:not(.utama){background:none!important}}
+html[data-malam] .tg-b.b-janji{background:#3E3319;color:#D29112}
+html[data-malam] .tg-b.b-janji.lewat{background:var(--merahL);color:#DB7872}
+html[data-malam] .kartu-janji.k-lewat .kg-ikon,html[data-malam] .kartu-janji.k-lewat .kg-baris b,html[data-malam] .jb.k-lewat .jb-kapan,html[data-malam] .jb-gol.lewat h2{color:var(--merah)}
+html[data-malam] .ringkas-pk b{color:var(--teks)}
 html[data-malam] :is([style*="background:#D99A2B"],[style*="background-color:#D99A2B"],[style*="background: #D99A2B"]){background-color:#D99A2B!important}
 html[data-malam] :is([style^="color:#D99A2B"],[style^="color: #D99A2B"],[style*=";color:#D99A2B"],[style*="; color:#D99A2B"],[style*=" color:#D99A2B"]){color:#D99A2B!important}
 html[data-malam] :is([style*="border-color:#D99A2B"],[style*="border-left-color:#D99A2B"],[style*="solid #D99A2B"]){border-color:#D99A2B!important}
@@ -2610,6 +2622,7 @@ html[data-malam] input[type=checkbox]:checked{background-image:url("data:image/s
 html[data-malam] .btn.wa{color:#062B2E}
 html[data-malam] .seg button.on,html[data-malam] .seg button[aria-pressed="true"]{background:var(--biru);color:#062B2E}
 html[data-malam] .tab-h button.on,html[data-malam] .seg-piut button.on{color:#062B2E!important}
+html[data-malam] .tg-b.b-janji{background:#3A2F12;color:#F0D28A}html[data-malam] .tg-b.b-janji.lewat{background:#43201D;color:#F4B4AE}
 
 </style>
 </head>
@@ -3465,7 +3478,7 @@ var KitImpor = (function () {
 
   function cocokTipe(tipe, x) {
     switch (tipe) {
-      case 'bulat': return /^-?(\d{1,3}(,\d{3})+|\d+)$/.test(x);
+      case 'bulat': return /^-?(\d{1,3}([.,]\d{3})+|\d+)$/.test(x); // "1.234" juga bulat (29 Des: TK di atas seribu)
       case 'angka': return keAngka(x) !== null;
       case 'desimal': var a = keAngka(x, true); return a !== null && a < 100;
       case 'digit': return /^[\d\s\-\+\(\)\/]{3,}$/.test(x) || rusakExcel(x);
@@ -3568,7 +3581,90 @@ var KitImpor = (function () {
     return peta;
   }
 
-  function petakanKolom(an, grid) {
+  /* ---------------- kolom Tenaga Kerja laporan Monitoring (29 Des 2026) ----------------
+   * Penambahan, Pengurangan, TK Aktif, TK NA, dan Jumlah sama-sama angka bulat, jadi letaknya tidak bisa dipastikan dari jenis isinya saja. Di laporan beberapa pembina
+   * (ada kolom sela, dan TK ribuan ditulis "1.234") ketiganya sempat bergeser satu kolom: "TK Aktif" berisi Pengurangan (unggahan 23 & 28 Des). Sekarang letaknya
+   * dipastikan dengan rumus laporan: Jumlah = TK Aktif + TK NA. Laporan yang telanjur tersimpan bergeser dipulihkan saat dibaca (pulihkanTk). */
+  var KOLOM_TK = ['tk_tambah', 'tk_kurang', 'tk_aktif', 'tk_na', 'tk_jumlah'];
+  function angkaTk(v) { var a = keAngka(v); return a === null ? 0 : a; }
+
+  /** Peta kolom Monitoring dengan kolom TK yang sudah dipastikan. an.tk = 'pas' (sudah benar) | 'rumus' (dibetulkan) | 'ragu' (tidak bisa dipastikan). */
+  function pastikanKolomTk(an, peta, grid) {
+    var baris = [], c, i, j, k;
+    for (var r = an.mulai; r < grid.length; r++) if (rapikanNpp(grid[r][peta.npp])) baris.push(grid[r]);
+    if (!baris.length) return peta;
+    var sel = function (row, x) { return String(row[x] === undefined || row[x] === null ? '' : row[x]).trim(); };
+    var cocok = function (a, n, jm) {
+      var isi = 0, pas = 0;
+      baris.forEach(function (row) { var J = angkaTk(sel(row, jm)); if (!(J > 0)) return; isi++; if (angkaTk(sel(row, a)) + angkaTk(sel(row, n)) === J) pas++; });
+      return isi ? pas / isi : 0;
+    };
+    // kolom angka bulat di antara Prog dan Iuran Berjalan; kolom sela yang hampir kosong tidak ikut
+    var awal = [peta.prog, peta.skala, peta.nama].filter(function (x) { return x !== undefined; })[0], akhir = peta.iuran_berjalan !== undefined ? peta.iuran_berjalan : peta.tgl_terima, calon = [];
+    if (awal === undefined) return peta;
+    if (akhir === undefined || akhir <= awal) akhir = an.lebar;
+    for (c = awal + 1; c < akhir; c++) {
+      var ada = 0, bulat = 0, isiTk = 0;
+      baris.forEach(function (row) { var x = sel(row, c); if (!x) return; ada++; if (cocokTipe('bulat', x)) bulat++; if (angkaTk(x)) isiTk++; });
+      if (ada && bulat / ada >= 0.95) calon.push({ c: c, ada: ada / baris.length, isi: isiTk });
+    }
+    var pakai = function (a, n, jm) {
+      var kiri = calon.filter(function (x) { return x.c < a; }), maks = kiri.reduce(function (m, x) { return Math.max(m, x.ada); }, 0), p = {};
+      kiri = kiri.filter(function (x) { return x.ada >= Math.min(0.05, maks); });
+      if (kiri.length > 2) { var berisi = kiri.filter(function (x) { return x.isi; }); if (berisi.length > 1) kiri = berisi; } // kolom sela yang semuanya nol
+      Object.keys(peta).forEach(function (q) { if (KOLOM_TK.indexOf(q) < 0) p[q] = peta[q]; });
+      if (kiri.length > 1) p.tk_tambah = kiri[kiri.length - 2].c;
+      if (kiri.length) p.tk_kurang = kiri[kiri.length - 1].c;
+      p.tk_aktif = a; p.tk_na = n; p.tk_jumlah = jm; return p;
+    };
+    if (peta.tk_aktif !== undefined && peta.tk_na !== undefined && peta.tk_jumlah !== undefined && cocok(peta.tk_aktif, peta.tk_na, peta.tk_jumlah) >= 0.98) {
+      an.tk = 'pas';
+      return an.menurutIsi ? pakai(peta.tk_aktif, peta.tk_na, peta.tk_jumlah) : peta; // peta dari judul: Penambahan & Pengurangan sudah menurut judulnya
+    }
+    var terbaik = null;
+    for (i = 0; i < calon.length; i++) for (j = i + 1; j < calon.length; j++) for (k = j + 1; k < calon.length; k++) {
+      var s = cocok(calon[i].c, calon[j].c, calon[k].c);
+      if (s >= 0.98 && (!terbaik || s > terbaik.s || (s === terbaik.s && k - i <= terbaik.jarak))) terbaik = { s: s, jarak: k - i, a: calon[i].c, n: calon[j].c, j: calon[k].c };
+    }
+    if (!terbaik) { an.tk = 'ragu'; return peta; }
+    an.tk = 'rumus';
+    return pakai(terbaik.a, terbaik.n, terbaik.j);
+  }
+
+  /** Baris Monitoring satu unggahan yang kolom TK-nya bergeser → dipulihkan di tempat. Hasil: 'baik' | 'dipulihkan' (tiga kolom digeser kembali) | 'sebagian' (hanya TK Aktif) | 'ragu'. */
+  function pulihkanTk(baris) {
+    var isi = 0, pas = 0, minus = 0, tambah = 0;
+    (baris || []).forEach(function (o) {
+      var J = angkaTk(o.tk_jumlah), a = angkaTk(o.tk_aktif), n = angkaTk(o.tk_na);
+      if (angkaTk(o.tk_tambah)) tambah++;
+      if (!(J > 0)) return;
+      isi++; if (a + n === J) pas++; if (n > J) minus++;
+    });
+    if (!isi || pas / isi >= 0.9) return 'baik';
+    if (minus / isi > 0.01) return 'ragu';
+    var geser = !tambah;
+    baris.forEach(function (o) {
+      var teks = typeof o.tk_jumlah === 'string', a = Math.max(0, angkaTk(o.tk_jumlah) - angkaTk(o.tk_na));
+      if (geser) { o.tk_tambah = o.tk_kurang; o.tk_kurang = o.tk_aktif; }
+      o.tk_aktif = teks ? String(a) : a;
+    });
+    return geser ? 'dipulihkan' : 'sebagian';
+  }
+  /** Sama, untuk laporan ringkas (Gudang) yang dibaca sebelum 29 Des 2026; lr.tk terisi = letak kolomnya sudah dipastikan saat file dibaca ('ragu' dibiarkan apa adanya). */
+  function pulihkanTkRingkas(lr) {
+    if (!lr || lr.tk || lr.jenis !== 'MONITORING' || !Array.isArray(lr.baris) || !Array.isArray(lr.kolom)) return lr;
+    var i = {}; KOLOM_TK.forEach(function (k) { i[k] = lr.kolom.indexOf(k); });
+    if (i.tk_aktif < 0 || i.tk_na < 0 || i.tk_jumlah < 0) return lr;
+    var obj = lr.baris.map(function (r) { var o = {}; KOLOM_TK.forEach(function (k) { o[k] = i[k] < 0 || r[i[k]] === undefined || r[i[k]] === null ? '' : String(r[i[k]]); }); return o; }), h = pulihkanTk(obj);
+    if (h === 'baik' || h === 'ragu') return lr;
+    KOLOM_TK.forEach(function (k) { if (i[k] < 0) { i[k] = lr.kolom.length; lr.kolom.push(k); if (Array.isArray(lr.judul)) lr.judul.push(''); } });
+    lr.baris.forEach(function (r, b) { KOLOM_TK.forEach(function (k) { while (r.length < i[k]) r.push(''); r[i[k]] = String(obj[b][k]); }); });
+    lr.tk = h;
+    return lr;
+  }
+
+  function petakanKolom(an, grid) { var p = petakanKolomIsi(an, grid); return an.jenis === 'MONITORING' && grid ? pastikanKolomTk(an, p, grid) : p; }
+  function petakanKolomIsi(an, grid) {
     var contoh = grid ? barisContoh(an, grid) : [];
     var judul = null, galatJudul = null;
     try { judul = petakanJudul(an); } catch (e) { galatJudul = e; }
@@ -3758,7 +3854,9 @@ var KitImpor = (function () {
     return out;
   }
 
+  /** Rekap di file ITW/ITB (PK aktif, ITW, target, ITB): rekap pertama; .semua = rekap tiap pembina bila file berisi beberapa pembina. */
   function bacaRekapItw(grid) {
+    var semua = [];
     for (var r = 0; r < grid.length; r++) {
       var row = grid[r].map(norm);
       if (row.indexOf('jml itw') >= 0 || row.indexOf('jumlah itw') >= 0) {
@@ -3770,11 +3868,14 @@ var KitImpor = (function () {
             var a = keAngka(s);
             if (a !== null) angka.push(a);
           });
-          if (angka.length >= 4) return { aktif: angka[0], itw: angka[1], target: angka[2], itb: angka[3] };
+          if (angka.length >= 4) { semua.push({ aktif: angka[0], itw: angka[1], target: angka[2], itb: angka[3] }); break; }
         }
       }
     }
-    return null;
+    if (!semua.length) return null;
+    var h = { aktif: semua[0].aktif, itw: semua[0].itw, target: semua[0].target, itb: semua[0].itb };
+    if (semua.length > 1) h.semua = semua;
+    return h;
   }
   /* ---------------- pemetaan judul kolom (bawaan + tab PEMETAAN) ---------------- */
 
@@ -3843,7 +3944,7 @@ var KitImpor = (function () {
       kolom: kolom, nPeta: nPeta,
       judul: kolom.map(function (k) { return h.peta[k] !== undefined ? String(h.an.gabung[h.peta[k]] || '') : ''; }),
       baris: h.data.map(function (o) { return kolom.map(function (k) { return o[k] === undefined || o[k] === null ? '' : String(o[k]); }); }),
-      posisi: !!h.an.posisi, menurutIsi: !!h.an.menurutIsi,
+      posisi: !!h.an.posisi, menurutIsi: !!h.an.menurutIsi, tk: h.an.tk || '',
       judulTeks: String(h.an.judulTeks || '').slice(0, MAKS_JUDUL_TEKS), rekap: h.rekap || null
     };
     // laporan se-KC (beberapa pembina): judul (pembina kelompok pertama) tidak mewakili seluruh laporan → 'SEMUA'
@@ -3857,6 +3958,7 @@ var KitImpor = (function () {
 
   /** Laporan ringkas → bentuk yang sama dengan hasil urai (an, peta, data, per, rekap). */
   function buka(lr) {
+    pulihkanTkRingkas(lr); // unggahan lama yang kolom TK-nya bergeser
     var peta = {}, gabung = [];
     lr.kolom.forEach(function (k, i) { if (i < (lr.nPeta === undefined ? lr.kolom.length : lr.nPeta)) peta[k] = i; gabung.push(String((lr.judul || [])[i] || '')); });
     var data = (lr.baris || []).map(function (r) {
@@ -3864,7 +3966,7 @@ var KitImpor = (function () {
       lr.kolom.forEach(function (k, i) { o[k] = r[i] === undefined || r[i] === null ? '' : String(r[i]); });
       return o;
     });
-    var an = { jenis: lr.jenis, gabung: gabung, judulTeks: lr.judulTeks || '', namaFile: lr.nama_file || '', posisi: !!lr.posisi, menurutIsi: !!lr.menurutIsi, mulai: 0, lebar: lr.kolom.length, ringkas: true };
+    var an = { jenis: lr.jenis, gabung: gabung, judulTeks: lr.judulTeks || '', namaFile: lr.nama_file || '', posisi: !!lr.posisi, menurutIsi: !!lr.menurutIsi, tk: lr.tk || '', mulai: 0, lebar: lr.kolom.length, ringkas: true };
     var p = lr.per || {};
     return { an: an, peta: lr.jenis === 'KPI084' ? {} : peta, data: data, rekap: lr.rekap || null, namaFile: lr.nama_file || '',
       per: { tanggal: p.tanggal || '', laporan: p.laporan || '', pembina: p.pembina || '', namaPembina: p.namaPembina || '', dariJudul: !!p.dariJudul } };
@@ -3921,15 +4023,17 @@ var KitImpor = (function () {
       return r.map(function (v) { if (v !== null && typeof v === 'object') throw new Error('Isi sel tidak sah.'); return teks(v); });
     });
     var p = x.per || {}, rk = x.rekap && typeof x.rekap === 'object' ? x.rekap : null, rekap = null;
-    if (rk) { rekap = {}; ['aktif', 'itw', 'target', 'itb'].forEach(function (k) { rekap[k] = Number(rk[k]) || 0; }); }
+    var angkaRekap = function (z) { var q = {}; ['aktif', 'itw', 'target', 'itb'].forEach(function (k) { q[k] = Number((z || {})[k]) || 0; }); return q; };
+    if (rk) { rekap = angkaRekap(rk); if (Array.isArray(rk.semua)) rekap.semua = rk.semua.slice(0, 60).map(angkaRekap); }
     var lr = {
       v: 1, jenis: x.jenis, nama_file: teks(x.nama_file || 'laporan', 200),
       per: { tanggal: /^\d{4}-\d{2}-\d{2}$/.test(p.tanggal) ? p.tanggal : '', laporan: /^\d{4}-\d{2}$/.test(p.laporan) ? p.laporan : '', pembina: /^[A-Z]{2}\d{6}$/.test(p.pembina) ? p.pembina : '', namaPembina: teks(p.namaPembina, 80), dariJudul: !!p.dariJudul },
       kolom: kolom.slice(), nPeta: Math.max(0, Math.min(kolom.length, Number(x.nPeta === undefined ? kolom.length : x.nPeta) || 0)),
       judul: kolom.map(function (k, i) { return teks((x.judul || [])[i], 200); }),
-      baris: baris, posisi: !!x.posisi, menurutIsi: !!x.menurutIsi, judulTeks: teks(x.judulTeks, MAKS_JUDUL_TEKS), rekap: rekap
+      baris: baris, posisi: !!x.posisi, menurutIsi: !!x.menurutIsi, tk: /^(pas|rumus|ragu|dipulihkan|sebagian)$/.test(x.tk) ? x.tk : '', judulTeks: teks(x.judulTeks, MAKS_JUDUL_TEKS), rekap: rekap
     };
     if (!lr.per.tanggal) throw new Error('Tanggal data laporan tidak ada.');
+    pulihkanTkRingkas(lr); // dikirim aplikasi versi lama
     lr.pembina = pembinaLaporan(lr);
     lr.sidik = sidik(lr);
     return lr;
@@ -3942,7 +4046,7 @@ var KitImpor = (function () {
     VERSI: VERSI, pasang: pasang, lupakan: lupakan, CFG: CFG,
     DEF_PEMETAAN: DEF_PEMETAAN, URUTAN_KOLOM: URUTAN_KOLOM, NAMA_LAPORAN: NAMA_LAPORAN, BULAN_SINGKAT: BULAN_SINGKAT, BULAN_KPI: BULAN_KPI, GUDANG: GUDANG,
     uraiCsv: uraiCsv, deteksiPemisah: deteksiPemisah, aliasSemua: aliasSemua, pemetaan: pemetaan, analisaGrid: analisaGrid, tebakJenis: tebakJenis,
-    cariKolom: cariKolom, petakanKolom: petakanKolom, petakanJudul: petakanJudul, petakanIsi: petakanIsi, ambilBaris: ambilBaris, ambilKpi084: ambilKpi084,
+    cariKolom: cariKolom, petakanKolom: petakanKolom, pastikanKolomTk: pastikanKolomTk, pulihkanTk: pulihkanTk, pulihkanTkRingkas: pulihkanTkRingkas, petakanJudul: petakanJudul, petakanIsi: petakanIsi, ambilBaris: ambilBaris, ambilKpi084: ambilKpi084,
     tentukanPeriode: tentukanPeriode, cekPosisi: cekPosisi, bacaRekapItw: bacaRekapItw,
     urai: urai, uraiTeks: uraiTeks, ringkas: ringkas, buka: buka, periksa: periksa, keGrid: keGrid, sidik: sidik, hash: hash, pembinaLaporan: pembinaLaporan, kunciLaporan: kunciLaporan,
     adalahSppg: adalahSppg, norm: norm, keAngka: keAngka, keTanggal: keTanggal, keBlth: keBlth, keYT: keYT, rapikanNpp: rapikanNpp, rapikanDiv: rapikanDiv,
@@ -5423,7 +5527,8 @@ var KitRedaksi = (function () {
     ['program', 'Program'], ['petugas', 'Nama petugas'], ['kantor', 'Kantor']
   ];
   var KHUSUS = {
-    LENSA: [['jadwal_cicilan', 'Jadwal cicilan tunggakan'], ['jumlah_cicilan', 'Banyak cicilan (mis. 3 kali)']], // 30 Nov 2026: Simulasi cicilan
+    LENSA: [['jadwal_cicilan', 'Jadwal cicilan tunggakan'], ['jumlah_cicilan', 'Banyak cicilan (mis. 3 kali)'], // 30 Nov 2026: Simulasi cicilan
+      ['tanggal_janji', 'Tanggal janji bayar']], // 29 Des 2026: Janji bayar
     Monitor: [['yayasan', 'Nama yayasan'], ['rekap_pendaftaran', 'Rekap pendaftaran (grup)'], ['rekap_iuran', 'Rekap pembayaran (grup)'],
       ['baru_bayar', 'Baru bayar tepat bulan (grup)'], ['daftar_nama', 'Daftar SPPG menunggak (grup)'],
       ['daftar_setor', 'Menunggu iuran pertama (grup)'], ['daftar_belum', 'Belum terdaftar (grup)']]
@@ -5441,6 +5546,13 @@ var KitRedaksi = (function () {
   function tanggalPanjang(iso) {
     var p = String(iso || '').slice(0, 10).split('-');
     return p.length === 3 && +p[1] ? (+p[2]) + ' ' + BULAN[+p[1] - 1] + ' ' + p[0] : '';
+  }
+  /** 29 Des 2026: tanggal janji bayar di pesan → 'Kamis, 31 Desember 2026'; besok / hari ini disebut (dihitung dari hariIni). */
+  function tanggalJanji(iso, hariIni) {
+    var t = tanggalPanjang(iso), p = String(iso || '').slice(0, 10).split('-'), h = String(hariIni || '').slice(0, 10).split('-');
+    if (!t) return '';
+    var d = new Date(+p[0], +p[1] - 1, +p[2]), beda = h.length === 3 && +h[1] ? Math.round((d - new Date(+h[0], +h[1] - 1, +h[2])) / 864e5) : null;
+    return (beda === 0 ? 'hari ini, ' : beda === 1 ? 'besok, ' : '') + ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][d.getDay()] + ', ' + t;
   }
   /** '2026-11' → 'November 2026' */
   function bulanTahun(blth) {
@@ -5727,7 +5839,7 @@ var KitRedaksi = (function () {
       sapaan: 'Pak Ahmad', nama_pic: 'Ahmad Fauzi', nama_subjek: gabungNama([A.nama, B.nama]),
       daftar: daftarSubjek([{ nama: A.nama, kode: A.kode }, { nama: B.nama, kode: B.kode }]),
       rincian: blokRincian([A, B]), catatan_rincian: catatanRincian(false, berlakuRincian(hari)), total: 'Rp ' + rupiah2(1650000 + d1 + d2),
-      jumlah_cicilan: '2 kali', jadwal_cicilan: teksCicilan({ nama: A.nama, npp: A.npp, div: A.div, kode: A.kode }, {
+      tanggal_janji: tanggalJanji(berlakuRincian(hari), hari), jumlah_cicilan: '2 kali', jadwal_cicilan: teksCicilan({ nama: A.nama, npp: A.npp, div: A.div, kode: A.kode }, {
         jadwal: [{ ke: 1, batas: berlakuRincian(hari), label: bulanKe(-2) + ' s.d. ' + bulanKe(-1), bulan: [1, 2], iuran: 900000, denda: d1 + d2, dendaLalu: 0, ibr: 0, jumlah: 900000 + d1 + d2 },
           { ke: 2, batas: bulanGeser(blth, 1) + '-15', label: bulanKe(0) + ' s.d. ' + bulanKe(1), bulan: [1, 2], iuran: 900000, denda: 0, dendaLalu: 0, ibr: 0, jumlah: 900000 }],
         total: { jumlah: 1800000 + d1 + d2, denda: d1 + d2 }, lunasSd: bulanGeser(blth, 1), tambahDenda: 0, dendaOn: true }),
@@ -5749,12 +5861,12 @@ var KitRedaksi = (function () {
     pasangBawaan: pasangBawaan, bawaan: bawaan, pustaka: pustaka, rapiBaris: rapiBaris, kalimat: kalimat, daftarTemplat: daftarTemplat,
     templatKunci: templatKunci, templatId: templatId, susun: susun, isian: isian, periksa: periksa, pesanIuran: pesanIuran,
     blokRincian: blokRincian, teksRincianSubjek: teksRincianSubjek, teksCicilan: teksCicilan, catatanRincian: catatanRincian, berlakuRincian: berlakuRincian, daftarSubjek: daftarSubjek,
-    sapaan: sapaan, judulNama: judulNama, gabungNama: gabungNama, rupiah2: rupiah2, tanggalPanjang: tanggalPanjang, bulanTahun: bulanTahun,
+    sapaan: sapaan, judulNama: judulNama, gabungNama: gabungNama, rupiah2: rupiah2, tanggalPanjang: tanggalPanjang, tanggalJanji: tanggalJanji, bulanTahun: bulanTahun,
     bulanGeser: bulanGeser, isoLokal: isoLokal, salamJam: salamJam, salamSekarang: salamSekarang, isiSalam: isiSalam,
     noWa: noWa, urlWa: urlWa, urlWaTanpaNomor: urlWaTanpaNomor, contoh: contoh
   };
 })();
-KitRedaksi.pasangBawaan([{"id":"K-pembuka","jenis":"Kalimat","tingkat":"Umum","kunci":"pembuka","nama":"Salam pembuka","isi":"Assalamu'alaikum Warahmatullahi Wabarakatuh.\n{salam} {sapaan}, semoga selalu sehat dan lancar segala urusannya. 🙏"},{"id":"K-sapa_singkat","jenis":"Kalimat","tingkat":"Umum","kunci":"sapa_singkat","nama":"Salam sapa singkat","isi":"Assalamu'alaikum. {salam}, {sapaan}. Semoga selalu sehat dan lancar segala urusannya."},{"id":"K-perkenalan","jenis":"Kalimat","tingkat":"Umum","kunci":"perkenalan","nama":"Perkenalan petugas","isi":"Perkenalkan, saya {petugas} dari BPJS Ketenagakerjaan {kantor} 👋"},{"id":"K-batas_bayar","jenis":"Kalimat","tingkat":"Umum","kunci":"batas_bayar","nama":"Batas bayar","isi":"Agar tercatat tepat bulan dan perlindungan pekerja tetap berjalan, pembayaran dapat dilakukan paling lambat tanggal {batas}. 🗓️✅"},{"id":"K-cara_bayar","jenis":"Kalimat","tingkat":"Umum","kunci":"cara_bayar","nama":"Cara bayar","isi":"📖 Cara bayar iuran dengan kode iuran di atas: https://bit.ly/bayar-iuran-bpjstk"},{"id":"K-kalimat_sipp","jenis":"Kalimat","tingkat":"Umum","kunci":"kalimat_sipp","nama":"Kalimat SIPP","isi":"💻 Bagi Bapak/Ibu yang sudah memiliki akun SIPP, tagihan iuran juga dapat dibentuk secara mandiri melalui menu *Mutasi Data*. Panduan SIPP: https://bit.ly/kode-iuran-sipp"},{"id":"K-abaikan","jenis":"Kalimat","tingkat":"Umum","kunci":"abaikan","nama":"Abaikan bila sudah bayar","isi":"Jika Bapak/Ibu sudah melakukan pembayaran, mohon abaikan pesan ini."},{"id":"K-kendala","jenis":"Kalimat","tingkat":"Umum","kunci":"kendala","nama":"Tawaran bantuan kendala","isi":"Apabila ada kendala terkait kode iuran (billing), silakan menghubungi saya, insyaAllah kami bantu. 🤝"},{"id":"K-terima_kasih","jenis":"Kalimat","tingkat":"Umum","kunci":"terima_kasih","nama":"Terima kasih","isi":"Terima kasih banyak. 🙏😊"},{"id":"K-penutup","jenis":"Kalimat","tingkat":"Umum","kunci":"penutup","nama":"Penutup + tanda tangan","isi":"Hormat saya,\n{petugas}\nBPJS Ketenagakerjaan {kantor}"},{"id":"K-pembuka_grup","jenis":"Kalimat","tingkat":"Umum","kunci":"pembuka_grup","nama":"Salam pembuka grup","isi":"Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\n{salam} Bapak/Ibu sekalian."},{"id":"K-penutup_grup","jenis":"Kalimat","tingkat":"Umum","kunci":"penutup_grup","nama":"Penutup grup","isi":"Terima kasih atas sinergi dan perhatian Bapak/Ibu semua. 🙏"},{"id":"K-Monitor-batas_bayar","jenis":"Kalimat","tingkat":"Monitor","kunci":"batas_bayar","nama":"Batas bayar (SPPG)","isi":"Mohon pembayaran dapat dilakukan paling lambat tanggal {batas} agar perlindungan pengurus dan relawan tetap aktif. 🗓️✅"},{"id":"K-Monitor-penutup_grup","jenis":"Kalimat","tingkat":"Monitor","kunci":"penutup_grup","nama":"Penutup grup (SPPG)","isi":"Matorsakalangkong atas sinergi dan perhatian Bapak/Ibu semua. 🙏"},{"id":"U-sapa_singkat","jenis":"Templat","tingkat":"Umum","kunci":"sapa_singkat","nama":"Sapa singkat","keperluan":"Lainnya","sasaran":"Pembuka percakapan; lanjutkan mengetik sendiri","isi":"{sapa_singkat}"},{"id":"U-perkenalan","jenis":"Templat","tingkat":"Umum","kunci":"perkenalan","nama":"Perkenalan (pesan pertama)","keperluan":"Lainnya","sasaran":"Kontak baru yang belum pernah dihubungi","isi":"{pembuka}\n\n{perkenalan}, izin menghubungi terkait kepesertaan {nama_subjek}."},{"id":"U-rincian","jenis":"Templat","tingkat":"Umum","kunci":"rincian","nama":"Rincian tagihan","keperluan":"Tagihan","sasaran":"Kontak yang masih punya tagihan (yang lunas dilewati)","isi":"{pembuka}\n\nBerikut kami sampaikan rincian tagihan iuran BPJS Ketenagakerjaan per {tanggal}: 📋\n\n{rincian}\n\n{cara_bayar}\n{kalimat_sipp}\n\n{catatan_rincian}\n\n{abaikan} {kendala} {terima_kasih}\n\n{penutup}"},{"id":"U-pengingat","jenis":"Templat","tingkat":"Umum","kunci":"pengingat","nama":"Pengingat bulan ini","keperluan":"Pengingat","sasaran":"Belum bayar bulan ini (awal bulan / H-3 hari bayar)","isi":"{pembuka}\n\nMelalui pesan ini, kami izin menyampaikan pengingat iuran BPJS Ketenagakerjaan bulan {bulan} untuk:\n\n{daftar}\n\n{batas_bayar}\n\n{cara_bayar}\n{kalimat_sipp}\n\n{abaikan} {kendala} {terima_kasih}\n\n{penutup}"},{"id":"U-terima_kasih","jenis":"Templat","tingkat":"Umum","kunci":"terima_kasih","nama":"Terima kasih tepat bulan","keperluan":"Ucapan","sasaran":"Sudah bayar tepat bulan","isi":"{pembuka}\n\nTerima kasih, iuran BPJS Ketenagakerjaan *{nama_subjek}* bulan {bulan} sudah kami terima tepat bulan. 🌟 Apresiasi setinggi-tingginya atas kedisiplinan Bapak/Ibu dan tim. 👍 Semoga seluruh pekerja selalu sehat dan terlindungi. 🙏\n\n{penutup}"},{"id":"U-ibr","jenis":"Templat","tingkat":"Umum","kunci":"ibr","nama":"Lengkapi rincian (IBR)","keperluan":"Tagihan","sasaran":"Ada iuran belum rinci (IBR)","isi":"{pembuka}\n\nTerima kasih, iuran BPJS Ketenagakerjaan *{nama_subjek}* sudah kami terima. 🙏 Namun sebagian masih tercatat sebagai *iuran belum rinci (IBR)*, sehingga belum terhitung sebagai pembayaran bulan berjalan. 📋\n\nMohon bantuan Bapak/Ibu untuk melengkapi rincian tenaga kerja (daftar & upah) agar iuran terposting tepat bulan. Bila ada kendala, kami siap membantu. 🤝\n\n{terima_kasih}\n\n{penutup}"},{"id":"U-undangan","jenis":"Templat","tingkat":"Umum","kunci":"undangan","nama":"Undangan kegiatan","keperluan":"Undangan","sasaran":"Isi nama acara, hari/tanggal, jam, dan tempat saat mengirim","isi":"{pembuka}\n\nDengan hormat, kami mengundang Bapak/Ibu selaku perwakilan {nama_subjek} untuk hadir dalam kegiatan:\n\n🎯 *{acara}*\n🗓️ {hari_tanggal}\n⏰ {jam}\n📍 {tempat}\n\nKehadiran Bapak/Ibu sangat berarti bagi kami. Mohon konfirmasi kehadiran dengan membalas pesan ini ya. 😊\n\n{penutup}"},{"id":"U-pembaruan_data","jenis":"Templat","tingkat":"Umum","kunci":"pembaruan_data","nama":"Pembaruan data kepesertaan","keperluan":"Pemutakhiran data","sasaran":"Data kontak/TK belum lengkap","isi":"{pembuka}\n\nIzin, kami sedang memperbarui data kepesertaan {nama_subjek}. 📝 Mohon bantuan Bapak/Ibu mengonfirmasi:\n\n1️⃣ Nama dan nomor WA PIC/HRD yang bisa kami hubungi\n2️⃣ Jumlah tenaga kerja saat ini\n3️⃣ Email perusahaan\n\nCukup dibalas di WA ini saja. Terima kasih banyak atas bantuannya. 🙏😊\n\n{penutup}"},{"id":"U-ucapan","jenis":"Templat","tingkat":"Umum","kunci":"ucapan","nama":"Ucapan hari besar","keperluan":"Ucapan","sasaran":"Isi ucapannya saat mengirim","isi":"Assalamu'alaikum Warahmatullahi Wabarakatuh.\n{salam} {sapaan}. 🙏\n\n{ucapan}\n\nTerima kasih atas kerja sama {nama_subjek} bersama BPJS Ketenagakerjaan selama ini. Semoga usaha dan seluruh pekerja selalu sehat, aman, dan sejahtera. 🌟\n\n{penutup}"},{"id":"L-sapu","jenis":"Templat","tingkat":"LENSA","kunci":"sapu","nama":"Sapu akhir bulan","keperluan":"Pengingat","sasaran":"Belum posting, tanggal 21 dst. (Hari ini)","isi":"{pembuka}\n\nIzin mengingatkan kembali ya, sampai hari ini iuran BPJS Ketenagakerjaan bulan {bulan} untuk:\n\n{daftar}\n\nbelum kami terima. ⏳ {batas_bayar}\n\n{cara_bayar}\n{kalimat_sipp}\n\n{abaikan} {kendala} {terima_kasih}\n\n{penutup}"},{"id":"L-telat","jenis":"Templat","tingkat":"LENSA","kunci":"telat","nama":"Telat 1 bulan atau lebih","keperluan":"Tagihan","sasaran":"Telat 1 bulan atau lebih (Hari ini)","isi":"{pembuka}\n\nMelalui pesan ini, kami izin menginformasikan bahwa iuran BPJS Ketenagakerjaan berikut masih belum terbayar:\n\n{daftar}\n\nAgar perlindungan pekerja tetap aktif dan tagihan tidak makin menumpuk, mohon pembayaran dapat segera dilakukan. 💪 Bila ada kendala, silakan kabari saya, kami siap membantu mencarikan jalan keluarnya. 🤝\n\n{cara_bayar}\n{kalimat_sipp}\n\n{abaikan} {terima_kasih}\n\n{penutup}"},{"id":"L-cicilan","jenis":"Templat","tingkat":"LENSA","kunci":"cicilan","nama":"Rencana cicilan tunggakan","keperluan":"Tagihan","sasaran":"PK yang ingin membayar tunggakan iuran secara bertahap (Rincian tunggakan › Simulasi cicilan)","isi":"{pembuka}\n\nMenindaklanjuti rencana pembayaran tunggakan iuran BPJS Ketenagakerjaan secara bertahap, berikut kami sampaikan simulasi cicilan {jumlah_cicilan} per {tanggal}: 📋\n\n{jadwal_cicilan}\n\nAgar denda tidak bertambah, mohon setiap cicilan dibayarkan paling lambat pada tanggal yang tertera ya. 🗓️✅\n\n{cara_bayar}\n{kalimat_sipp}\n\n{catatan_rincian}\n\n{kendala} {terima_kasih}\n\n{penutup}"},{"id":"L-ajakan_program","jenis":"Templat","tingkat":"LENSA","kunci":"ajakan_program","nama":"Ajakan melengkapi program (JHT/JP)","keperluan":"Sosialisasi","sasaran":"Badan usaha 2P/3P","isi":"{pembuka}\n\nTerima kasih atas kepercayaan {nama_subjek} kepada BPJS Ketenagakerjaan. 💙\n\nSaat ini perlindungan pekerja di {nama_subjek} mengikuti program {program}. Kami ingin mengajak Bapak/Ibu melengkapi perlindungan dengan Jaminan Hari Tua (JHT) dan Jaminan Pensiun (JP), agar pekerja punya tabungan hari tua dan penghasilan bulanan saat pensiun. 🌱\n\nBila berkenan, kami siap menjelaskan simulasi iurannya, lewat WA atau kami datang ke tempat. 🤝\n\n{penutup}"},{"id":"M-pendaftaran","jenis":"Templat","tingkat":"Monitor","kunci":"pendaftaran","nama":"Tindak lanjut pendaftaran","keperluan":"Lainnya","sasaran":"SPPG belum terdaftar / menunggu iuran pertama","isi":"{pembuka}\n\nIzin menindaklanjuti kepesertaan BPJS Ketenagakerjaan untuk *{nama_subjek}* ({yayasan}). 📝\n\nMohon kabar perkembangannya ya, Bapak/Ibu. Bila ada kendala data atau pembayaran iuran pertama, kami siap membantu. 🤝\n\n{terima_kasih}\n\n{penutup}"},{"id":"M-grup_harian","jenis":"Templat","tingkat":"Monitor","kunci":"grup_harian","nama":"Laporan grup harian","keperluan":"Laporan grup","sasaran":"Grup WA Kepala SPPG, koordinator yayasan, internal BPJSTK","isi":"{pembuka_grup}\n\nIzin kami sampaikan Update Progres Kepesertaan SPPG per {tanggal_data}\n\n{rekap_pendaftaran}{rekap_iuran}{baru_bayar}{daftar_nama}Mohon bantuan Bapak/Ibu Kepala SPPG dan Perwakilan Yayasan untuk segera melakukan pendaftaran serta pembayaran iuran *paling lambat tanggal {batas_hari}* setiap bulannya demi menghindari denda dan memastikan kelancaran pelayanan jika terjadi risiko.\n\n{penutup_grup}"},{"id":"M-grup_pendaftaran","jenis":"Templat","tingkat":"Monitor","kunci":"grup_pendaftaran","nama":"Laporan pendaftaran (grup)","keperluan":"Laporan grup","sasaran":"Grup WA saat rekap pendaftaran diperbarui","isi":"{pembuka_grup}\n\nIzin kami sampaikan Update Pendaftaran Kepesertaan SPPG per {tanggal_data}\n\n{rekap_pendaftaran}{daftar_setor}{daftar_belum}Mohon bantuan Bapak/Ibu Kepala SPPG dan Perwakilan Yayasan untuk segera menyelesaikan pendaftaran serta pembayaran iuran pertama. Bila ada kendala, kami siap membantu. 🤝\n\n{penutup_grup}"}]);
+KitRedaksi.pasangBawaan([{"id":"K-pembuka","jenis":"Kalimat","tingkat":"Umum","kunci":"pembuka","nama":"Salam pembuka","isi":"Assalamu'alaikum Warahmatullahi Wabarakatuh.\n{salam} {sapaan}, semoga selalu sehat dan lancar segala urusannya. 🙏"},{"id":"K-sapa_singkat","jenis":"Kalimat","tingkat":"Umum","kunci":"sapa_singkat","nama":"Salam sapa singkat","isi":"Assalamu'alaikum. {salam}, {sapaan}. Semoga selalu sehat dan lancar segala urusannya."},{"id":"K-perkenalan","jenis":"Kalimat","tingkat":"Umum","kunci":"perkenalan","nama":"Perkenalan petugas","isi":"Perkenalkan, saya {petugas} dari BPJS Ketenagakerjaan {kantor} 👋"},{"id":"K-batas_bayar","jenis":"Kalimat","tingkat":"Umum","kunci":"batas_bayar","nama":"Batas bayar","isi":"Agar tercatat tepat bulan dan perlindungan pekerja tetap berjalan, pembayaran dapat dilakukan paling lambat tanggal {batas}. 🗓️✅"},{"id":"K-cara_bayar","jenis":"Kalimat","tingkat":"Umum","kunci":"cara_bayar","nama":"Cara bayar","isi":"📖 Cara bayar iuran dengan kode iuran di atas: https://bit.ly/bayar-iuran-bpjstk"},{"id":"K-kalimat_sipp","jenis":"Kalimat","tingkat":"Umum","kunci":"kalimat_sipp","nama":"Kalimat SIPP","isi":"💻 Bagi Bapak/Ibu yang sudah memiliki akun SIPP, tagihan iuran juga dapat dibentuk secara mandiri melalui menu *Mutasi Data*. Panduan SIPP: https://bit.ly/kode-iuran-sipp"},{"id":"K-abaikan","jenis":"Kalimat","tingkat":"Umum","kunci":"abaikan","nama":"Abaikan bila sudah bayar","isi":"Jika Bapak/Ibu sudah melakukan pembayaran, mohon abaikan pesan ini."},{"id":"K-kendala","jenis":"Kalimat","tingkat":"Umum","kunci":"kendala","nama":"Tawaran bantuan kendala","isi":"Apabila ada kendala terkait kode iuran (billing), silakan menghubungi saya, insyaAllah kami bantu. 🤝"},{"id":"K-terima_kasih","jenis":"Kalimat","tingkat":"Umum","kunci":"terima_kasih","nama":"Terima kasih","isi":"Terima kasih banyak. 🙏😊"},{"id":"K-penutup","jenis":"Kalimat","tingkat":"Umum","kunci":"penutup","nama":"Penutup + tanda tangan","isi":"Hormat saya,\n{petugas}\nBPJS Ketenagakerjaan {kantor}"},{"id":"K-pembuka_grup","jenis":"Kalimat","tingkat":"Umum","kunci":"pembuka_grup","nama":"Salam pembuka grup","isi":"Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\n{salam} Bapak/Ibu sekalian."},{"id":"K-penutup_grup","jenis":"Kalimat","tingkat":"Umum","kunci":"penutup_grup","nama":"Penutup grup","isi":"Terima kasih atas sinergi dan perhatian Bapak/Ibu semua. 🙏"},{"id":"K-Monitor-batas_bayar","jenis":"Kalimat","tingkat":"Monitor","kunci":"batas_bayar","nama":"Batas bayar (SPPG)","isi":"Mohon pembayaran dapat dilakukan paling lambat tanggal {batas} agar perlindungan pengurus dan relawan tetap aktif. 🗓️✅"},{"id":"K-Monitor-penutup_grup","jenis":"Kalimat","tingkat":"Monitor","kunci":"penutup_grup","nama":"Penutup grup (SPPG)","isi":"Matorsakalangkong atas sinergi dan perhatian Bapak/Ibu semua. 🙏"},{"id":"U-sapa_singkat","jenis":"Templat","tingkat":"Umum","kunci":"sapa_singkat","nama":"Sapa singkat","keperluan":"Lainnya","sasaran":"Pembuka percakapan; lanjutkan mengetik sendiri","isi":"{sapa_singkat}"},{"id":"U-perkenalan","jenis":"Templat","tingkat":"Umum","kunci":"perkenalan","nama":"Perkenalan (pesan pertama)","keperluan":"Lainnya","sasaran":"Kontak baru yang belum pernah dihubungi","isi":"{pembuka}\n\n{perkenalan}, izin menghubungi terkait kepesertaan {nama_subjek}."},{"id":"U-rincian","jenis":"Templat","tingkat":"Umum","kunci":"rincian","nama":"Rincian tagihan","keperluan":"Tagihan","sasaran":"Kontak yang masih punya tagihan (yang lunas dilewati)","isi":"{pembuka}\n\nBerikut kami sampaikan rincian tagihan iuran BPJS Ketenagakerjaan per {tanggal}: 📋\n\n{rincian}\n\n{cara_bayar}\n{kalimat_sipp}\n\n{catatan_rincian}\n\n{abaikan} {kendala} {terima_kasih}\n\n{penutup}"},{"id":"U-pengingat","jenis":"Templat","tingkat":"Umum","kunci":"pengingat","nama":"Pengingat bulan ini","keperluan":"Pengingat","sasaran":"Belum bayar bulan ini (awal bulan / H-3 hari bayar)","isi":"{pembuka}\n\nMelalui pesan ini, kami izin menyampaikan pengingat iuran BPJS Ketenagakerjaan bulan {bulan} untuk:\n\n{daftar}\n\n{batas_bayar}\n\n{cara_bayar}\n{kalimat_sipp}\n\n{abaikan} {kendala} {terima_kasih}\n\n{penutup}"},{"id":"U-terima_kasih","jenis":"Templat","tingkat":"Umum","kunci":"terima_kasih","nama":"Terima kasih tepat bulan","keperluan":"Ucapan","sasaran":"Sudah bayar tepat bulan","isi":"{pembuka}\n\nTerima kasih, iuran BPJS Ketenagakerjaan *{nama_subjek}* bulan {bulan} sudah kami terima tepat bulan. 🌟 Apresiasi setinggi-tingginya atas kedisiplinan Bapak/Ibu dan tim. 👍 Semoga seluruh pekerja selalu sehat dan terlindungi. 🙏\n\n{penutup}"},{"id":"U-ibr","jenis":"Templat","tingkat":"Umum","kunci":"ibr","nama":"Lengkapi rincian (IBR)","keperluan":"Tagihan","sasaran":"Ada iuran belum rinci (IBR)","isi":"{pembuka}\n\nTerima kasih, iuran BPJS Ketenagakerjaan *{nama_subjek}* sudah kami terima. 🙏 Namun sebagian masih tercatat sebagai *iuran belum rinci (IBR)*, sehingga belum terhitung sebagai pembayaran bulan berjalan. 📋\n\nMohon bantuan Bapak/Ibu untuk melengkapi rincian tenaga kerja (daftar & upah) agar iuran terposting tepat bulan. Bila ada kendala, kami siap membantu. 🤝\n\n{terima_kasih}\n\n{penutup}"},{"id":"U-undangan","jenis":"Templat","tingkat":"Umum","kunci":"undangan","nama":"Undangan kegiatan","keperluan":"Undangan","sasaran":"Isi nama acara, hari/tanggal, jam, dan tempat saat mengirim","isi":"{pembuka}\n\nDengan hormat, kami mengundang Bapak/Ibu selaku perwakilan {nama_subjek} untuk hadir dalam kegiatan:\n\n🎯 *{acara}*\n🗓️ {hari_tanggal}\n⏰ {jam}\n📍 {tempat}\n\nKehadiran Bapak/Ibu sangat berarti bagi kami. Mohon konfirmasi kehadiran dengan membalas pesan ini ya. 😊\n\n{penutup}"},{"id":"U-pembaruan_data","jenis":"Templat","tingkat":"Umum","kunci":"pembaruan_data","nama":"Pembaruan data kepesertaan","keperluan":"Pemutakhiran data","sasaran":"Data kontak/TK belum lengkap","isi":"{pembuka}\n\nIzin, kami sedang memperbarui data kepesertaan {nama_subjek}. 📝 Mohon bantuan Bapak/Ibu mengonfirmasi:\n\n1️⃣ Nama dan nomor WA PIC/HRD yang bisa kami hubungi\n2️⃣ Jumlah tenaga kerja saat ini\n3️⃣ Email perusahaan\n\nCukup dibalas di WA ini saja. Terima kasih banyak atas bantuannya. 🙏😊\n\n{penutup}"},{"id":"U-ucapan","jenis":"Templat","tingkat":"Umum","kunci":"ucapan","nama":"Ucapan hari besar","keperluan":"Ucapan","sasaran":"Isi ucapannya saat mengirim","isi":"Assalamu'alaikum Warahmatullahi Wabarakatuh.\n{salam} {sapaan}. 🙏\n\n{ucapan}\n\nTerima kasih atas kerja sama {nama_subjek} bersama BPJS Ketenagakerjaan selama ini. Semoga usaha dan seluruh pekerja selalu sehat, aman, dan sejahtera. 🌟\n\n{penutup}"},{"id":"L-sapu","jenis":"Templat","tingkat":"LENSA","kunci":"sapu","nama":"Sapu akhir bulan","keperluan":"Pengingat","sasaran":"Belum posting, tanggal 21 dst. (Hari ini)","isi":"{pembuka}\n\nIzin mengingatkan kembali ya, sampai hari ini iuran BPJS Ketenagakerjaan bulan {bulan} untuk:\n\n{daftar}\n\nbelum kami terima. ⏳ {batas_bayar}\n\n{cara_bayar}\n{kalimat_sipp}\n\n{abaikan} {kendala} {terima_kasih}\n\n{penutup}"},{"id":"L-telat","jenis":"Templat","tingkat":"LENSA","kunci":"telat","nama":"Telat 1 bulan atau lebih","keperluan":"Tagihan","sasaran":"Telat 1 bulan atau lebih (Hari ini)","isi":"{pembuka}\n\nMelalui pesan ini, kami izin menginformasikan bahwa iuran BPJS Ketenagakerjaan berikut masih belum terbayar:\n\n{daftar}\n\nAgar perlindungan pekerja tetap aktif dan tagihan tidak makin menumpuk, mohon pembayaran dapat segera dilakukan. 💪 Bila ada kendala, silakan kabari saya, kami siap membantu mencarikan jalan keluarnya. 🤝\n\n{cara_bayar}\n{kalimat_sipp}\n\n{abaikan} {terima_kasih}\n\n{penutup}"},{"id":"L-cicilan","jenis":"Templat","tingkat":"LENSA","kunci":"cicilan","nama":"Rencana cicilan tunggakan","keperluan":"Tagihan","sasaran":"PK yang ingin membayar tunggakan iuran secara bertahap (Rincian tunggakan › Simulasi cicilan)","isi":"{pembuka}\n\nMenindaklanjuti rencana pembayaran tunggakan iuran BPJS Ketenagakerjaan secara bertahap, berikut kami sampaikan simulasi cicilan {jumlah_cicilan} per {tanggal}: 📋\n\n{jadwal_cicilan}\n\nAgar denda tidak bertambah, mohon setiap cicilan dibayarkan paling lambat pada tanggal yang tertera ya. 🗓️✅\n\n{cara_bayar}\n{kalimat_sipp}\n\n{catatan_rincian}\n\n{kendala} {terima_kasih}\n\n{penutup}"},{"id":"L-janji","jenis":"Templat","tingkat":"LENSA","kunci":"janji","nama":"Pengingat janji bayar","keperluan":"Pengingat","sasaran":"PK yang berjanji membayar di tanggal tertentu (tombol Ingatkan)","isi":"{pembuka}\n\nIzin mengingatkan ya, sesuai informasi Bapak/Ibu, iuran BPJS Ketenagakerjaan berikut rencananya dibayar *{tanggal_janji}*: 🗓️\n\n{rincian}\n\n{cara_bayar}\n{kalimat_sipp}\n\n{catatan_rincian}\n\n{abaikan} {kendala} {terima_kasih}\n\n{penutup}"},{"id":"L-janji_lewat","jenis":"Templat","tingkat":"LENSA","kunci":"janji_lewat","nama":"Janji bayar terlewat","keperluan":"Pengingat","sasaran":"Tanggal janjinya sudah lewat, iurannya belum masuk (tombol Ingatkan)","isi":"{pembuka}\n\nIzin menindaklanjuti rencana pembayaran iuran BPJS Ketenagakerjaan *{tanggal_janji}*. Sampai hari ini pembayaran berikut belum kami terima: ⏳\n\n{rincian}\n\nMohon kabarnya ya, Bapak/Ibu, kapan bisa dibayarkan. Bila ada kendala, kami siap membantu mencarikan jalan keluarnya. 🤝\n\n{cara_bayar}\n{kalimat_sipp}\n\n{catatan_rincian}\n\n{abaikan} {terima_kasih}\n\n{penutup}"},{"id":"L-ajakan_program","jenis":"Templat","tingkat":"LENSA","kunci":"ajakan_program","nama":"Ajakan melengkapi program (JHT/JP)","keperluan":"Sosialisasi","sasaran":"Badan usaha 2P/3P","isi":"{pembuka}\n\nTerima kasih atas kepercayaan {nama_subjek} kepada BPJS Ketenagakerjaan. 💙\n\nSaat ini perlindungan pekerja di {nama_subjek} mengikuti program {program}. Kami ingin mengajak Bapak/Ibu melengkapi perlindungan dengan Jaminan Hari Tua (JHT) dan Jaminan Pensiun (JP), agar pekerja punya tabungan hari tua dan penghasilan bulanan saat pensiun. 🌱\n\nBila berkenan, kami siap menjelaskan simulasi iurannya, lewat WA atau kami datang ke tempat. 🤝\n\n{penutup}"},{"id":"M-pendaftaran","jenis":"Templat","tingkat":"Monitor","kunci":"pendaftaran","nama":"Tindak lanjut pendaftaran","keperluan":"Lainnya","sasaran":"SPPG belum terdaftar / menunggu iuran pertama","isi":"{pembuka}\n\nIzin menindaklanjuti kepesertaan BPJS Ketenagakerjaan untuk *{nama_subjek}* ({yayasan}). 📝\n\nMohon kabar perkembangannya ya, Bapak/Ibu. Bila ada kendala data atau pembayaran iuran pertama, kami siap membantu. 🤝\n\n{terima_kasih}\n\n{penutup}"},{"id":"M-grup_harian","jenis":"Templat","tingkat":"Monitor","kunci":"grup_harian","nama":"Laporan grup harian","keperluan":"Laporan grup","sasaran":"Grup WA Kepala SPPG, koordinator yayasan, internal BPJSTK","isi":"{pembuka_grup}\n\nIzin kami sampaikan Update Progres Kepesertaan SPPG per {tanggal_data}\n\n{rekap_pendaftaran}{rekap_iuran}{baru_bayar}{daftar_nama}Mohon bantuan Bapak/Ibu Kepala SPPG dan Perwakilan Yayasan untuk segera melakukan pendaftaran serta pembayaran iuran *paling lambat tanggal {batas_hari}* setiap bulannya demi menghindari denda dan memastikan kelancaran pelayanan jika terjadi risiko.\n\n{penutup_grup}"},{"id":"M-grup_pendaftaran","jenis":"Templat","tingkat":"Monitor","kunci":"grup_pendaftaran","nama":"Laporan pendaftaran (grup)","keperluan":"Laporan grup","sasaran":"Grup WA saat rekap pendaftaran diperbarui","isi":"{pembuka_grup}\n\nIzin kami sampaikan Update Pendaftaran Kepesertaan SPPG per {tanggal_data}\n\n{rekap_pendaftaran}{daftar_setor}{daftar_belum}Mohon bantuan Bapak/Ibu Kepala SPPG dan Perwakilan Yayasan untuk segera menyelesaikan pendaftaran serta pembayaran iuran pertama. Bila ada kendala, kami siap membantu. 🤝\n\n{penutup_grup}"}]);
 window.KitRedaksi = KitRedaksi;
 var RESEP_APP = {"nama":"LENSA PK","kode":"lensa-pk","tingkat":"LENSA","label":"MASTER","subjek":"PK","alamat":"https://hibahtiar.github.io/lensa-pk/","warna":{"utama":"#0E5A5F","utama2":"#157A80","gelap":"#0A4347","aksen":"#C9972B"},"peran":["Pemilik","Pelaksana","Mitra","Pengamat"],"modul":[{"nama":"pesan-wa","aktif":true,"pengaturan":{"ubahRedaksi":["Pemilik"],"batasHari":26,"jedaKontakHari":7,"maksKontakHari":40,"tandaDaftar":"📌","catatan":"Angka di atas hanya bawaan; yang berlaku adalah tab PENGATURAN (batas_aman_posting, jeda_kontak_hari, batas_daftar_harian, penanda_daftar)."}}]};
 /* === kit/alat.js === */
@@ -6141,7 +6253,9 @@ CSS_PESAN_WA += "\n:host([data-malam]){--utama:#56C5BC;--utama2:#3AA59D;--gelap:
  * ==========================================================================
  */
 
-var VERSI = '1.46'; // 1.46 (23 Des 2026): alur grup — PERUSAHAAN.grup_penerima (siapa yang menerima tagihan satu grup), apiAturGrup menerima penerima, PK bergrup ditagih ke penerimanya (Hubungi, Cegah migrasi)
+var VERSI = '1.47'; // 1.47 (29 Des 2026): TK Aktif Monitoring — letak kolom TK dipastikan dengan rumus Jumlah = TK Aktif + TK NA (file beberapa pembina sempat bergeser), data 23 & 28 Des dipulihkan;
+// janji bayar: janji terakhir yang berlaku per PK (janjiBayar_), bisa diganti / dibatalkan, agendanya ikut; templat pengingat janji; rekap ITW/ITB dicocokkan dengan rekap pembina sendiri di file beberapa pembina
+// 1.46 (23 Des 2026): alur grup — PERUSAHAAN.grup_penerima (siapa yang menerima tagihan satu grup), apiAturGrup menerima penerima, PK bergrup ditagih ke penerimanya (Hubungi, Cegah migrasi)
 // 1.45 (23 Des 2026): editan tidak hilang — riwayat perubahan (RIWAYAT_UBAH, Kembalikan), yang diubah terakhir menang per isian, gangguan sementara tetap di antrean,
 // isi yang ditolak disimpan (TERTOLAK), ID baris dari nomor tindakan; PK baru masuk otomatis & pembina/status mengikuti ITW/ITB; satu pembaca alamat (Palengaan dll.); menu Rapikan data
 // 1.44 (4 Des 2026): Rencana kunjungan mingguan — JADWAL.rencana/urutan/kategori, apiSimpanRencanaKunjungan (satu agenda per PK, agenda lama yang tertunda → "Tidak sempat"), kunjungan dari rencana dicatat sebagai kontak menagih + alasan & janji bayar, daftar tanggal posting per PK (bayarList) untuk hasil kunjungan · 1.43 (4 Des 2026): tangga tindak lanjut (riwayat penagihan per PK: tindak), alasan belum bayar (LOG_INTERAKSI.alasan), Hari ini menandai PK yang lewat hari bayar biasanya (1–3 hari), PK bergeotag lapangan tidak lagi diusulkan "Alamat berbeda" dari Data BU, alamat terdaftar Data BU ke aplikasi, apiUraiTitik (desa & kecamatan dari titik, Google + daftar resmi KitWilayah) · 1.42 (4 Des 2026): alamat PK yang kosong diisi otomatis dari Data BU (saat impor & hitung ulang; alamat yang sudah ada tetap lewat Tinjau), riwayat "dihubungi" 3 bulan ("terakhir 6 Nov" bukan "belum pernah") · 1.41 (3 Des 2026): data PK untuk aplikasi membawa rate JKK (rateJkk, dari PERUSAHAAN.rate_jkk) untuk Simulasi perubahan pekerja · 1.40 (3 Des 2026): centang di daftar Tagih (ringkasan "Tagih …") dicatat & bisa dibatalkan seperti centang piutang · 1.39 (30 Nov 2026): tanda "Ditagih lewat surat" per PK (PERUSAHAAN/PK_LAIN.tagih_surat; dari LENSA atau centang tagihan MyTagihan lewat Hub 1.11) — dilewati daftar Hubungi Hari ini, tetap dihitung target; apiTagihSurat; templat L-cicilan ditambahkan ke REDAKSI; rumus denda jatuh tempo tgl 15 (kit/denda.js, di aplikasi). // 1.38: Pilih pembina — binaan pembina lain & seluruh KC (paket dari Gudang lewat Hub 1.10, apiMuatBinaan/apiPaketBinaan/apiDaftarPembina), perubahan PK pembina lain di tab PK_LAIN, catatan bertanda pembina (tidak dihitung ke KPI sendiri), Analisa KC juga untuk Pelaksana, pembina utama per perangkat · 1.37: centang "Tindak lanjut piutang" (per kelas / per tahun) tercatat di LOG_INTERAKSI dengan judulnya sendiri · 1.36 (Tahap 7 bagian 2): Gudang menyimpan salinan laporan Proyek Jakon Aktif dari SIGAP Jakon (Hub 1.9), tombol Ambil sekarang di Pusat Kendali · 1.35 (LENSA Suite Tahap 6): Analisa KC (tab ANALISA_KC dari Hub, apiAnalisaKc di perangkat Pemilik, apiPerbaruiAnalisaKc) ·
@@ -7331,7 +7445,14 @@ function pindahDataVersi_() {
   if (lama && versiKurang_(lama, '1.6')) { try { buatPengingatImpor_(); } catch (e) { /* diam */ } }
   // 1.39: templat bawaan baru (Rencana cicilan) ditambahkan ke REDAKSI bila belum ada; templat lain tidak disentuh
   if (lama && versiKurang_(lama, '1.39')) { try { tambahRedaksiBaru_(['L-cicilan']); } catch (e) { Logger.log('REDAKSI 1.39: ' + e.message); } }
+  // 1.47: templat pengingat janji bayar; kolom TK Monitoring yang bergeser dipulihkan (hanya di spreadsheet; di perangkat dibetulkan saat dibaca)
+  var pulih = 0;
+  if (lama && versiKurang_(lama, '1.47')) {
+    try { tambahRedaksiBaru_(['L-janji', 'L-janji_lewat']); } catch (e) { Logger.log('REDAKSI 1.47: ' + e.message); }
+    if (typeof hubSimpanLaporan_ === 'function') { try { pulih = pulihkanTkMonitoring_(); } catch (e) { try { catatGalat_('pulihkanTkMonitoring_', e.message, VERSI, 'server'); } catch (e2) { /* diam */ } } }
+  }
   try { PropertiesService.getScriptProperties().setProperty('VERSI_DB', VERSI); } catch (e) { /* diam */ }
+  if (pulih) { try { hitungUlang_(); } catch (e) { try { catatGalat_('hitungUlang_ sesudah TK dipulihkan', e.message, VERSI, 'server'); } catch (e2) { /* diam */ } } } // STATUS_PK di spreadsheet dibaca semua perangkat
 }
 
 function perbaruiTemplat_() {
@@ -7651,6 +7772,10 @@ function imporItw_(data, ctx) {
   var jItb = rows.filter(function (o) { return o.itb === 'Y'; }).length;
   var cek = 'PK ' + rows.length + ' · ITW ' + jItw + ' · ITB ' + jItb;
   var rekap = ctx.rekap !== undefined ? ctx.rekap : bacaRekapItw_(ctx.grid);
+  if (rekap && rekap.semua && rekap.semua.length > 1) { // 1.47: file beberapa pembina berisi rekap tiap pembina → yang jumlah PK-nya sama dengan binaan ini
+    var jarak = function (x) { return Math.abs(x.aktif - rows.length) * 1000 + Math.abs(x.itw - jItw) + Math.abs(x.itb - jItb); };
+    rekap = rekap.semua.slice().sort(function (a, b) { return jarak(a) - jarak(b); })[0];
+  }
   if (rekap) {
     var cocok = rekap.aktif === rows.length && rekap.itw === jItw && rekap.itb === jItb;
     cek += cocok ? ' · cocok dengan rekap pembina' : ' · BEDA dengan rekap pembina (PK ' + rekap.aktif + ', ITW ' + rekap.itw + ', ITB ' + rekap.itb + ')';
@@ -7725,6 +7850,12 @@ function imporMonitoring_(data, ctx) {
   var semua = Object.keys(byNpp).map(function (k) { return byNpp[k]; });
   var aktif = semua.filter(function (o) { return !o.blth_na; });
   var tkCek = aktif.filter(function (o) { return o.tk_jumlah && o.tk_jumlah !== o.tk_aktif + o.tk_na; }).length;
+  // 1.47: jumlah TK yang tidak bisa dipastikan tidak dipakai; angka laporan sebelumnya dipertahankan (dulu hanya dicatat di riwayat impor)
+  var tkRagu = tkCek > aktif.length * 0.1;
+  if (tkRagu) {
+    var sblm = petaMonitoringTerbaru_();
+    semua.forEach(function (o) { var l = sblm[o.npp]; ['tk_tambah', 'tk_kurang', 'tk_aktif', 'tk_na', 'tk_jumlah'].forEach(function (k) { o[k] = l ? angka_(l[k]) : 0; }); });
+  }
 
   var m = bacaTab_('PERUSAHAAN').data, peta = {};
   m.forEach(function (o) { peta[String(o.npp)] = o; });
@@ -7745,10 +7876,12 @@ function imporMonitoring_(data, ctx) {
   tambahBaris_('RIWAYAT_BAYAR', baruRw);
 
   var hasil = { periode: periode, aktif: aktif.length, baru: 0, berubah: 0,
-    cek: 'PK aktif ' + aktif.length + ' · riwayat bayar baru ' + baruRw.length + (tkCek ? ' · ' + tkCek + ' baris jumlah TK tidak sama dengan aktif + NA' : '') + catatanLap, pesan: '' };
+    cek: 'PK aktif ' + aktif.length + ' · riwayat bayar baru ' + baruRw.length + (tkRagu ? ' · PERHATIAN: jumlah TK di file ini tidak bisa dipastikan (' + tkCek + ' baris tidak sama dengan aktif + NA), dipakai angka laporan sebelumnya' : tkCek ? ' · ' + tkCek + ' baris jumlah TK tidak sama dengan aktif + NA' : '') +
+      (/^(rumus|dipulihkan|sebagian)$/.test((ctx.an || {}).tk || '') ? ' · kolom TK dipastikan dengan rumus' : '') + ' · TK aktif ' + aktif.reduce(function (s, o) { return s + o.tk_aktif; }, 0) + catatanLap, pesan: '' };
   // komponen churn tahun berjalan (modul Analisa), dihitung setelah master diperbarui agar tanda non-ASN sudah memakai skala terbaru;
   // galatnya tidak menggagalkan impor
   var selesai = function () {
+    if (tkRagu) return hasil;
     try {
       var ch = simpanChurnDariMonitoring_(semua, lap, periode);
       if (ch !== null && ch !== undefined) hasil.cek += ' · churn TK ' + namaBulan_(lap) + ' ' + persenTampil_(ch);
@@ -8112,10 +8245,40 @@ function pengurusDariDbu_(d) {
   };
 }
 
+/** 1.47: tab MONITORING per unggahan; kolom TK unggahan yang bergeser (23 & 28 Des 2026) dibetulkan di memori. t.pulih = { kunci unggahan: hasil }. */
+function bacaMonitoring_() {
+  var t = bacaTab_('MONITORING'), per = {}; t.pulih = {};
+  t.data.forEach(function (o) { var k = String(o.id_impor || '') + '|' + String(o.periode instanceof Date ? tg_(o.periode) : o.periode) + '|' + String(o.periode_laporan); (per[k] = per[k] || []).push(o); });
+  Object.keys(per).forEach(function (k) { var h = KitImpor.pulihkanTk(per[k]); if (h === 'dipulihkan' || h === 'sebagian') t.pulih[k] = { cara: h, baris: per[k] }; });
+  return t;
+}
+/** 1.47: pemulihan sekali di spreadsheet: baris MONITORING ditulis ulang, komponen churn bulan itu dihitung lagi.
+ *  Saat bergeser: tk_akuisisi terisi 0, tk_keluar terisi Penambahan, tk_awal = Pengurangan + Penambahan → angka aslinya bisa diturunkan tanpa unggah ulang. */
+function pulihkanTkMonitoring_() {
+  var t = bacaMonitoring_(), kunci = Object.keys(t.pulih);
+  if (!kunci.length) return 0;
+  tulisTab_('MONITORING', t.data);
+  var per = {}, kpi = bacaTab_('KPI_BULANAN');
+  try { bacaTab_('PERUSAHAAN').data.forEach(function (o) { per[String(o.npp)] = o; }); } catch (e) { /* diam */ }
+  kunci.forEach(function (k) {
+    var x = t.pulih[k], p = k.split('|'), lap = keBlth_(p[2]), o = kpi.data.filter(function (r) { return keBlth_(r.bulan) === lap; })[0];
+    if (x.cara !== 'dipulihkan' || !o || String(o.sumber_churn || '').indexOf('cetak ' + tglIndo_(keTanggal_(p[1]))) < 0 || angka_(o.tk_akuisisi) || !angka_(o.tk_awal)) return;
+    var A = 0, AN = 0;
+    x.baris.forEach(function (r) {
+      var m = per[String(r.npp)], tk = angka_(r.tk_aktif), na = m && (m.non_asn === 'Ya' || m.non_asn === 'Tidak') ? m.non_asn === 'Ya' : tebakNonAsn_(r.nama, r.skala, tebakSegmen_(r.nama, '', r.skala)) === 'Ya';
+      A += tk; if (na) AN += tk;
+    });
+    var T = angka_(o.tk_keluar), K = angka_(o.tk_awal) - T, TN = angka_(o.tk_keluar_non_asn), KN = angka_(o.tk_awal_non_asn) - TN;
+    o.tk_awal = A - T + K; o.tk_akuisisi = T; o.tk_keluar = K; o.tk_awal_non_asn = AN - TN + KN; o.tk_akuisisi_non_asn = TN; o.tk_keluar_non_asn = KN;
+    ubahSel_('KPI_BULANAN', o, ['tk_awal', 'tk_akuisisi', 'tk_keluar', 'tk_awal_non_asn', 'tk_akuisisi_non_asn', 'tk_keluar_non_asn']);
+  });
+  return kunci.length;
+}
+
 function petaMonitoringTerbaru_() {
   var peta = {};
   try {
-    bacaTab_('MONITORING').data.forEach(function (o) {
+    bacaMonitoring_().data.forEach(function (o) {
       var k = String(o.npp), cur = peta[k];
       var kunci = String(o.periode) + '|' + String(o.periode_laporan);
       if (!cur || kunci > cur._kunci) { o._kunci = kunci; peta[k] = o; }
@@ -8687,7 +8850,7 @@ function muatData_() {
   D.itwSemua = itwAll;
 
   D.mon = {}; D.periodeMon = ''; D.monPer = {};
-  bacaTab_('MONITORING').data.forEach(function (o) {
+  bacaMonitoring_().data.forEach(function (o) {
     o.npp = String(o.npp);
     o.periode = tg_(o.periode);
     if (o.blth_na) return;
@@ -9124,10 +9287,12 @@ function tulisHariIni_(D, R, tanpaTulis) {
     : tahap.kode === 'telepon' ? tanggalBulan_(blth, Pn_('telepon_akhir_tgl'))
     : tambahHari_(batasTgl, 1);
 
+  var jb = janjiBayar_(D.log), janjiLunas = bayarSejakJanji_(jb, bayarTerakhir_(D.mon)); // 1.47: satu janji terakhir yang berlaku per PK
   var calon = [], tanpaKontak = 0, sudahDihubungi = 0, lewatSurat = [];
   R.forEach(function (r) {
     if (r.itb === 'Y') return;
     if (tagihSurat_(D.per && D.per[r.npp])) { lewatSurat.push(r); return; } // 1.39: ditagih lewat surat — tidak masuk daftar Hubungi (tetap dihitung target)
+    if (jb[r.npp] && jb[r.npp].tgl >= hi && !janjiLunas[r.npp]) { sudahDihubungi++; return; } // 1.47: sudah berjanji dan tanggalnya belum lewat → diingatkan dari daftar Janji, bukan Prioritas
     var alasan = null, hb = +r.hari_bayar_tipikal || 0;
     if (tahap.kode === 'awal') {
       if (r.koef >= 2) alasan = 'telat';
@@ -9231,10 +9396,9 @@ function tulisHariIni_(D, R, tanpaTulis) {
   });
   var itbNow = {}, namaPk = {};
   R.forEach(function (r) { itbNow[r.npp] = r.itb === 'Y'; namaPk[r.npp] = r.nama; });
-  var janji = D.log.filter(function (o) {
-    var t = keTanggal_(o.tgl_tindak_lanjut);
-    return t && t <= hi && (o.komitmen || o.status === 'Janji bayar') && !itbNow[String(o.npp)] && namaPk[String(o.npp)];
-  });
+  // 1.47: yang diganti, dibatalkan, atau sudah dibayar tidak tampil
+  var janji = Object.keys(jb).filter(function (n) { return jb[n].tgl && jb[n].tgl <= hi && !itbNow[n] && namaPk[n] && !janjiLunas[n]; })
+    .sort(function (a, b) { return jb[a].tgl < jb[b].tgl ? -1 : jb[a].tgl > jb[b].tgl ? 1 : 0; }).map(function (n) { return { npp: n, komitmen: jb[n].ket, tgl_tindak_lanjut: jb[n].tgl }; });
   if (janji.length) {
     baris(['', 'Janji bayar jatuh tempo (belum terposting)'], 'bagian');
     janji.slice(0, 10).forEach(function (o) {
@@ -9484,21 +9648,32 @@ function ambilJanjiBayar() {
   kabar_(n ? n + ' janji bayar dimasukkan ke JADWAL sebagai "Cek janji bayar".' : 'Tidak ada janji bayar baru di LOG_INTERAKSI (isi kolom komitmen dan tgl_tindak_lanjut).');
 }
 
-function ambilJanjiBayar_() {
-  var log = bacaTab_('LOG_INTERAKSI').data, t = bacaTab_('JADWAL'), ada = {};
-  t.data.forEach(function (o) { var m = String(o.catatan || '').match(/log (L\d+)/); if (m) ada[m[1]] = true; });
-  var nama = {};
+/** Janji bayar yang berlaku → JADWAL (satu agenda per janji). 1.47: agenda janji yang diganti / dibatalkan → Batal, yang sudah dibayar → Selesai. hanya = daftar NPP (dari apiCatat): agenda PK lain menunggu tugas pagi. */
+function ambilJanjiBayar_(hanya) {
+  var log = bacaTab_('LOG_INTERAKSI').data, t = bacaTab_('JADWAL'), ada = {}, jb = janjiBayar_(log), berlaku = {}, nama = {}, itb = {}, lunasJb = {};
   bacaTab_('PERUSAHAAN').data.forEach(function (o) { nama[String(o.npp)] = namaUtama_(o.nama_lapangan) || o.nama_perusahaan; });
+  try { bacaTab_('STATUS_PK').data.forEach(function (o) { if (o.itb === 'Y') itb[String(o.npp)] = true; }); lunasJb = bayarSejakJanji_(jb, bayarTerakhir_(petaMonitoringTerbaru_())); } catch (e) { /* diam */ }
+  Object.keys(jb).forEach(function (n) { if (jb[n].tgl && jb[n].id_log) berlaku[jb[n].id_log] = n; });
+  t.data.forEach(function (o) {
+    var m = String(o.catatan || '').match(/log (L[\w.]*\w)/); if (!m) return; // sejak 1.45 nomor catatan bisa berakhiran .2, .3 (beberapa PK sekaligus)
+    ada[m[1]] = true;
+    if (o.sumber !== 'Janji bayar' || o.status !== 'Rencana') return;
+    if (hanya && hanya.indexOf(String(o.npp_list).split(/[,;\s]+/)[0]) < 0) return;
+    var n = String(o.npp_list).split(/[,;\s]+/)[0], j = jb[n], lunas = itb[n] || lunasJb[n];
+    if (lunas) { o.status = 'Selesai'; o.hasil = 'Sudah bayar'; } else if (!berlaku[m[1]] && j) { o.status = 'Batal'; o.hasil = j.tgl ? 'Janji diganti ke ' + tglPendek_(j.tgl) : 'Janji dibatalkan'; } else return;
+    ubahSel_('JADWAL', o, ['status', 'hasil']);
+  });
   var next = idBerikut_('J', t.data.map(function (o) { return o.id_jadwal; }));
   var baru = [];
-  log.forEach(function (o) {
-    var tgl = keTanggal_(o.tgl_tindak_lanjut);
-    if (!tgl || !(o.komitmen || o.status === 'Janji bayar') || !o.id_log || ada[o.id_log]) return;
-    ada[o.id_log] = true;
-    baru.push({ id_jadwal: next(), tanggal: tgl, jam_mulai: '', jam_selesai: '', jenis: 'Cek janji bayar',
-      judul: 'Cek janji bayar: ' + (nama[String(o.npp)] || o.npp) + (o.komitmen ? ' — ' + o.komitmen : ''), npp_list: String(o.npp),
-      id_pengurus: o.id_pengurus || '', lokasi: '', kecamatan: '', pengingat: 'Tanpa', ulang: 'Tidak', status: 'Rencana', hasil: '',
-      id_log: '', sumber: 'Janji bayar', id_kalender: '', catatan: 'dari log ' + o.id_log });
+  Object.keys(jb).forEach(function (n) {
+    var j = jb[n];
+    if (hanya && hanya.indexOf(n) < 0) return;
+    if (!j.tgl || !j.id_log || ada[j.id_log] || itb[n] || lunasJb[n]) return;
+    ada[j.id_log] = true;
+    baru.push({ id_jadwal: next(), tanggal: j.tgl, jam_mulai: '', jam_selesai: '', jenis: 'Cek janji bayar',
+      judul: 'Cek janji bayar: ' + (nama[n] || n) + (j.ket && j.ket !== 'Janji bayar' ? ' — ' + j.ket : ''), npp_list: n,
+      id_pengurus: j.id || '', lokasi: '', kecamatan: '', pengingat: 'Tanpa', ulang: 'Tidak', status: 'Rencana', hasil: '',
+      id_log: '', sumber: 'Janji bayar', id_kalender: '', catatan: 'dari log ' + j.id_log });
   });
   tambahBaris_('JADWAL', baru);
   return baru.length;
@@ -10989,17 +11164,7 @@ function apiMuat() {
   var dbu = alamatDbuTerbaru_();
   var pk = bacaTab_('STATUS_PK').data.map(function (s) { return pkApi_(s, per[String(s.npp)] || {}, kontak[String(s.npp)], alias[String(s.npp)], dbu[String(s.npp)]); });
 
-  var hi = hariIniStr_(), batasLalu = tambahHari_(hi, -92); // ±3 bulan ke belakang untuk tampilan kalender
-  var jadwal = bacaTab_('JADWAL').data.filter(function (o) {
-    var t = keTanggal_(o.tanggal);
-    return t && (t >= batasLalu || o.status === 'Rencana') && o.status !== 'Batal';
-  }).map(function (o) {
-    return { id: teksApi_(o.id_jadwal), tanggal: keTanggal_(o.tanggal), jam: jamRapi_(o.jam_mulai), jamSelesai: jamRapi_(o.jam_selesai),
-      jenis: teksApi_(o.jenis), judul: teksApi_(o.judul), npp: teksApi_(o.npp_list), idPengurus: teksApi_(o.id_pengurus),
-      lokasi: teksApi_(o.lokasi), kecamatan: teksApi_(o.kecamatan), status: teksApi_(o.status) || 'Rencana', hasil: teksApi_(o.hasil), sumber: teksApi_(o.sumber),
-      rencana: teksApi_(o.rencana), urutan: angka_(o.urutan) || 0, kategori: teksApi_(o.kategori) }; // 1.44
-  });
-
+  var hi = hariIniStr_(), jadwal = jadwalApi_();
   var hariIni = bacaAppData_('hari_ini'), logs = bacaTab_('LOG_INTERAKSI').data;
   if (hariIni && hariIni.kontak) {
     var sudah = {};
@@ -11333,6 +11498,7 @@ function risikoBinaan_(D, R, pk) {
   return dataRisiko_(D, R, susunRisiko_(D, R, mig), mig);
 }
 
+function agendaJanjiApi_() { return jadwalApi_().filter(function (j) { return j.sumber === 'Janji bayar'; }); } // 1.47
 function jadwalApi_() {
   var hi = hariIniStr_(), batasLalu = tambahHari_(hi, -92); // ±3 bulan ke belakang untuk tampilan kalender
   return bacaTab_('JADWAL').data.filter(function (o) {
@@ -11517,7 +11683,7 @@ function apiKartu360(npp) {
   });
   // tenaga kerja per bulan (snapshot MONITORING terakhir tiap bulan)
   var tkPer = {};
-  bacaTab_('MONITORING').data.forEach(function (r) {
+  bacaMonitoring_().data.forEach(function (r) {
     var n = String(r.npp), b = ym360_(r.periode_laporan) || ym360_(r.periode), per = keTanggal_(r.periode) || '';
     if (!ada[n] || !b) return;
     var lama = ((tkPer[n] = tkPer[n] || {})[b]);
@@ -12153,9 +12319,12 @@ function apiCatat(o) {
         alasan: ALASAN_BAYAR.indexOf(teksApi_(o.alasan)) >= 0 ? teksApi_(o.alasan) : '' }; // 1.43
     });
     tambahBaris_('LOG_INTERAKSI', tandaiPembinaLog_(logs));
+    if (teksApi_(o.komitmen)) { try { ambilJanjiBayar_(npps); } catch (e) { /* diam: agenda janji juga dibuat tiap pagi */ } } // 1.47: janji langsung tampil di Jadwal
     if (o.idTemplat) { try { catatPakaiTemplat_(o.idTemplat, logs[0].tanggal); } catch (e) { /* diam: hitungan pemakaian tidak penting */ } }
     tandaiDiproses_(o.cid);
-    return bersihApi_({ ok: true, id: logs.map(function (x) { return x.id_log; }).join(','), dihubungi: dihubungi_() });
+    var hasil = { ok: true, id: logs.map(function (x) { return x.id_log; }).join(','), dihubungi: dihubungi_() };
+    if (teksApi_(o.komitmen)) hasil.agendaJanji = agendaJanjiApi_(); // 1.47: agenda janji yang baru dibuat / dibatalkan
+    return bersihApi_(hasil);
   } finally { lock.releaseLock(); }
 }
 
@@ -12386,14 +12555,53 @@ var ALASAN_BAYAR = ['Lupa / belum sempat', 'Dana belum cair', 'Kendala keuangan 
 /** Riwayat penagihan per PK untuk tangga tindak lanjut di aplikasi. Kontak menagih = catatan WA/Telepon/Kunjungan/Surat/Email yang
  *  diukur hasil postingnya (hasil_posting terisi; sapaan & info tidak dihitung). Satu hari dihitung sekali.
  *  npp → { n: hari ditagih dalam 60 hari, awal/akhir: tanggal pertama/terakhir dalam 60 hari, wa/tel/kunj: jumlah catatan per jenis,
- *  kunjAkhir: kunjungan terakhir (180 hari), janji: tanggal janji bayar (90 hari), alasan + alasanTgl (90 hari), bayar: posting terakhir }. */
+ *  kunjAkhir: kunjungan terakhir (180 hari), janji: tanggal janji bayar yang belum ditepati (90 hari), jb: janji yang berlaku { tgl, ket, dicatat, id, jenis, bayar }, alasan + alasanTgl (90 hari), bayar: posting terakhir }. */
+/** 1.47: janji bayar yang berlaku per NPP (catatan 90 hari): yang dicatat terakhir. Janji baru yang dicatat sebelum tanggal janji lama lewat = tanggalnya diganti (bukan ingkar);
+ *  komitmen "Dibatalkan" tanpa tanggal mengakhirinya. → { npp: { tgl ('' = tidak ada), ket, dicatat, id_log, id (pengurus), jenis, lewat: [{ tgl, dicatat }] janji sebelumnya yang tanggalnya sudah lewat } } */
+function janjiBayar_(logs) {
+  var hi = hariIniStr_(), b90 = tambahHari_(hi, -89), per = {};
+  (logs || []).map(function (o, i) { return { o: o, t: keTanggal_(o.tanggal), i: i }; }).filter(function (x) { return x.t && x.t >= b90 && x.t <= hi && (teksApi_(x.o.komitmen) || x.o.status === 'Janji bayar'); })
+    .sort(function (a, b) { return a.t < b.t ? -1 : a.t > b.t ? 1 : a.i - b.i; }).forEach(function (x) {
+      var o = x.o, jt = keTanggal_(o.tgl_tindak_lanjut), ket = teksApi_(o.komitmen), batal = !jt && /^dibatalkan/i.test(ket);
+      if (!jt && !batal) return;
+      String(o.npp || '').split(/[,;\s]+/).forEach(function (n) {
+        if (!n) return;
+        var j = per[n] || (per[n] = { tgl: '', lewat: [] });
+        if (j.tgl && j.tgl < x.t) j.lewat.push({ tgl: j.tgl, dicatat: j.dicatat });
+        j.tgl = batal ? '' : jt; j.ket = batal ? '' : ket || 'Janji bayar'; j.dicatat = x.t; j.id_log = String(o.id_log || ''); j.id = String(o.id_pengurus || ''); j.jenis = String(o.jenis || '');
+      });
+    });
+  return per;
+}
+/** 1.47: tanggal bayar sesudah janji dicatat → { npp: tanggal }. Dari posting (Monitoring / RIWAYAT_BAYAR, bayar = bayarTerakhir_) atau, bila Monitoring belum diunggah, dari bulan iuran yang bertambah di laporan ITW/ITB. */
+function bayarSejakJanji_(jb, bayar) {
+  var out = {}, sisa = {}, ada = false, a = {};
+  Object.keys(jb).forEach(function (n) {
+    if (!jb[n].tgl) return;
+    var b = (bayar || {})[n], t = (Array.isArray(b) ? b : b ? [b] : []).filter(function (x) { return x >= jb[n].dicatat; })[0];
+    if (t) out[n] = t; else { sisa[n] = true; ada = true; }
+  });
+  if (!ada) return out;
+  try {
+    bacaTab_('ITW_ITB').data.forEach(function (o) {
+      var n = String(o.npp); if (!sisa[n]) return;
+      var t = keTanggal_(o.periode), b = mIdx_(keBlth_(o.blth_posting));
+      if (t && b !== null) (a[n] = a[n] || []).push([t, b]);
+    });
+  } catch (e) { /* diam */ }
+  Object.keys(a).forEach(function (n) {
+    var awal = null;
+    a[n].sort(function (x, y) { return x[0] < y[0] ? -1 : 1; }).forEach(function (x) { if (awal === null || x[0] <= jb[n].dicatat) awal = x[1]; else if (!out[n] && x[1] > awal) out[n] = x[0]; });
+  });
+  return out;
+}
 function tindakTagih_(logs, bayar) {
   var hi = hariIniStr_(), b60 = tambahHari_(hi, -59), b90 = tambahHari_(hi, -89), b180 = tambahHari_(hi, -179), m = {}, hari = {};
   (logs || []).forEach(function (o) {
     var t = keTanggal_(o.tanggal);
     if (!t || t > hi || t < b180) return;
     var j = String(o.jenis || ''), tagih = !!String(o.hasil_posting || '') && ['WA', 'Telepon', 'Kunjungan', 'Surat', 'Email'].indexOf(j) >= 0;
-    var alasan = teksApi_(o.alasan), jt = keTanggal_(o.tgl_tindak_lanjut), janji = !!(teksApi_(o.komitmen) && jt);
+    var alasan = teksApi_(o.alasan);
     String(o.npp || '').split(/[,;\s]+/).forEach(function (n) {
       if (!n) return;
       var x = m[n] || (m[n] = { n: 0, awal: '', akhir: '', wa: 0, tel: 0, kunj: 0, kunjAkhir: '', janji: [], alasan: '', alasanTgl: '', bayar: '' });
@@ -12402,9 +12610,14 @@ function tindakTagih_(logs, bayar) {
         if (!hari[n + '|' + t]) { hari[n + '|' + t] = true; x.n++; if (!x.awal || t < x.awal) x.awal = t; if (t > x.akhir) x.akhir = t; }
         if (j === 'Telepon') x.tel++; else if (j === 'Kunjungan') x.kunj++; else x.wa++;
       }
-      if (janji && t >= b90 && x.janji.indexOf(jt) < 0) x.janji.push(jt);
       if (alasan && t >= b90 && t >= x.alasanTgl) { x.alasan = alasan; x.alasanTgl = t; }
     });
+  });
+  var jb = janjiBayar_(logs), lunas = bayarSejakJanji_(jb, bayar); // 1.47: x.janji = tanggal janji yang belum ditepati (diganti sebelum lewat / sudah dibayar tidak ikut); x.jb = janji yang berlaku
+  Object.keys(jb).forEach(function (n) {
+    var x = m[n], j = jb[n], b = (bayar || {})[n], pos = Array.isArray(b) ? b : b ? [b] : []; if (!x) return;
+    j.lewat.concat(j.tgl && !lunas[n] ? [j] : []).forEach(function (y) { if (!pos.some(function (t) { return t >= y.dicatat; }) && x.janji.indexOf(y.tgl) < 0) x.janji.push(y.tgl); });
+    if (j.tgl) x.jb = { tgl: j.tgl, ket: j.ket, dicatat: j.dicatat, id: j.id, jenis: j.jenis, bayar: lunas[n] || '' };
   });
   Object.keys(bayar || {}).forEach(function (n) {
     if (!m[n]) return;
@@ -12628,6 +12841,10 @@ function apiSimpanJadwal(o) {
       if (baru) j = bacaTab_('JADWAL').data.filter(function (x) { return String(x.id_jadwal) === String(j.id_jadwal); })[0];
       j.id_log = logDariJadwal_(j, o.lat ? { lat: +o.lat, lng: +o.lng } : null, o);
       ubahSel_('JADWAL', j, ['id_log']);
+      if (teksApi_(o.komitmen)) { // 1.47: janji bayar dari hasil kunjungan langsung jadi agenda
+        try { ambilJanjiBayar_(String(j.npp_list).split(/[,;\s]+/).filter(String)); } catch (e) { /* diam: dibuat tiap pagi */ }
+        return bersihApi_({ ok: true, id: j.id_jadwal, idLog: j.id_log || '', agendaJanji: agendaJanjiApi_() });
+      }
     }
     return bersihApi_({ ok: true, id: j.id_jadwal, idLog: j.id_log || '' });
   } finally { lock.releaseLock(); }
@@ -13885,7 +14102,7 @@ function gambarRincian(p, r) {
  *  + pengaturan aplikasi + antrean sinkron. Bila PIN dipasang, isi disandikan
  *  AES-GCM dengan kunci turunan PIN (PBKDF2-SHA256); tanpa PIN data tidak terbaca.
  * ---------------------------------------------------------------------- */
-var VERSI_APP = '2.31.0'; // 2.31.0 (23 Des 2026): Laporan harian siap kirim, Kejar target, Hasil penagihan, Laporan bulanan PDF. 2.30.0 (23 Des 2026): Dasbor baru + Ambil rekap (proyeksi, realisasi, tunggakan, capaian, hasil penagihan → teks WA, gambar, PDF, Excel), Data dan pengaturan, Perangkat 2 tab, Jadwal, isi grup, komputer mengikuti desain HP, ukuran tombol/huruf seragam · 2.29.1: gulir sampai bawah di iPhone · 2.29.0 (23 Des 2026): alur grup (satu penerima tagihan per grup), nama pendek, 5 tab + halaman Lainnya, kartu PK satu halaman, Tinjau ringkas, tabel perusahaan di komputer · 2.27.2 (21 Des 2026): halaman masuk & PIN memakai huruf Plus Jakarta Sans; huruf & ornamen pindah ke kit bersama (kit/huruf, kit/ornamen) · 2.27.1 (21 Des 2026): layar PIN & gerbang kode undangan berlatar motif kawung + tumpal (kit/batik.js, sama di keempat aplikasi) · 2.27.0 (21 Des 2026, Paket 2 tampilan): mode malam — ikut setelan HP/komputer, tombol bulan/matahari di kepala layar, pilihan Ikut perangkat / Terang / Malam di Data & pengaturan › Tampilan (diingat per perangkat); warna malam dibuat otomatis dari warna terang lalu diuji kontras (teks ≥ 4,5:1, garis/grafik ≥ 3:1), heat maps tetap berskala terang · 2.26.0 (21 Des 2026, Paket 1 tampilan): Nusantara Modern mode terang — huruf Plus Jakarta Sans tertanam, warna krem & kartu baru, pita berornamen (kawung + tumpal) di kepala layar, menu kiri putih, aturan angka & label kartu (satuan kecil, label 2 baris sejajar, 5 → 3+2 → 2 kolom), warna grafik & status lolos uji kontras · 2.25.0 (4 Des 2026): Rencana kunjungan mingguan — Jadwal › Susun rencana kunjungan (Eskalasi → Tertunda → Perlu kunjungan → Sekalian mampir; PK ditagih lewat surat tidak ikut; hari & maks per hari bisa diubah), satu agenda per PK bernomor urut, tautan Rute Google Maps dari lokasi HP (maks 4 PK per buka), tandai Dikunjungi (hasil, alasan, janji bayar, titik lokasi) atau Tidak sempat (otomatis ikut ke rencana berikutnya), Riwayat rencana (terlaksana %, bayar ≤ 7 / ≤ 30 hari per kategori) (mesin 1.44) · 2.24.0 (4 Des 2026): tangga tindak lanjut per PK (Pengingat → WA tagihan → Telepon → Kunjungan → Eskalasi; Tagih › Perlu kunjungan, kartu Tindak lanjut + Jadwalkan kunjungan), label hari bayar (H-3 / lewat kebiasaan; Tagih › Hari bayar), alasan belum bayar berpilihan (Catat interaksi, rekap per sektor), geotag diutamakan (desa & kecamatan dari titik, alamat terdaftar Data BU) · 2.23.0 (4 Des 2026): kartu Prioritas/Hubungi hari ini ikut tercentang bila semua PK-nya sudah tercatat dihubungi dari jalur lain (WA halaman PK, pesan massal, Grup); Tagih › Orang & grup manual (PK grup manual satu kartu, isi per orang); Grup per orang yang anggotanya sama digabung (semua nama tampil); Tagih › Grup tanpa PK dobel; "terakhir dihubungi" sampai 3 bulan (mesin 1.42: alamat kosong diisi dari Data BU) · 2.22.0 (3 Des 2026): tagihan gabungan ringkas (3 nama + daftar ringkas, rincian per PK diketuk, gambar semua dibuat saat diunduh), keterangan Grup dipendekkan (ⓘ Aturan), kepala HP tidak bertumpuk (judul pendek, tombol pembina hanya di layar yang ikut pilihan) · 2.21.0 (3 Des 2026): Simulasi perubahan pekerja — tunggakan dihitung ulang bila PK menambah/mengurangi pekerja (per perubahan: bulan mulai, orang, jumlah upah; atau iuran per bulan + salin ke bulan berikutnya), denda dari iuran final tiap bulan, gambar + WA, lanjut ke Simulasi cicilan (mesin 1.41: rate JKK) · 2.20.0 (3 Des 2026, Paket 2): Hari ini › Tagih satu daftar (saring cepat, kelompokkan, saringan), pita target + Quick Review dibuka-tutup, halaman PK bertab + Berikutnya/Sebelumnya + tab Terkait, panel kanan berdampingan (≥ 1340 px) + jejak, cari dari mana saja, satu tab per aplikasi lain · 2.19.0 (2 Des 2026): "Sudah terkirim?" di semua tombol WA + Rekap dihubungi, panel kanan diingat per menu, tabel geser & keterangan ringkas di HP, rincian gabungan: cicilan + tombol gambar tidak dobel · 2.18.0 (30 Nov 2026): denda jatuh tempo tgl 15 (kit/denda.js) + masa berlaku rincian, Simulasi cicilan tunggakan (teks WA + gambar), tanda "Ditagih lewat surat" (Hari ini, halaman PK, Pilih beberapa; dari MyTagihan lewat Hub) · 2.17.0: 2.17.0: Pilih pembina — data perusahaan, piutang, Hari ini, Dasbor untuk binaan pembina lain & seluruh KC (paket dari Gudang, 3 terakhir tersimpan), jendela pilihan tiap aplikasi dibuka, pita kuning, pembina utama Pelaksana · 2.16.1: heat maps — sorot kecamatan bercahaya sewarna wilayah (tanpa garis hitam), bayangan lembut · 2.16.0: Perangkat & pengguna bertab (Ringkasan · Pengguna · Aplikasi · Pusat Kendali), versi yang terbaca tanggal diperbaiki, galat bisa ditandai dibaca; Tindak lanjut piutang per kelas & per tahun; Pelaksana: Redaksi WA hanya lihat, tanpa Perangkat & Aplikasi lain · 2.15.0 (Tahap 7 bagian 2): Pusat Kendali — laporan Proyek Jakon SIGAP → Gudang (Ambil sekarang); istilah Heat maps · 2.14.0 (LENSA Suite Tahap 6): Analisa KC di Dasbor (cakupan Binaan saya / Seluruh KC / per pembina, peringkat, tren, churn, peta panas sektor × kecamatan) · 2.13.0 (LENSA Suite 5D): menu nyala/mati + Perlu perhatian di Pusat Kendali
+var VERSI_APP = '2.32.0'; // 2.32.0 (29 Des 2026): Janji bayar (catat tanggal, daftar, Ingatkan lewat WA), kolom Tagihan dan jumlahnya, TK aktif Monitoring beberapa pembina dibetulkan. 2.31.0 (23 Des 2026): Laporan harian siap kirim, Kejar target, Hasil penagihan, Laporan bulanan PDF. 2.30.0 (23 Des 2026): Dasbor baru + Ambil rekap (proyeksi, realisasi, tunggakan, capaian, hasil penagihan → teks WA, gambar, PDF, Excel), Data dan pengaturan, Perangkat 2 tab, Jadwal, isi grup, komputer mengikuti desain HP, ukuran tombol/huruf seragam · 2.29.1: gulir sampai bawah di iPhone · 2.29.0 (23 Des 2026): alur grup (satu penerima tagihan per grup), nama pendek, 5 tab + halaman Lainnya, kartu PK satu halaman, Tinjau ringkas, tabel perusahaan di komputer · 2.27.2 (21 Des 2026): halaman masuk & PIN memakai huruf Plus Jakarta Sans; huruf & ornamen pindah ke kit bersama (kit/huruf, kit/ornamen) · 2.27.1 (21 Des 2026): layar PIN & gerbang kode undangan berlatar motif kawung + tumpal (kit/batik.js, sama di keempat aplikasi) · 2.27.0 (21 Des 2026, Paket 2 tampilan): mode malam — ikut setelan HP/komputer, tombol bulan/matahari di kepala layar, pilihan Ikut perangkat / Terang / Malam di Data & pengaturan › Tampilan (diingat per perangkat); warna malam dibuat otomatis dari warna terang lalu diuji kontras (teks ≥ 4,5:1, garis/grafik ≥ 3:1), heat maps tetap berskala terang · 2.26.0 (21 Des 2026, Paket 1 tampilan): Nusantara Modern mode terang — huruf Plus Jakarta Sans tertanam, warna krem & kartu baru, pita berornamen (kawung + tumpal) di kepala layar, menu kiri putih, aturan angka & label kartu (satuan kecil, label 2 baris sejajar, 5 → 3+2 → 2 kolom), warna grafik & status lolos uji kontras · 2.25.0 (4 Des 2026): Rencana kunjungan mingguan — Jadwal › Susun rencana kunjungan (Eskalasi → Tertunda → Perlu kunjungan → Sekalian mampir; PK ditagih lewat surat tidak ikut; hari & maks per hari bisa diubah), satu agenda per PK bernomor urut, tautan Rute Google Maps dari lokasi HP (maks 4 PK per buka), tandai Dikunjungi (hasil, alasan, janji bayar, titik lokasi) atau Tidak sempat (otomatis ikut ke rencana berikutnya), Riwayat rencana (terlaksana %, bayar ≤ 7 / ≤ 30 hari per kategori) (mesin 1.44) · 2.24.0 (4 Des 2026): tangga tindak lanjut per PK (Pengingat → WA tagihan → Telepon → Kunjungan → Eskalasi; Tagih › Perlu kunjungan, kartu Tindak lanjut + Jadwalkan kunjungan), label hari bayar (H-3 / lewat kebiasaan; Tagih › Hari bayar), alasan belum bayar berpilihan (Catat interaksi, rekap per sektor), geotag diutamakan (desa & kecamatan dari titik, alamat terdaftar Data BU) · 2.23.0 (4 Des 2026): kartu Prioritas/Hubungi hari ini ikut tercentang bila semua PK-nya sudah tercatat dihubungi dari jalur lain (WA halaman PK, pesan massal, Grup); Tagih › Orang & grup manual (PK grup manual satu kartu, isi per orang); Grup per orang yang anggotanya sama digabung (semua nama tampil); Tagih › Grup tanpa PK dobel; "terakhir dihubungi" sampai 3 bulan (mesin 1.42: alamat kosong diisi dari Data BU) · 2.22.0 (3 Des 2026): tagihan gabungan ringkas (3 nama + daftar ringkas, rincian per PK diketuk, gambar semua dibuat saat diunduh), keterangan Grup dipendekkan (ⓘ Aturan), kepala HP tidak bertumpuk (judul pendek, tombol pembina hanya di layar yang ikut pilihan) · 2.21.0 (3 Des 2026): Simulasi perubahan pekerja — tunggakan dihitung ulang bila PK menambah/mengurangi pekerja (per perubahan: bulan mulai, orang, jumlah upah; atau iuran per bulan + salin ke bulan berikutnya), denda dari iuran final tiap bulan, gambar + WA, lanjut ke Simulasi cicilan (mesin 1.41: rate JKK) · 2.20.0 (3 Des 2026, Paket 2): Hari ini › Tagih satu daftar (saring cepat, kelompokkan, saringan), pita target + Quick Review dibuka-tutup, halaman PK bertab + Berikutnya/Sebelumnya + tab Terkait, panel kanan berdampingan (≥ 1340 px) + jejak, cari dari mana saja, satu tab per aplikasi lain · 2.19.0 (2 Des 2026): "Sudah terkirim?" di semua tombol WA + Rekap dihubungi, panel kanan diingat per menu, tabel geser & keterangan ringkas di HP, rincian gabungan: cicilan + tombol gambar tidak dobel · 2.18.0 (30 Nov 2026): denda jatuh tempo tgl 15 (kit/denda.js) + masa berlaku rincian, Simulasi cicilan tunggakan (teks WA + gambar), tanda "Ditagih lewat surat" (Hari ini, halaman PK, Pilih beberapa; dari MyTagihan lewat Hub) · 2.17.0: 2.17.0: Pilih pembina — data perusahaan, piutang, Hari ini, Dasbor untuk binaan pembina lain & seluruh KC (paket dari Gudang, 3 terakhir tersimpan), jendela pilihan tiap aplikasi dibuka, pita kuning, pembina utama Pelaksana · 2.16.1: heat maps — sorot kecamatan bercahaya sewarna wilayah (tanpa garis hitam), bayangan lembut · 2.16.0: Perangkat & pengguna bertab (Ringkasan · Pengguna · Aplikasi · Pusat Kendali), versi yang terbaca tanggal diperbaiki, galat bisa ditandai dibaca; Tindak lanjut piutang per kelas & per tahun; Pelaksana: Redaksi WA hanya lihat, tanpa Perangkat & Aplikasi lain · 2.15.0 (Tahap 7 bagian 2): Pusat Kendali — laporan Proyek Jakon SIGAP → Gudang (Ambil sekarang); istilah Heat maps · 2.14.0 (LENSA Suite Tahap 6): Analisa KC di Dasbor (cakupan Binaan saya / Seluruh KC / per pembina, peringkat, tren, churn, peta panas sektor × kecamatan) · 2.13.0 (LENSA Suite 5D): menu nyala/mati + Perlu perhatian di Pusat Kendali
 var ID_HALAMAN = 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 var SIMPAN = { db: null, jenis: 'memori', tertunda: null, galat: '', terakhir: '', dimuat: 0, kunci: null, garam: null, setelahMuatUlang: null };
 function appKosong() { return { pengaturan: { sumber: '', dataPer: '' }, impor: [], sinkron: { url: '', kunci: '', idp: '', token: '', idKlien: '', akses: null, terakhirOk: 0, hash: {}, zaman: '', seq: 0, antre: [], gagal: [], galatAntre: [], terakhir: '', galat: '', sppg: null, urlSheet: '' } }; }
@@ -15162,10 +15379,12 @@ function lapKegiatan(R, A, Z) {
     var t = keTanggal_(o.tanggal), j = String(o.jenis || 'Lainnya'); if (!t || t < A || t > Z) return;
     if (!R.lain && o.pembina && String(o.pembina).toUpperCase() !== saya) return;
     var kena = String(o.npp || '').split(/[,;\s]+/).filter(function (k) { return aktif[k]; }); if (!kena.length) return;
-    var g = per[j] = per[j] || { nama: j, kali: 0, pk: {} }; g.kali++; n++; if (o.komitmen) komit++; kena.forEach(function (k) { g.pk[k] = 1; pk[k] = 1; });
+    if (o.komitmen && !/^dibatalkan/i.test(o.komitmen)) komit++;
+    if (/^Janji bayar/.test(String(o.ringkasan || '')) && !o.hasil_posting) return; // 2.32: pencatatan janji bukan kegiatan menagih
+    var g = per[j] = per[j] || { nama: j, kali: 0, pk: {} }; g.kali++; n++; kena.forEach(function (k) { g.pk[k] = 1; pk[k] = 1; });
   });
   if (!R.lain) bacaTabAman('JADWAL').forEach(function (o) {
-    var t = keTanggal_(o.tanggal), j = String(o.jenis || 'Lainnya'), s = String(o.status || ''); if (!t || t < A || t > Z) return;
+    var t = keTanggal_(o.tanggal), j = String(o.jenis || 'Lainnya'), s = String(o.status || ''); if (!t || t < A || t > Z || (o.sumber === 'Janji bayar' && s === 'Batal')) return;
     var g = agenda[j] = agenda[j] || { nama: j, n: 0, selesai: 0, tidak: 0 }; g.n++; if (/^(Selesai|Dikunjungi)/.test(s)) g.selesai++; else if (/^(Tidak sempat|Batal)/.test(s)) g.tidak++;
   });
   return { kali: n, pk: Object.keys(pk).length, komitmen: komit, per: Object.keys(per).map(function (k) { return { nama: k, kali: per[k].kali, pk: Object.keys(per[k].pk).length }; }).sort(function (a, b) { return b.pk - a.pk; }), agenda: Object.keys(agenda).map(function (k) { return agenda[k]; }).sort(function (a, b) { return b.n - a.n; }) };
@@ -16087,7 +16306,7 @@ function blokMenu(a, j) {
 
 /* ================= 2.13 · Perlu perhatian (LENSA Suite 5D) ================= */
 /** Versi server yang dikirim bersama aplikasi LENSA ini (lebih lama = perlu dipasang). */
-var VERSI_SERVER_HARAPAN = { lensa: '1.46', monitor: '1.7.0', hub: '1.13.0', mytagihan: '2.9.2', sigap: '2.7.0' }; // 2.28 // 2.18: centang tagihan MyTagihan 2.6.3 → tanda surat (Hub 1.11) // 2.16: SIGAP 2.5.1 = unduh surat/BA tanpa galat openById
+var VERSI_SERVER_HARAPAN = { lensa: '1.47', monitor: '1.7.0', hub: '1.13.1', mytagihan: '2.9.2', sigap: '2.7.0' }; // 2.28 // 2.18: centang tagihan MyTagihan 2.6.3 → tanda surat (Hub 1.11) // 2.16: SIGAP 2.5.1 = unduh surat/BA tanpa galat openById
 function versiHarapan(k) { return k === 'monitor' ? 'Hub ' + VERSI_SERVER_HARAPAN.hub : VERSI_SERVER_HARAPAN[k] || ''; }
 function bandingVersi(a, b) {
   var x = String(a || '').match(/\d+/g) || [], y = String(b || '').match(/\d+/g) || [];
@@ -17257,6 +17476,15 @@ function rincian(p, o) { // 2.21: o = { iuranBln(M), tkBln(M) } untuk Simulasi p
     dendaLalu: dl > 0 ? dl : 0, dendaLaluKet: dl > 0 ? String(p.dendaLaluKet || '') : '', berlaku: KitDenda.berlakuSampai(S.data.hariIni),
     mulaiIdx: adaBulan ? Math.max(bp + 1, M0 - 59) : null };
 }
+/** 2.32 (29 Des 2026, permintaan Hafidz): TAGIHAN = semua yang harus dibayar PK sekarang (iuran belum dibayar s.d. bulan ini + denda − IBR), sama dengan total di WA rincian; 0 = lunas.
+ *  Dipakai di Perusahaan, Hari ini, dan kartu PK. "Tunggakan" (piutang, bulan yang sudah lewat, tanpa denda) tetap dipakai di Dasbor, rekap, dan laporan. */
+var TAGIHAN_PK = {};
+function tagihanPk(p) {
+  var s = [p.iuran, p.blthPosting, p.bln, p.dendaLalu, p.ibr, p.nonAsn, S.data.hariIni].join('|'), c = TAGIHAN_PK[p.npp];
+  if (!c || c.s !== s) { var r = rincian(p); c = TAGIHAN_PK[p.npp] = { s: s, n: r ? r.totalTagihan : 0 }; }
+  return c.n;
+}
+function jumlahTagihan(pks) { return pks.reduce(function (s, p) { return s + tagihanPk(p); }, 0); }
 function labelDendaLalu(r) { return 'Denda periode lalu' + (r.dendaLaluKet ? ' (' + r.dendaLaluKet + ')' : ''); }
 function subjekRincian(daftar) {
   return daftar.map(function (x) { return { nama: x.p.namaResmi, npp: x.p.npp, div: x.p.div, kode: kodeIuran(x.p), r: x.r }; });
@@ -17529,7 +17757,7 @@ function layarHari() {
   if (h.hariIni && h.hariIni !== d.hariIni) out += '<div class="peringatan">Daftar ini dihitung ' + e(tglIndo(h.hariIni)) + '. <button class="tautan" data-a="hitung">Hitung ulang</button> untuk daftar hari ini.</div>';
   // 2.20 (Paket 2): pita target ringkas; Target ITB + Quick Review lengkap dibuka lewat tombol "Quick Review" (diingat)
   var semuaKc = d.binaan && d.binaan.semua;
-  out += '<div class="hari-atas">' + pitaTarget(h, s) + (semuaKc ? '' : '<div class="ha-kanan">' + barisDihubungi() + barisLaporan() + '</div>') + '</div>'; // 2.31: laporan harian siap kirim
+  out += '<div class="hari-atas">' + pitaTarget(h, s) + (semuaKc ? '' : '<div class="ha-kanan">' + barisDihubungi() + barisJanji() + barisLaporan() + '</div>') + '</div>'; // 2.31: laporan harian siap kirim
   if (S.hariQR) out += quickReview(h, s);
   if (semuaKc) out += '<div class="judul-bagian"><h2>Kerjakan hari ini</h2></div><div class="kartu pb-semua"><b>Daftar Hubungi hari ini disusun per pembina.</b>' +
     '<p class="kecil">Seluruh KC dipakai untuk melihat data perusahaan dan piutang. Pilih satu pembina untuk daftar kontak hari ini.</p><button class="btn utama" data-a="pilihpb">Pilih pembina</button></div>' + menuMigrasi(d.risiko) + menuSurat();
@@ -17562,11 +17790,12 @@ function waTagihanKontak(x) {
     .map(function (p) { return { p: p, r: rincian(p) }; }).filter(function (z) { return z.r; });
   return urlWa(x.wa, daftar.length ? pesanRincian(x, daftar) : x.pesan);
 }
+function tagihanKontakHari(x) { return jumlahTagihan((x.pk || []).map(function (q) { return PK[q.npp]; }).filter(Boolean)); } // 2.32
 function kartuKontakHari(x, i) {
   var url = waTagihanKontak(x);
   var sl = kontakSelesai(x);
   return '<div class="kartu kontak' + (sl ? ' selesai' : '') + '" data-k="k:' + e(x.id) + '"><div class="kepala"><div class="orang-ketuk" data-a="orang" data-v="' + e(x.id) + '"><div class="nama">' + e(x.nama) +
-    '</div><div class="kecil">' + x.pk.length + ' PK' + (x.hp ? ', ' + e(x.hp) : '') + (x.tunggakan ? ', tunggakan ± ' + rp(x.tunggakan) : '') + '</div></div>' +
+    '</div><div class="kecil">' + x.pk.length + ' PK' + (x.hp ? ', ' + e(x.hp) : '') + (tagihanKontakHari(x) ? ', tagihan ' + rp(tagihanKontakHari(x)) : '') + '</div></div>' +
     '<button class="cek' + (sl ? ' on' : '') + '" data-a="centang" data-v="' + i + '" aria-label="Tandai sudah dihubungi">' + IKON.cek + '</button></div>' + tanyaHtml('h', x.id, x.nama) + '<ul>' +
     x.pk.map(function (p) {
       var s2 = STATUS[p.status] || { k: 'belum', l: p.status }, m = petaRisiko()[p.npp];
@@ -17616,17 +17845,17 @@ function quickReview(h, s) {
     return '<button class="qt qt-' + q.w + (nol ? ' nol' : '') + '"' + (filt && !nol ? ' data-a="perhatian" data-v="' + e(filt) + '"' : ' disabled') + '><span class="qt-ikon">' + IK[q.ik] + '</span>' +
       '<span class="qt-nilai">' + e(v) + '</span><span class="qt-label">' + e(p.label) + '</span>' + mini + '</button>';
   });
-  var nJ = (h.janji || []).length;
-  tiles.push('<button class="qt qt-kuning' + (nJ ? '' : ' nol') + '"' + (nJ ? ' data-a="lihatjanji"' : ' disabled') + '><span class="qt-ikon">' + IK.janji + '</span><span class="qt-nilai">' + nJ +
-    '</span><span class="qt-label">Janji bayar jatuh tempo</span><span class="qt-ket">' + (nJ ? 'belum terposting, lihat daftar' : 'Aman') + '</span></button>');
+  var hJ = hitungJanji(), nJ = hJ.lewat + hJ.kini;
+  tiles.push('<button class="qt qt-kuning' + (nJ ? '' : ' nol') + '"' + (hJ.aktif ? ' data-a="lihatjanji"' : ' disabled') + '><span class="qt-ikon">' + IK.janji + '</span><span class="qt-nilai">' + nJ +
+    '</span><span class="qt-label">Janji bayar jatuh tempo</span><span class="qt-ket">' + (nJ ? 'belum bayar, lihat daftar' : hJ.aktif ? nPk(hJ.aktif) + ' berjanji nanti' : 'Aman') + '</span></button>');
   return out + '<div class="qr-grid">' + tiles.join('') + '</div>';
 }
 function menuHubungi(h) {
   var k = h.kontak || [], g = { belum: 0, telat1: 0, telat2: 0 }, nPk = 0, tung = 0, sdh = 0;
-  k.forEach(function (x) { g[golKontak(x)]++; nPk += x.pk.length; tung += x.tunggakan || 0; if (kontakSelesai(x)) sdh++; });
+  k.forEach(function (x) { g[golKontak(x)]++; nPk += x.pk.length; tung += tagihanKontakHari(x); if (kontakSelesai(x)) sdh++; });
   var bln = (BULAN[+String(h.bulan).slice(5, 7) - 1] || '').slice(0, 3);
   return '<button class="menu-kartu" data-a="bukahub" data-k="m:hub"><span class="mk-ikon biru">' + IK.chat + '</span><span class="mk-isi">' +
-    '<span class="mk-judul">Hubungi hari ini</span><span class="mk-sub">' + (k.length ? k.length + ' kontak · ' + nPk + ' PK' + (tung ? ' · ± ' + rp(tung) : '') : 'Tidak ada kontak hari ini') + '</span>' +
+    '<span class="mk-judul">Hubungi hari ini</span><span class="mk-sub">' + (k.length ? k.length + ' kontak · ' + nPk + ' PK' + (tung ? ' · ' + rp(tung) : '') : 'Tidak ada kontak hari ini') + '</span>' +
     (k.length ? '<span class="mk-progres"><i style="width:' + Math.round(sdh / k.length * 100) + '%"></i></span><span class="mk-kaki">' + sdh + ' dari ' + k.length + ' sudah dihubungi</span>' +
       '<span class="mk-chip"><em class="c-belum">Belum ' + e(bln) + ' · ' + g.belum + '</em><em class="c-telat1">Telat 1 · ' + g.telat1 + '</em><em class="c-telat2">Telat 2+ · ' + g.telat2 + '</em></span>' : '') +
     '</span><span class="mk-panah">' + panahKecil() + '</span></button>';
@@ -17652,7 +17881,7 @@ function menuMigrasi(r) {
    Tombol saring cepat + "Kelompokkan menurut" (orang, sektor usaha, kelompok saya, grup, kecamatan, kelas piutang)
    + Saringan (status, kelas & tahun piutang, sektor, kelompok saya, kecamatan, sudah dihubungi, cara tagih).
    Pilihan diingat di perangkat ini (lensa_pk_tagih). Centang = apiCentangPk dengan ringkasan "Tagih …" (LENSA_PK.gs 1.40). */
-var TAGIH_CEPAT = [['prioritas', 'Prioritas'], ['kunjungan', 'Perlu kunjungan'], ['haribayar', 'Hari bayar'], ['telat2', 'Telat 2+'], ['telat1', 'Telat 1'], ['belum', 'Belum bayar'], ['piutang', 'Piutang'], ['migrasi', 'Cegah migrasi'], ['surat', 'Surat']]; // 2.24: + Perlu kunjungan, Hari bayar
+var TAGIH_CEPAT = [['prioritas', 'Prioritas'], ['janji', 'Janji'], ['kunjungan', 'Perlu kunjungan'], ['haribayar', 'Hari bayar'], ['telat2', 'Telat 2+'], ['telat1', 'Telat 1'], ['belum', 'Belum bayar'], ['piutang', 'Piutang'], ['migrasi', 'Cegah migrasi'], ['surat', 'Surat']]; // 2.24: + Perlu kunjungan, Hari bayar
 var TAGIH_KEL = [['orang', 'Penerima'], ['sektor', 'Sektor usaha'], ['kelompok', 'Label'], ['grup', 'Grup'], ['kec', 'Kecamatan'], ['kelas', 'Kelas piutang'], ['tanpa', 'Tanpa dikelompokkan']];
 function sektorPk(p) {
   try { if (window.KitAnalisa && window.KitAnalisa.sektor) return window.KitAnalisa.sektor({ nama: p.namaResmi || p.nama, ilo: p.jenisUsaha, skala: p.skala }); } catch (x) { /* cadangan */ }
@@ -17687,6 +17916,7 @@ function cocokCepat(p, c, pr, rs) {
   if (c === 'prioritas') return !!pr[p.npp];
   if (c === 'migrasi') return !!rs[p.npp];
   if (c === 'surat') return suratYa(p) && st(p).k !== 'sudah';
+  if (c === 'janji') return adaJanji(p); // 2.32
   if (suratYa(p)) return false;
   if (c === 'piutang') return kelasPk(p) !== 'itw';
   if (c === 'kunjungan') { var tg = tanggaPk(p); return !!tg && (tg.k === 'kunjungan' || tg.k === 'eskalasi'); } // 2.24
@@ -17719,7 +17949,8 @@ function dataTagih() {
     if (ok) TAGIH_CEPAT.forEach(function (x) { if (cocokCepat(p, x[0], pr, rs)) hit[x[0]]++; });
     return ok && cocokCepat(p, c, pr, rs);
   });
-  var surat = c === 'surat' ? 0 : S.data.pk.filter(function (p) { return suratYa(p) && st(p).k !== 'sudah' && lolosTagih(p, sar); }).length;
+  hit.janji = hitungJanji().aktif; // tidak ikut saringan
+  var surat = c === 'surat' || c === 'janji' ? 0 : S.data.pk.filter(function (p) { return suratYa(p) && st(p).k !== 'sudah' && lolosTagih(p, sar); }).length;
   return { pks: pks, hit: hit, pr: pr, rs: rs, surat: surat };
 }
 function petaGrupPk() {
@@ -17748,6 +17979,7 @@ function lencanaTagih(p, rs) {
   if (k !== 'itw' && k !== 'lancar') out += '<span class="tg-b b-kelas">' + e(KELAS[k]) + '</span>';
   if (m) out += '<span class="tg-b b-mig">Naik ke ' + e(String(KELAS[m.ke]).toLowerCase()) + '</span>';
   if (suratYa(p)) out += '<span class="tg-b b-surat">Surat</span>';
+  out += lencanaJanji(p); // 2.32
   var hb = infoHariBayar(p), tg = tanggaPk(p); // 2.24
   if (hb) out += '<span class="tg-b b-hb-' + hb.k + '">' + e(hb.pendek) + '</span>';
   if (tg && LENCANA_TANGGA[tg.k]) out += '<span class="tg-b b-tg-' + tg.k + '">' + e(LENCANA_TANGGA[tg.k](tg)) + '</span>';
@@ -17786,6 +18018,8 @@ function tanggaPk(p) {
   var fakta = (n ? 'Ditagih ' + n + '× dalam 60 hari' + (jenis ? ' (' + jenis + ')' : '') + (awal ? ' sejak ' + tglPendek(awal) : '') : 'Belum ditagih dalam 60 hari') +
     (bayar ? ' · posting terakhir ' + tglPendek(bayar) : '') + (ingkar ? ' · ' + ingkar + ' janji bayar terlewat' : '');
   var o = function (k, langkah, label, ket) { return { k: k, langkah: langkah, label: label, ket: ket, fakta: fakta, alasan: alasan, alasanTgl: x.alasanTgl || '', kunj: x.kunjAkhir || '', n: n }; };
+  var jb = janjiBayarPk(p); // 2.32: sudah berjanji → ingatkan di tanggalnya, tidak perlu ditagih lagi
+  if (jb && jb.k !== 'lunas' && jb.k !== 'lewat') return o('janji', -1, jb.k === 'kini' ? 'Ingatkan hari ini' : 'Tunggu ' + (jb.k === 'besok' ? 'besok' : tglPendek(jb.tgl)), 'Sudah berjanji membayar ' + hariPendek(jb.tgl) + '. Cukup diingatkan di tanggal itu, tidak perlu ditagih lagi.');
   var bln = Math.max(0, koef - 1), dana = /^(Dana belum cair|Kendala keuangan)/.test(alasan), orang = /^(Tidak bisa dihubungi|PIC ganti)/.test(alasan);
   if (/^(Usaha tutup|Data TK)/.test(alasan)) return o('data', -1, 'Penyesuaian data', 'Alasan terakhir "' + alasan + '": urus penonaktifan atau penyesuaian TK dulu, jangan ditagih terus.');
   var kunjBelum = x.kunjAkhir && (!bayar || bayar < x.kunjAkhir);
@@ -17904,7 +18138,7 @@ function rkKandidat(a, titip) { // titip (2.31): PK dari Hasil penagihan yang su
     else if (a.sek.telat1 && koef === 2) sub = 'Telat 1';
     if (sub) sek.push({ p: p, kat: 'Sekalian mampir', sub: sub, tunda: r.tunda || 0, ids: r.ids || [], rank: rankSek[sub] });
   });
-  var urut = function (x, y) { return (x.rank - y.rank) || ((+y.p.tunggakan || 0) - (+x.p.tunggakan || 0)) || (x.p.nama < y.p.nama ? -1 : 1); };
+  var urut = function (x, y) { return (x.rank - y.rank) || (tagihanPk(y.p) - tagihanPk(x.p)) || (x.p.nama < y.p.nama ? -1 : 1); };
   return { wajib: wajib.sort(urut), sek: sek.sort(urut) };
 }
 /** Urutan rute: tetangga terdekat dari titik awal (lokasi HP atau PK pertama); PK tanpa titik di akhir. */
@@ -17964,7 +18198,7 @@ function panelRencanaKunj(p) {
   if (!u.hari.length) out += '<div class="kartu kosong">Tidak ada hari kunjungan tersisa di minggu ini. Pilih minggu depan atau hari lain.</div>';
   var barisPk = function (c, no, kanan) {
     return '<div class="rk-pk">' + (no ? '<span class="rk-no">' + no + '</span>' : '') + '<div class="tengah"><div class="t1"><span class="nm">' + e(np(c.p)) + '</span>' + tandaPk(c.p) + '</div><div class="kecil">' +
-      e([c.p.desa, c.p.kecamatan].filter(Boolean).join(', ') || 'lokasi belum diisi') + (+c.p.tunggakan ? ', ' + rp(c.p.tunggakan) : '') + '</div><div class="tg-lencana">' + lencanaRk(c) + (c.p.lat ? '' : '<span class="tg-b b-tg-data">belum bertitik</span>') + '</div></div>' + kanan + '</div>';
+      e([c.p.desa, c.p.kecamatan].filter(Boolean).join(', ') || 'lokasi belum diisi') + (tagihanPk(c.p) ? ', tagihan ' + rp(tagihanPk(c.p)) : '') + '</div><div class="tg-lencana">' + lencanaRk(c) + (c.p.lat ? '' : '<span class="tg-b b-tg-data">belum bertitik</span>') + '</div></div>' + kanan + '</div>';
   };
   u.hari.forEach(function (h, hi) {
     out += '<div class="judul-bagian"><h2>' + e(judulHari(h.tanggal)) + '</h2><span class="ket">' + h.isi.length + ' PK' + (h.isi.length ? ', ' + e(rkKec(h.isi)) : '') + '</span></div>';
@@ -18091,13 +18325,13 @@ function barisTagih(p, rs, aksi) {
   var url = r ? urlWa(k.wa, pesanRincian(k, [{ p: p, r: r }])) : '';
   return '<div class="item tg-pk' + (dh.hariIni ? ' selesai' : '') + '" data-k="t:' + e(p.npp) + '"><div class="tengah" data-a="pk" data-v="' + e(p.npp) + '"><div class="t1"><span class="nm">' + e(np(p)) + '</span>' + tandaPk(p) + '</div>' +
     '<div class="t2 tg-lencana">' + lencanaTagih(p, rs) + '</div>' + (aksi ? '<div class="t2">' + (k ? e(k.nama) + ', ' : (kontakUtama(p) ? e(kontakUtama(p).nama) + ' tanpa WA, ' : 'belum ada kontak, ')) + infoHubungi(p.npp) + '</div>' : '') + '</div>' +
-    '<span class="tg-rp">' + (p.tunggakan ? rpRingkas(p.tunggakan) : '') + '</span>' +
+    '<span class="tg-rp">' + (tagihanPk(p) ? rpRingkas(tagihanPk(p)) : '') + '</span>' +
     (aksi ? (url ? '<a class="bulat wa"' + attrWa([p.npp], k, 'WA rincian tagihan', true) + ' href="' + e(url) + '" target="_blank" rel="noopener" aria-label="WA ' + e(k.nama) + '">' + IKON.wa + '</a>' : '') +
       '<button class="cek' + (dh.hariIni ? ' on' : '') + '" data-a="tagihcek" data-v="' + e(p.npp) + '" aria-label="Tandai ' + e(p.nama) + ' sudah dihubungi">' + IKON.cek + '</button>' : '') + '</div>';
 }
 /** Kartu per orang: semua PK yang diurus satu kontak, satu WA rincian gabungan + satu centang. */
 function kartuTagihOrang(o, rs, dalam) {
-  var npps = o.pk.map(function (p) { return p.npp; }), tung = o.pk.reduce(function (s, p) { return s + (+p.tunggakan || 0); }, 0);
+  var npps = o.pk.map(function (p) { return p.npp; }), tung = jumlahTagihan(o.pk);
   var pr = o.h, selesai = pr ? kontakSelesai(pr) : npps.every(function (n) { return statusDihubungi(n).hariIni; }); // 2.23: Prioritas juga ikut catatan WA dari jalur lain
   var url = '', wa = '';
   if (pr) { url = waTagihanKontak(pr); wa = url ? ' data-wa="h:' + e(pr.id) + '"' : ''; }
@@ -18132,7 +18366,7 @@ function kelompokOrang(pks, pr) {
   return urut.map(function (id) { return per[id]; }).sort(urutOrangTagih);
 }
 function urutOrangTagih(a, b) {
-  var berat = function (o) { return Math.max.apply(null, o.pk.map(function (p) { return BERAT[p.status] || 0; })); }, tung = function (o) { return o.pk.reduce(function (s, p) { return s + (+p.tunggakan || 0); }, 0); };
+  var berat = function (o) { return Math.max.apply(null, o.pk.map(function (p) { return BERAT[p.status] || 0; })); }, tung = function (o) { return jumlahTagihan(o.pk); };
   return (a.h ? 0 : 1) - (b.h ? 0 : 1) || (a.h && b.h ? a.hi - b.hi : 0) || (!a.k ? 1 : 0) - (!b.k ? 1 : 0) || berat(b) - berat(a) || tung(b) - tung(a) || (a.nama < b.nama ? -1 : 1);
 }
 /** 2.23 (4 Des 2026, keputusan Hafidz): Tagih "Orang" — PK di grup manual tetap satu kartu grup, isinya per orang
@@ -18167,7 +18401,7 @@ function kartuGrupPenerima(g, k) {
 function kartuTagihGrup(g, rs) {
   var kg = penerimaGrup(g.grup);
   if (kg) return kartuGrupPenerima(g, kg);
-  var tung = g.pk.reduce(function (s, p) { return s + (+p.tunggakan || 0); }, 0);
+  var tung = jumlahTagihan(g.pk);
   var sdh = g.pk.filter(function (p) { return statusDihubungi(p.npp).hariIni; }).length, semua = sdh === g.pk.length;
   return '<div class="kartu tg-grup' + (semua ? ' selesai' : '') + '" data-k="g:' + e(g.grup) + '"><div class="tg-grup-kepala" data-a="grupbuka" data-v="' + e('m:' + g.grup) + '">' +
     '<span class="tg-grup-ikon">' + IKON.grup + '</span><div class="tengah"><div class="tg-grup-judul">' + e(g.judul) + (g.h && S.tagih.cepat !== 'prioritas' ? ' <span class="tg-b b-prio">Prioritas</span>' : '') + '</div>' +
@@ -18177,12 +18411,13 @@ function kartuTagihGrup(g, rs) {
     g.orang.map(function (o) { return kartuTagihOrang(o, rs, true); }).join('') + '</div>';
 }
 function daftarTagih() {
-  var t = S.tagih, d = dataTagih(), pks = d.pks, tung = pks.reduce(function (s, p) { return s + (+p.tunggakan || 0); }, 0), nSar = nSaringTagih();
-  var out = '<div class="judul-bagian tg-judul"><h2>Tagih</h2><span class="ket">' + pks.length + ' PK' + (tung ? ', ' + rp(tung) : '') + '</span></div>';
+  var t = S.tagih, d = dataTagih(), pks = d.pks, tung = jumlahTagihan(pks), nSar = nSaringTagih();
+  var out = '<div class="judul-bagian tg-judul"><h2>Tagih</h2><span class="ket">' + (t.cepat === 'janji' ? '' : pks.length + ' PK' + (tung ? ', ' + rp(tung) : '')) + '</span></div>';
   out += '<div class="chips tg-cepat" role="tablist">' + TAGIH_CEPAT.map(function (x) {
     var on = t.cepat === x[0];
     return '<button class="chip' + (on ? ' on' : '') + '" role="tab" aria-selected="' + on + '" data-a="tagihcepat" data-v="' + x[0] + '">' + e(x[1]) + ' <b>' + d.hit[x[0]] + '</b></button>';
   }).join('') + '</div>';
+  if (t.cepat === 'janji') return out + isiDaftarJanji(); // 2.32: per tanggal, tanpa pengelompokan
   out += '<div class="tg-alat"><label class="tg-kel"><span>Kelompokkan</span><select data-tagih="kel" aria-label="Kelompokkan menurut">' +
     TAGIH_KEL.map(function (x) { return '<option value="' + x[0] + '"' + (t.kel === x[0] ? ' selected' : '') + '>' + e(x[1]) + '</option>'; }).join('') + '</select></label>' +
     '<button class="btn tg-saring' + (nSar ? ' on' : '') + '" data-a="tagihsaring">' + IKON.saring + ' Saringan' + (nSar ? ' ' + nSar : '') + '</button></div>';
@@ -18200,12 +18435,12 @@ function daftarTagih() {
   } else {
     var gm = t.kel === 'grup' ? petaGrupPk() : {}, per = {};
     pks.forEach(function (p) { kunciTagih(p, t.kel, gm).forEach(function (k) { var a = per[k] = per[k] || []; if (a.indexOf(p) < 0) a.push(p); }); });
-    var sek = Object.keys(per).map(function (k) { return { nama: k, pk: per[k], tung: per[k].reduce(function (s, p) { return s + (+p.tunggakan || 0); }, 0) }; });
+    var sek = Object.keys(per).map(function (k) { return { nama: k, pk: per[k], tung: jumlahTagihan(per[k]) }; });
     sek.sort(function (a, b) { return t.kel === 'kelas' ? URUT_KELAS_TAGIH.indexOf(a.nama) - URUT_KELAS_TAGIH.indexOf(b.nama) : (/^\(/.test(a.nama) ? 1 : 0) - (/^\(/.test(b.nama) ? 1 : 0) || b.tung - a.tung || b.pk.length - a.pk.length; });
     var sisa = t.batas; out += '<div class="kisi-tagih">';
     sek.forEach(function (g) {
       if (sisa <= 0) return;
-      var isi = g.pk.slice().sort(function (a, b) { return (BERAT[b.status] || 0) - (BERAT[a.status] || 0) || (+b.tunggakan || 0) - (+a.tunggakan || 0); }).slice(0, sisa);
+      var isi = g.pk.slice().sort(function (a, b) { return (BERAT[b.status] || 0) - (BERAT[a.status] || 0) || tagihanPk(b) - tagihanPk(a); }).slice(0, sisa);
       sisa -= isi.length;
       out += '<div class="tg-sek"><div class="tg-sek-judul"><b>' + e(g.nama) + '</b><span>' + g.pk.length + ' PK' + (g.tung ? ', Rp ' + rpRingkas(g.tung) : '') + '</span></div><div class="kartu tg-daftar">' +
         isi.map(function (p) { return barisTagih(p, d.rs, true); }).join('') + (isi.length < g.pk.length ? '<div class="kecil tg-sisa">' + (g.pk.length - isi.length) + ' PK lain di kelompok ini</div>' : '') + '</div></div>';
@@ -18237,7 +18472,7 @@ function tagihCentang(npps, kid) {
   S.data.dihubungi = baru; S.tanyaWa = null; render();
   var kirimSatu = function (n) {
     var x = PK[n] || {}, k = kid || (kontakUtama(x) || {}).id || '';
-    return kirim('apiCentangPk', [n, k, centang, 'Tagih · ' + (x.status || '') + (x.tunggakan ? ' · ± ' + rp(x.tunggakan) : ''), hariLokal()], (centang ? 'Centang ' : 'Batal centang ') + (x.nama || n));
+    return kirim('apiCentangPk', [n, k, centang, 'Tagih · ' + (x.status || '') + (tagihanPk(x) ? ' · ' + rp(tagihanPk(x)) : ''), hariLokal()], (centang ? 'Centang ' : 'Batal centang ') + (x.nama || n));
   };
   target.reduce(function (pr, n) { return pr.then(function (acc) { return kirimSatu(n).then(function (h) { acc.push(h); return acc; }); }); }, Promise.resolve([])).then(function (hs) {
     var akhir = hs[hs.length - 1] || {};
@@ -18583,14 +18818,6 @@ function muatPerubahan(p) {
   });
 }
 
-function panelJanji() {
-  var h = S.data.hariIniData || {}, j = h.janji || [];
-  return { judul: 'Janji bayar jatuh tempo', sub: j.length + ' PK belum terposting', isi: (j.length ? '<div class="daftar">' + j.map(function (x) {
-    return '<div class="item" data-a="pk" data-v="' + e(x.npp) + '"><div class="tengah"><div class="t1">' + e(npNpp(x.npp, x.nama)) + '</div><div class="t2">' + e(x.komitmen) + ', jatuh tempo ' + e(tglIndo(x.tgl)) + '</div></div></div>';
-  }).join('') + '</div>' : '<div class="kartu kosong">Tidak ada janji bayar yang jatuh tempo.</div>') +
-    '<p class="kecil" style="margin:8px 4px">Janji bayar yang punya tanggal juga otomatis masuk tab Jadwal.</p>' };
-}
-
 /* Peringatan data ITW/ITB lama. Ambang mengikuti jadwal impor: 7 hari di awal bulan; sejak tanggal 20, satu hari kerja
    (Senin boleh data Jumat). Dihitung dari tanggal HP, karena aplikasi bisa dibuka berhari-hari setelah data dimuat. */
 function itwLama(h) {
@@ -18758,7 +18985,7 @@ function terlipat(k) { var v = (S.lipat || {})[k]; return k.indexOf('mig_') === 
 var FILTER = [['semua', 'Semua'], ['telat2', 'Telat 2+'], ['telat1', 'Telat 1'], ['belum', 'Belum'], ['sudah', 'Sudah ITB'], ['risiko', 'Risiko migrasi'],
   ['tanpaWa', 'Tanpa WA'], ['tanpaGeotag', 'Belum geotag'], ['nonAsn', 'Non-ASN'], ['baruBelumItw', 'PK baru belum ITW'], ['ibr', 'IBR cukup']];
 var SEG_PK = [['semua', 'Semua'], ['belum', 'Belum'], ['telat', 'Telat'], ['sudah', 'Sudah ITB']];
-var SARING_PK = [['Lama telat', [['telat1', '1 bulan'], ['telat2', '2 bulan atau lebih']]], ['Perlu dilengkapi', [['alamat', 'Desa atau kecamatan kosong'], ['tanpaWa', 'Tanpa nomor WA'], ['tanpaGeotag', 'Belum ada titik peta']]],
+var SARING_PK = [['Lama telat', [['telat1', '1 bulan'], ['telat2', '2 bulan atau lebih']]], ['Janji bayar', [['janji', 'Ada janji'], ['janjiLewat', 'Janji terlewat']]], ['Perlu dilengkapi', [['alamat', 'Desa atau kecamatan kosong'], ['tanpaWa', 'Tanpa nomor WA'], ['tanpaGeotag', 'Belum ada titik peta']]],
   ['Tanda khusus', [['risiko', 'Risiko migrasi'], ['baruBelumItw', 'PK baru belum ITW'], ['ibr', 'IBR cukup'], ['nonAsn', 'Non-ASN']]]];
 S.ketPk = [];
 function labelSaring(k) { var h = k; SARING_PK.forEach(function (g) { g[1].forEach(function (x) { if (x[0] === k) h = g[0] === 'Lama telat' ? 'Telat ' + x[1] : x[1]; }); }); return h; }
@@ -18776,6 +19003,8 @@ function lolos(p, f) {
     case 'belum': return p.status === 'Belum bulan ini';
     case 'sudah': return p.status === 'Sudah ITB';
     case 'risiko': return !!p.risiko;
+    case 'janji': return adaJanji(p);
+    case 'janjiLewat': var jl = janjiBayarPk(p); return !!jl && jl.k === 'lewat';
     case 'tanpaWa': return !(p.kontak || []).some(function (k) { return k.wa; });
     case 'tanpaGeotag': return !p.lat;
     case 'nonAsn': return p.nonAsn === 'Ya';
@@ -18808,10 +19037,11 @@ function dasarPk() {
   });
 }
 function hasilPk() {
-  return dasarPk().filter(function (p) { return lolos(p, S.filter); })
-    .sort(function (a, b) { return (st(a).u - st(b).u) || (b.tunggakan - a.tunggakan) || (b.koef - a.koef) || (np(a) < np(b) ? -1 : 1); });
+  var a = dasarPk().filter(function (p) { return lolos(p, S.filter); }), tg = {};
+  a.forEach(function (p) { tg[p.npp] = tagihanPk(p); });
+  return a.sort(function (a, b) { return (st(a).u - st(b).u) || (tg[b.npp] - tg[a.npp]) || (b.koef - a.koef) || (np(a) < np(b) ? -1 : 1); });
 }
-/** 2.29: satu baris PK di semua daftar — nama pendek + tanda, "Kecamatan, TK, PIC", status, dan perkiraan tunggakan. */
+/** 2.29: satu baris PK di semua daftar — nama pendek + tanda, "Kecamatan, TK, PIC", status, dan tagihannya (2.32). */
 function ketPk(p) {
   var kt = kontakUtama(p);
   return [p._npKet, p.kecamatan || 'Kecamatan belum diisi', +p.tk ? angkaTk(p.tk) + ' TK' : '', kt ? kt.nama : 'tanpa kontak'].filter(Boolean).join(', ');
@@ -18821,22 +19051,22 @@ function kotakCek(on) { return '<span class="mini-cek' + (on ? ' on' : '') + '" 
 function itemPk(p, pilih) {
   var s = st(p), on = pilih && S.terpilih[p.npp];
   return '<div class="item pk-b' + (on ? ' terpilih' : '') + '" data-a="' + (pilih ? 'pilihpk' : 'pk') + '" data-v="' + e(p.npp) + '"' + (pilih ? ' role="checkbox" aria-checked="' + !!on + '"' : '') + '>' + (pilih ? kotakCek(on) : '') +
-    '<div class="tengah"><div class="t1"><span class="nm">' + e(np(p)) + '</span>' + tandaPk(p) + '</div><div class="t2">' + e(ketPk(p)) + kodePbPk(p) + '</div>' +
+    '<div class="tengah"><div class="t1"><span class="nm">' + e(np(p)) + '</span>' + tandaPk(p) + '</div><div class="t2">' + e(ketPk(p)) + kodePbPk(p) + '</div>' + (adaJanji(p) ? '<div class="t2 jb-lencana">' + lencanaJanji(p) + '</div>' : '') +
     (p.risiko && S.ketPk.indexOf('risiko') >= 0 && S.layar === 'pk' ? '<div class="t2 awas">' + e(p.risiko.split(' · ')[0]) + '</div>' : '') + '</div>' +
-    '<div class="kanan"><span class="pill s-' + s.k + '">' + e(s.l) + '</span>' + (p.tunggakan ? '<div class="rp">' + rp(p.tunggakan) + '</div>' : '') + '</div></div>';
+    '<div class="kanan"><span class="pill s-' + s.k + '">' + e(s.l) + '</span>' + (tagihanPk(p) ? '<div class="rp">' + rp(tagihanPk(p)) + '</div>' : '') + '</div></div>';
 }
 /** Komputer (papan 7b): daftar sebagai tabel. Klik baris = buka kartu; kotak centang = pilih. */
 function tabelPk(pks) {
   var semua = pks.length && pks.every(function (p) { return S.terpilih[p.npp]; });
   var cek = function (aksi, v, on, label) { return '<button class="sel-cek" data-a="' + aksi + '"' + (v ? ' data-v="' + e(v) + '"' : '') + ' role="checkbox" aria-checked="' + !!on + '" aria-label="' + e(label) + '">' + kotakCek(on) + '</button>'; };
-  return '<div class="tbl-wrap tabel-pk"><table><thead><tr><th class="k-cek">' + cek('pilihtampil', '', semua, 'Pilih semua yang tampil') + '</th><th>Nama</th><th>Status</th><th class="k-wil">Wilayah</th><th class="k-pic">PIC</th><th class="ka k-tk">TK</th><th class="ka k-iur">Iuran sebulan</th><th class="ka">Tunggakan</th><th class="k-hub">Terakhir dihubungi</th></tr></thead><tbody>' +
+  return '<div class="tbl-wrap tabel-pk"><table><thead><tr><th class="k-cek">' + cek('pilihtampil', '', semua, 'Pilih semua yang tampil') + '</th><th>Nama</th><th>Status</th><th class="k-wil">Wilayah</th><th class="k-pic">PIC</th><th class="ka k-tk">TK</th><th class="ka k-iur">Iuran sebulan</th><th class="ka" title="Iuran yang belum dibayar sampai bulan ini dan dendanya, sama dengan total di WA rincian">Tagihan</th><th class="k-hub">Terakhir dihubungi</th></tr></thead><tbody>' +
     pks.map(function (p) {
-      var s = st(p), kt = kontakUtama(p), dh = statusDihubungi(p.npp), on = S.terpilih[p.npp];
+      var s = st(p), kt = kontakUtama(p), dh = statusDihubungi(p.npp), on = S.terpilih[p.npp], tg = tagihanPk(p);
       return '<tr class="item' + (on ? ' terpilih' : '') + '" data-a="pk" data-v="' + e(p.npp) + '"><td class="k-cek">' + cek('pilihpk', p.npp, on, 'Pilih ' + npTeks(p)) + '</td>' +
         '<th scope="row" class="t1"><span class="nm">' + e(np(p)) + '</span>' + tandaPk(p) + kodePbPk(p) + (p._npKet ? '<small>' + e(p._npKet) + '</small>' : '') + '</th>' +
-        '<td><span class="pill s-' + s.k + '">' + e(s.l) + '</span></td><td class="k-wil pudar">' + e([p.desa, p.kecamatan].filter(Boolean).join(', ') || 'Belum diisi') + '</td>' +
-        '<td class="k-pic">' + (kt ? e(kt.nama) : '<span class="kuning">Belum ada</span>') + '</td><td class="ka k-tk">' + (+p.tk ? angkaTk(p.tk) : '–') + '</td><td class="ka k-iur">' + (p.iuran ? rp(p.iuran).slice(3) : '–') + '</td>' +
-        '<td class="ka' + (p.tunggakan ? ' merah' : '') + '">' + (p.tunggakan ? rp(p.tunggakan).slice(3) : '–') + '</td><td class="k-hub ' + (dh.t ? 'pudar' : 'kuning') + '">' + (dh.t ? e(tglPendek(dh.t) + (dh.j ? ', ' + dh.j : '')) : 'Belum pernah') + '</td></tr>';
+        '<td><span class="pill s-' + s.k + '">' + e(s.l) + '</span>' + lencanaJanji(p) + '</td><td class="k-wil pudar">' + e([p.desa, p.kecamatan].filter(Boolean).join(', ') || 'Belum diisi') + '</td>' +
+        '<td class="k-pic">' + (kt ? e(kt.nama) : '<span class="kuning">Belum ada</span>') + '</td><td class="ka k-tk">' + (+p.tk ? angkaTk(p.tk) : '–') + '</td><td class="ka k-iur">' + (p.iuran ? angkaTk(Math.round(p.iuran)) : '–') + '</td>' +
+        '<td class="ka k-tg' + (/^telat/.test(s.k) ? ' merah' : '') + '">' + (tg ? angkaTk(Math.round(tg)) : '–') + '</td><td class="k-hub ' + (dh.t ? 'pudar' : 'kuning') + '">' + (dh.t ? e(tglPendek(dh.t) + (dh.j ? ', ' + dh.j : '')) : 'Belum pernah') + '</td></tr>';
     }).join('') + '</tbody></table></div>';
 }
 function daftarKec() { var m = {}; S.data.pk.forEach(function (p) { var k = p.kecamatan || '(belum diisi)'; m[k] = (m[k] || 0) + 1; }); return m; }
@@ -18864,8 +19094,8 @@ function layarPk() {
 /** Pilihan aktif yang bisa dilepas: teks + tanda tutup bergambar (selalu lurus). */
 function chipLepas(teks, aksi, v, label) { return '<button class="chip-lepas" data-a="' + aksi + '" data-v="' + e(v) + '" aria-label="' + e(label || 'Lepas ' + teks) + '"><span>' + e(teks) + '</span>' + IKON.tutup + '</button>'; }
 function isiHasilPk(hasil) {
-  var tung = hasil.reduce(function (s, p) { return s + (+p.tunggakan || 0); }, 0), lebarPc = layarLebar(), nTerpilih = Object.keys(S.terpilih).length;
-  var out = '<div class="ringkas-pk"><span class="kecil">' + angkaTk(hasil.length) + ' PK' + (tung ? ', tunggakan ± ' + rp(tung) : '') + '</span>' +
+  var tagih = jumlahTagihan(hasil), lebarPc = layarLebar(), nTerpilih = Object.keys(S.terpilih).length;
+  var out = '<div class="ringkas-pk"><span class="kecil">' + angkaTk(hasil.length) + ' PK' + (lebarPc && hasil.length ? ', ' + angkaTk(hasil.reduce(function (s, p) { return s + (+p.tk || 0); }, 0)) + ' TK' : '') + (tagih ? ', tagihan <b>' + (lebarPc ? 'Rp ' + angkaTk(Math.round(tagih)) : rp(tagih)) + '</b>' : '') + '</span>' +
     (S.pilih || lebarPc ? '' : '<button class="tautan" data-a="modepilih">Pilih</button>') + '</div>'; // komputer: kotak centang di tabel
   if (S.pilih && S.kelTujuan) out += '<div class="tahap">Pilih PK untuk label <b>' + e(S.kelTujuan) + '</b>, lalu ketuk Label.</div>';
   if (!hasil.length) out += '<div class="kartu kosong">Tidak ada PK yang cocok.' + (nSaringPk() || S.cari || S.filter !== 'semua' ? '<br><button class="btn tipis" data-a="saringpkreset">Hapus saringan</button>' : '') + '</div>';
@@ -19545,7 +19775,7 @@ function renderPanel() {
   if (!p) { lap.innerHTML = ''; document.body.style.overflow = ''; ukurBawah(); return; }
   document.body.style.overflow = 'hidden';
   var f = { pk: panelPk, grup: panelGrup, aturgrup: panelAturGrup, rincian: panelRincian, rinciangabung: panelRincianGabung, alamat: formAlamat, kontak: formKontak, catat: formCatat, jadwalform: formJadwal, jadwal: panelJadwal,
-    kelompok: formKelompok, geomanual: formGeoManual, info: formInfo, gantikel: formGantiKelompok, orang: panelOrang, aturorang: panelAturOrang, formorang: formOrang, pilihorang: panelPilihOrang, antre: panelAntre, hubungi: panelHubungi, cicilan: panelCicilan, simtk: panelSimTk, rekapwa: panelRekapWa, saringtagih: panelSaringTagih, cari: panelCari, surat: panelSurat, tandasurat: panelTandaSurat, migrasi: panelMigrasi, janji: panelJanji, saring: panelSaring, saringpk: panelSaringPk, gabungpk: panelGabungPk, penerima: panelPenerima, tagihgrup: panelTagihGrup, tentang: panelTentang, cocok: panelCocok, blast: panelBlast, dendalalu: formDendaLalu, tunggakan: panelTunggakan, tinjau: panelTinjau,
+    kelompok: formKelompok, geomanual: formGeoManual, info: formInfo, gantikel: formGantiKelompok, orang: panelOrang, aturorang: panelAturOrang, formorang: formOrang, pilihorang: panelPilihOrang, antre: panelAntre, hubungi: panelHubungi, cicilan: panelCicilan, simtk: panelSimTk, rekapwa: panelRekapWa, saringtagih: panelSaringTagih, cari: panelCari, surat: panelSurat, tandasurat: panelTandaSurat, migrasi: panelMigrasi, janji: panelJanji, janjibayar: formJanji, saring: panelSaring, saringpk: panelSaringPk, gabungpk: panelGabungPk, penerima: panelPenerima, tagihgrup: panelTagihGrup, tentang: panelTentang, cocok: panelCocok, blast: panelBlast, dendalalu: formDendaLalu, tunggakan: panelTunggakan, tinjau: panelTinjau,
     namagrup: formNamaGrup, gabunggrup: panelGabungGrup, pindahpk: panelPindahPk, bentukgrup: panelBentukGrup, grupbubar: panelGrupBubar, kartu360: panelKartu360, pilihpb: panelPilihPb, rk: panelRencanaKunj, rkriwayat: panelRkRiwayat, perubahan: panelPerubahan }[p.j] || (typeof PANEL_LAIN !== 'undefined' && PANEL_LAIN[p.j]); // PANEL_LAIN: panel di 80–8x (hp/)
   var h = f(p);
   var kunci = S.panel.length + ':' + p.j + (p.v || ''), lama = lap.querySelector('.panel'), sama = lama && lama.getAttribute('data-k') === kunci;
@@ -19577,7 +19807,7 @@ function panelPk(p) {
   if (!x) return { judul: 'PK tidak ditemukan', isi: '<div class="kosong">NPP ' + e(p.v) + ' tidak ada di data terbaru.</div>' };
   var tab = BAGIAN_PK[p.tab] ? p.tab : 'ringkas', grupPk = grupOrang(false).filter(function (g) { return g.pk.indexOf(x) >= 0; }), nav = navPk(p);
   var bagian = function (k, isi) { return '<div class="pk-tab" data-tab="' + k + '">' + isi + '</div>'; };
-  var out = bagian('ringkas', kartuStatusPk(x) + kartuKontakPk(x) + kartuGrupPk(x) + kartuLokasiPk(x) + kartuTindak(x) + barisBagianPk(x, grupPk)) +
+  var out = bagian('ringkas', kartuStatusPk(x) + kartuKontakPk(x) + kartuJanjiPk(x) + kartuGrupPk(x) + kartuLokasiPk(x) + kartuTindak(x) + barisBagianPk(x, grupPk)) +
     tabTagihanPk(x) + bagian('kontak', isiKontakPk(x)) + bagian('lokasi', isiLokasiPk(x, p)) + bagian('info', isiInfoPk(x)) + bagian('riwayat', isiRiwayatPk(x)) + bagian('terkait', isiTerkaitPk(x, grupPk));
   return { judul: tab === 'ringkas' ? np(x) : BAGIAN_PK[tab], sub: tab === 'ringkas' ? [x._tanda, x.kecamatan || 'Kecamatan belum diisi'].filter(Boolean).join(', ') : npTeks(x),
     kanan: tab === 'ringkas' ? '<button class="ikon-btn" data-a="ubahinfo" aria-label="Ubah data" title="Ubah nama, kode iuran, catatan">' + IKON.pensil + '</button>' : '',
@@ -19591,7 +19821,7 @@ function kartuStatusPk(x) {
   return '<div class="kartu kepala-pk" data-npp="' + e(x.npp) + '"><div class="kp-status"><span class="pill s-' + s.k + '">' + e(s.l) + '</span><b>' + e(ket) + '</b></div>' +
     '<div class="kecil kp-resmi">' + e(judulNama(x.namaResmi || x.nama)) + '. NPP ' + e(x.npp) + (kodeSkala(x) !== '-' ? ', ' + e(KATA_SKALA[kodeSkala(x)]) : '') + (x.nonAsn === 'Ya' ? ', non-ASN' : '') + '.' +
     (namaLap(x.namaLapangan).length > 1 ? ' Juga disebut ' + e(namaLap(x.namaLapangan).slice(1).join(', ')) + '.' : '') + '</div>' +
-    '<div class="angka-3"><div><b' + (x.tunggakan ? ' class="merah"' : '') + '>' + (x.tunggakan ? rp(x.tunggakan) : 'Tidak ada') + '</b><span>Tunggakan</span></div><div><b>' + (x.iuran ? rp(x.iuran) : '–') + '</b><span>Iuran sebulan</span></div><div><b>' + (+x.tk ? angkaTk(x.tk) : '–') + '</b><span>TK aktif</span></div></div>' +
+    '<div class="angka-3"><div><b' + (/^telat/.test(s.k) ? ' class="merah"' : '') + '>' + (tagihanPk(x) ? rp(tagihanPk(x)) : 'Tidak ada') + '</b><span>Tagihan</span></div><div><b>' + (x.iuran ? rp(x.iuran) : '–') + '</b><span>Iuran sebulan</span></div><div><b>' + (+x.tk ? angkaTk(x.tk) : '–') + '</b><span>TK aktif</span></div></div>' +
     (kebiasaan ? '<div class="kecil">' + e(kebiasaan) + '</div>' : '') + (x.risiko ? '<div class="risiko"><b>Risiko migrasi.</b> ' + e(String(x.risiko).replace(' → ', ' ke ').replace(' · bayar ≥ 1 bln', ', bayar minimal 1 bulan')) + '</div>' : '') + (+x.dendaLalu > 0 ? barisDendaLalu(x) : '') + '</div>';
 }
 function teksHubungi(x) {
@@ -19681,7 +19911,7 @@ function isiRiwayatPk(x) {
   return '<div class="kartu sec"><h3>Riwayat interaksi</h3>' + (!rw ? '<div class="kecil">Memuat…</div>' : !rw.log.length ? '<div class="kecil">Belum ada catatan.</div>' :
     rw.log.map(function (l) {
       return '<div class="kontak-baris"><div class="tengah"><div style="font-weight:600;font-size:14px">' + e(tglIndo(l.tanggal)) + ' · ' + e(l.jenis) + (l.kontak ? ' · ' + e(l.kontak) : '') + '</div><div class="kecil">' + e(l.ringkasan) +
-        (l.komitmen ? ' · janji: ' + e(l.komitmen) + (l.tindakLanjut ? ' (' + e(tglIndo(l.tindakLanjut)) + ')' : '') : '') + (l.hasil ? ' · ' + e(l.hasil) : '') + '</div></div></div>';
+        (l.komitmen && /^Janji bayar/.test(l.ringkasan || '') ? (/^(Janji bayar|Dibatalkan)$/.test(l.komitmen) ? '' : ' · ' + e(l.komitmen)) : l.komitmen ? ' · janji: ' + e(l.komitmen) + (l.tindakLanjut ? ' (' + e(tglIndo(l.tindakLanjut)) + ')' : '') : '') + (l.hasil ? ' · ' + e(l.hasil) : '') + '</div></div></div>';
     }).join('')) + '</div>' + janjiPk(x) + perubahanPk(x);
 }
 function isiTerkaitPk(x, grupPk) {
@@ -20227,14 +20457,14 @@ function teksTagihSurat(p) {
 function menuSurat() {
   var semua = S.data.pk.filter(suratYa);
   if (!semua.length) return '';
-  var belum = semua.filter(function (p) { return st(p).k !== 'sudah'; }), tung = belum.reduce(function (s, p) { return s + (p.tunggakan || 0); }, 0);
+  var belum = semua.filter(function (p) { return st(p).k !== 'sudah'; }), tung = jumlahTagihan(belum);
   return '<button class="menu-kartu" data-a="bukasurat" data-k="m:surat"><span class="mk-ikon abu">' + IK.surat + '</span><span class="mk-isi">' +
-    '<span class="mk-judul">Ditagih lewat surat</span><span class="mk-sub">' + (belum.length ? belum.length + ' dari ' + semua.length + ' PK belum ITB' + (tung ? ' · ± ' + rp(tung) : '') : 'Semua ' + semua.length + ' PK sudah ITB') + '</span>' +
+    '<span class="mk-judul">Ditagih lewat surat</span><span class="mk-sub">' + (belum.length ? belum.length + ' dari ' + semua.length + ' PK belum ITB' + (tung ? ' · tagihan ' + rp(tung) : '') : 'Semua ' + semua.length + ' PK sudah ITB') + '</span>' +
     '<span class="mk-kaki">Tanpa WA: tidak masuk daftar Hubungi, tetap dihitung target ITB</span></span><span class="mk-panah">' + panahKecil() + '</span></button>';
 }
 function panelSurat(p) {
   var semua = S.data.pk.filter(suratYa), belum = semua.filter(function (x) { return st(x).k !== 'sudah'; }), sudah = semua.length - belum.length;
-  belum.sort(function (a, b) { return (BERAT[b.status] || 0) - (BERAT[a.status] || 0) || (b.tunggakan || 0) - (a.tunggakan || 0) || String(a.nama).localeCompare(String(b.nama)); });
+  belum.sort(function (a, b) { return (BERAT[b.status] || 0) - (BERAT[a.status] || 0) || tagihanPk(b) - tagihanPk(a) || String(a.nama).localeCompare(String(b.nama)); });
   var dariMyt = semua.filter(suratMyt).length;
   var out = '<div class="kecil" style="margin:0 4px 10px">PK ini ditagih lewat surat (tanpa WA)' + (dariMyt ? '; ' + dariMyt + ' di antaranya dari centang surat tagihan MyTagihan Desa' : '') +
     '. Ubah tanda di halaman PK › Info › Penagihan' + (dariMyt ? ' (yang dari MyTagihan: di MyTagihan › Tagihan)' : '') + '.</div>';
@@ -20449,7 +20679,7 @@ function urutPkGrup(pks, dasar) {
   return pks.slice().sort(function (a, b) {
     if (u === 'tk') return ((+b.tk || 0) - (+a.tk || 0)) || (st(a).u - st(b).u);
     if (u === 'iuran') return ((+b.iuran || 0) - (+a.iuran || 0)) || (st(a).u - st(b).u);
-    if (u === 'tunggakan') return ((b.tunggakan || 0) - (a.tunggakan || 0)) || (st(a).u - st(b).u);
+    if (u === 'tunggakan') return (tagihanPk(b) - tagihanPk(a)) || (st(a).u - st(b).u);
     if (u === 'nama') return a.nama < b.nama ? -1 : 1;
     if (dasar === 'Kecamatan' || dasar === 'Ekosistem desa') return ((st(a).k === 'sudah') - (st(b).k === 'sudah')) || ((a.desa || '') < (b.desa || '') ? -1 : (a.desa || '') > (b.desa || '') ? 1 : st(a).u - st(b).u); // 2.30: yang belum bayar di atas, lalu urut desa
     return (st(a).u - st(b).u) || (b.koef - a.koef);
@@ -20466,15 +20696,16 @@ function panelJadwal(p) {
   var j = (S.data.jadwal || []).filter(function (x) { return x.id === p.v; })[0];
   if (!j) return { judul: 'Agenda', isi: '<div class="kosong">Agenda tidak ditemukan.</div>' };
   var a = isiAgenda(j), stj = rkStatus(j), pk1 = a.x, kunj = j.jenis === 'Kunjungan', buka = j.status !== 'Selesai' && j.status !== 'Batal';
-  var out = '<div class="kartu"><div class="kg-baris"><span class="strip-ag" style="background:' + warnaJadwal(j) + '"></span><div class="tengah"><b>' + e(pk1 ? a.ket : a.judul) + '</b>' +
+  var out = '<div class="kartu"><div class="kg-baris"><span class="strip-ag" style="background:' + warnaJadwal(j) + '"></span><div class="tengah"><b>' + e(pk1 ? a.ket.charAt(0).toUpperCase() + a.ket.slice(1) : a.judul) + '</b>' +
     '<div class="kecil">' + e([tglPanjang(j.tanggal), pk1 ? '' : a.ket, j.lokasi && a.ket.indexOf(j.lokasi) < 0 ? j.lokasi : ''].filter(Boolean).join(', ')) + '</div></div>' +
     '<span class="lk ' + (stj === 'Selesai' ? 'lk-hijau' : stj === 'Tidak sempat' ? 'lk-kuning' : 'lk-abu') + '">' + e(stj === 'Selesai' && kunj ? 'Dikunjungi' : stj) + '</span></div>' + (j.hasil ? '<div class="ket-hasil"><span class="kecil">Hasil</span><br>' + e(j.hasil) + '</div>' : '') + '</div>';
+  if (pk1 && buka && j.sumber === 'Janji bayar' && adaJanji(pk1)) return { judul: npTeks(pk1), sub: a.jenis + ', ' + tglIndo(j.tanggal), isi: '<div class="daftar">' + itemPk(pk1, false) + '</div>' + kartuJanjiPk(pk1) }; // 2.32: agenda mengikuti janjinya (Ingatkan, Ubah); selesai sendiri bila sudah bayar
   if (a.pks.length) out += '<div class="daftar">' + a.pks.map(function (x) { return itemPk(x, false); }).join('') + '</div>';
   if (buka) {
     out += '<div class="kartu"><h2>Hasil</h2><textarea class="inp" id="hasil" aria-label="Hasil" placeholder="Mis. bertemu bendahara, janji bayar tgl 20"></textarea>' +
       (kunj && pk1 && st(pk1).k !== 'sudah' ? '<label class="f" for="jalasan">Alasan belum bayar</label><select class="inp" id="jalasan"><option value="">Belum diketahui</option>' + // 2.25
         daftarAlasan().map(function (t) { return '<option>' + e(t) + '</option>'; }).join('') + '</select>' +
-        '<div class="rek-dua"><label for="jjanji">Janji bayar<input class="inp" id="jjanji" placeholder="Mis. bayar 2 bulan"></label><label for="jjtgl">Tanggal janji<input class="inp" type="date" id="jjtgl"></label></div>' : '') +
+        '<div class="rek-dua"><label for="jjtgl">Janji bayar tanggal<input class="inp" type="date" id="jjtgl"></label><label for="jjanji">Keterangan janji<input class="inp" id="jjanji" placeholder="Bayar 2 bulan"></label></div>' : '') +
       '<label class="cekbaris"><input type="checkbox" id="pakaiLokasi"' + (kunj ? ' checked' : '') + '> Catat lokasi saya saat ini</label>' +
       (kunj && pk1 && !pk1.lat ? '<label class="cekbaris"><input type="checkbox" id="jtitik" checked> Simpan juga sebagai titik lokasi PK</label>' : '') + '</div>' +
       '<div class="kartu"><h2>Pindah tanggal</h2><div class="baris-pindah"><input class="inp" type="date" id="tglbaru" aria-label="Tanggal baru" value="' + e(j.tanggal) + '"><button class="btn" data-a="jadwalpindah">Pindahkan</button></div></div>' +
@@ -20491,7 +20722,7 @@ function panelJadwal(p) {
    "Sudah terkirim?"; Ya = tercatat di LOG_INTERAKSI dan kontak berikutnya disiapkan. Kemajuan diingat di HP ini. */
 var KEPERLUAN = KR.KEPERLUAN;
 function bentukTemplat(t) { return { id: t.id, nama: t.nama, keperluan: t.keperluan, sasaran: t.sasaran, isi: t.isi, aktif: t.aktif, dipakai: t.dipakai, terakhir: t.terakhir_dipakai, kunci: t.kunci, tingkat: t.tingkat }; }
-function daftarTemplat() { return KR.daftarTemplat(pustaka(), 'LENSA').filter(function (t) { return t.keperluan !== 'Laporan grup'; }).map(bentukTemplat); }
+function daftarTemplat() { return KR.daftarTemplat(pustaka(), 'LENSA').filter(function (t) { return t.keperluan !== 'Laporan grup' && !/\{(jadwal_cicilan|tanggal_janji)\}/.test(t.isi || ''); }).map(bentukTemplat); } // 2.32: cicilan dan janji bayar dikirim dari layarnya sendiri
 function templatDari(id) { var t = KR.templatId(pustaka(), id); return t ? bentukTemplat(t) : null; }
 function isianTemplat(isi) { return KR.isian(isi, 'LENSA'); }
 function labelIsian(k) { var t = String(k).replace(/_/g, ' '); return t.charAt(0).toUpperCase() + t.slice(1); }
@@ -20949,6 +21180,7 @@ function panelTagihGrup(p) {
     '<div class="total-grup"><span>Total ' + ikut.length + ' PK</span><b>Rp ' + angRingkas(total) + '</b></div>' +
     '<nav class="tab-pk" aria-label="Pilihan lain"><button data-a="gantipenerima" data-v="' + e(p.v) + '"><span>Penerima</span><em>' + e(k ? k.nama : 'belum dipilih') + '</em>' + IKON.panah + '</button>' +
     (url ? '<button data-a="lihatpesangrup" aria-expanded="' + !!p.lihat + '"><span>Lihat isi pesan</span>' + (p.lihat ? IKON.bawah : IKON.panah) + '</button>' : '') + (p.lihat && url ? '<div class="pratinjau">' + e(isiSalam(pesanRincian(k, ikut))) + '</div>' : '') +
+    (ikut.length ? '<button data-a="janjibayar" data-v="' + e(npps.join(',')) + '"><span>Janji bayar</span><em>' + e((function () { var a = ikut.map(function (z) { return janjiBayarPk(z.p); }).filter(function (y) { return y && y.k !== 'lunas'; }); return a.length ? hariPendek(a[0].tgl) : 'belum ada'; })()) + '</em>' + IKON.panah + '</button>' : '') +
     (ikut.length ? '<button data-a="gambargrup"><span>Kirim sebagai gambar</span>' + IKON.panah + '</button>' : '') + (asal ? '<button data-a="tagihsatu" data-v="' + e(asal.npp) + '"><span>Tagih ' + e(npTeks(asal)) + ' saja</span>' + IKON.panah + '</button>' : '') + '</nav>';
   return { judul: 'Tagihan ' + jd, sub: k ? 'ke ' + k.nama + (k.hp ? ', ' + k.hp : '') : 'penerima belum dipilih', isi: isi,
     kanan: '<button class="ikon-btn" data-a="grupbuka" data-v="' + e('m:' + p.v) + '" aria-label="Atur grup" title="Atur grup: tambah, keluarkan, ganti nama">' + IKON.pensil + '</button>',
@@ -21164,7 +21396,7 @@ function panelOrang(p) {
   return { judul: o.nama, sub: pks.length + ' PK' + (o.jabatan ? ', ' + o.jabatan : ''), isi: out,
     kanan: '<button class="ikon-btn" data-a="aturorang" aria-label="Ubah kontak" title="Ubah kontak">' + IKON.pensil + '</button>',
     bawah: (url ? '<a class="btn utama"' + attrWa(tagih.map(function (z) { return z.p.npp; }), { id: p.v, nama: o.nama }, 'WA rincian tagihan', true) + ' href="' + e(url) + '" target="_blank" rel="noopener">' + IKON.wa + ' WA tagihan</a>' : o.wa ? '' : '<button class="btn utama" data-a="ubahorang">' + IKON.pensil + ' Isi nomor WA</button>') +
-      (tagih.length ? '<button class="btn" data-a="rincianorang">' + IKON.rincian + ' Rincian</button>' : '') };
+      (tagih.length ? '<button class="btn" data-a="rincianorang">' + IKON.rincian + ' Rincian</button><button class="btn" data-a="janjibayar" data-v="' + e(tagih.map(function (z) { return z.p.npp; }).join(',')) + '">Janji</button>' : '') };
 }
 /** Ikon pensil di halaman kontak: ubah data orang, grup otomatisnya, dan melepas PK. */
 function panelAturOrang(p) {
@@ -21271,8 +21503,7 @@ function formCatat(p) {
     '<label class="f" for="lringkas">Ringkasan</label><textarea class="inp" id="lringkas" placeholder="Mis. bertemu bendahara, iuran Oktober diproses minggu ini">' + e(p.ringkas || '') + '</textarea>' +
     (st(x).k !== 'sudah' ? '<label class="f" for="lalasan">Alasan belum bayar (bila diketahui)</label><select class="inp" id="lalasan"' + (p.fokusAlasan ? ' autofocus' : '') + '><option value="">(tidak ada / belum diketahui)</option>' +
       daftarAlasan().map(function (a) { return '<option' + (p.alasan === a ? ' selected' : '') + '>' + e(a) + '</option>'; }).join('') + '</select>' : '') + // 2.24
-    '<label class="f" for="ljanji">Janji bayar (bila ada)</label><input class="inp" id="ljanji" value="' + e(p.janji || '') + '" placeholder="Mis. bayar 2 bulan">' +
-    '<label class="f" for="ltgl">Tanggal janji / tindak lanjut</label><input class="inp" type="date" id="ltgl" value="' + e(p.tgl || '') + '">' +
+    '<div class="rek-dua"><label for="ltgl">Janji bayar tanggal<input class="inp" type="date" id="ltgl" value="' + e(p.tgl || '') + '"></label><label for="ljanji">Keterangan janji<input class="inp" id="ljanji" value="' + e(p.janji || '') + '" placeholder="Bayar 2 bulan"></label></div>' + // 2.32: tanggal saja sudah cukup
     '<label class="cekbaris"><input type="checkbox" id="llokasi"' + (j === 'Kunjungan' ? ' checked' : '') + '> Catat lokasi saya saat ini</label>' +
     '<label class="cekbaris"><input type="checkbox" id="lgeotag"' + (j === 'Kunjungan' && !x.lat ? ' checked' : '') + '> Simpan juga sebagai titik lokasi PK' + (x.lat ? ' (menimpa titik lama)' : '') + '</label></div>',
     bawah: '<button class="btn" data-a="tutup">Batal</button><button class="btn utama" data-a="simpancatat">Simpan</button>' };
@@ -21282,12 +21513,16 @@ function catatTindakLokal(o) {
   var hi = hariLokal(), t = S.data.tindak = S.data.tindak || {};
   String(o.npp || '').split(',').filter(Boolean).forEach(function (n) {
     var x = t[n] = t[n] || { n: 0, awal: '', akhir: '', wa: 0, tel: 0, kunj: 0, kunjAkhir: '', janji: [], alasan: '', alasanTgl: '', bayar: '' };
-    if (['WA', 'Telepon', 'Kunjungan', 'Surat', 'Email'].indexOf(o.jenis) >= 0) {
+    if (!o.tanpaPosting && ['WA', 'Telepon', 'Kunjungan', 'Surat', 'Email'].indexOf(o.jenis) >= 0) {
       if (x.akhir !== hi) { x.n++; if (!x.awal) x.awal = hi; x.akhir = hi; }
       if (o.jenis === 'Telepon') x.tel++; else if (o.jenis === 'Kunjungan') x.kunj++; else x.wa++;
       if (o.jenis === 'Kunjungan') x.kunjAkhir = hi;
     }
-    if (o.komitmen && o.tglTindakLanjut && x.janji.indexOf(o.tglTindakLanjut) < 0) x.janji.push(o.tglTindakLanjut);
+    var jt = o.tglTindakLanjut, batal = !jt && /^dibatalkan/i.test(o.komitmen || ''); // 2.32: sama dengan janjiBayar_ di mesin
+    if ((o.komitmen && jt) || batal) {
+      if (x.jb && x.jb.tgl >= hi) x.janji = x.janji.filter(function (d) { return d !== x.jb.tgl; });
+      if (batal) delete x.jb; else { x.jb = { tgl: jt, ket: o.komitmen, dicatat: hi, id: o.idPengurus || '', jenis: o.jenis || '', bayar: '' }; if (x.janji.indexOf(jt) < 0) x.janji.push(jt); }
+    }
     if (o.alasan) { x.alasan = o.alasan; x.alasanTgl = hi; }
   });
 }
@@ -21843,7 +22078,6 @@ var AKSI = {
   },
   hariqr: function () { S.hariQR = !S.hariQR; lsTulis('lensa_pk_qr', S.hariQR ? 1 : null); render(); },
   bukamig: function () { buka({ j: 'migrasi' }); },
-  lihatjanji: function () { buka({ j: 'janji' }); },
   tinjaukoreksi: function (v) { var p = S.panel[S.panel.length - 1]; p.koreksi[v] = 1; renderPanel(); var i = document.getElementById('tb-' + v); if (i) i.focus(); },
   tinjaubuka: function (v) { S.panel[S.panel.length - 1].buka[v] = 1; renderPanel(); },
   lihatotomatis: function () { buka({ j: 'perubahan', v: '', saring: 'lain' }); },
@@ -22042,10 +22276,12 @@ var AKSI = {
   },
   simpancatat: function (v, btn) {
     var p = S.panel[S.panel.length - 1], x = PK[p.v];
-    var o = { npp: p.v, jenis: p.jenis || 'Kunjungan', idPengurus: nilai('lkontak'), ringkasan: nilai('lringkas'), komitmen: nilai('ljanji'), tglTindakLanjut: nilai('ltgl'),
+    var o = { npp: p.v, jenis: p.jenis || 'Kunjungan', idPengurus: nilai('lkontak'), ringkasan: nilai('lringkas'), komitmen: nilai('ljanji') || (nilai('ltgl') ? 'Janji bayar' : ''), tglTindakLanjut: nilai('ltgl'),
       tanggal: hariLokal(), cid: idUnik(), alasan: nilai('lalasan') };
     if (!o.ringkasan && o.alasan) o.ringkasan = 'Alasan belum bayar: ' + o.alasan; // 2.24: cukup pilih alasan
+    if (!o.ringkasan && o.tglTindakLanjut) o.ringkasan = 'Janji bayar ' + tglIndo(o.tglTindakLanjut); // 2.32
     if (!o.ringkasan) return toast('Isi ringkasan dulu', true);
+    if (o.komitmen && !o.tglTindakLanjut) return toast('Isi tanggal janjinya', true);
     catatTindakLokal(o); // 2.24: tangga & alasan langsung ikut berubah di HP
     var pakai = nilai('llokasi'), geo = nilai('lgeotag');
     sibuk(btn, true);
@@ -22054,6 +22290,7 @@ var AKSI = {
       if (l) { o.lat = l.lat; o.lng = l.lng; }
       var label = o.jenis + ' · ' + (x ? x.nama : p.v), offline = false;
       return kirim('apiCatat', [o], label).then(function (hc) {
+        pakaiAgendaJanji(hc); // 2.32
         if (hc.antre) { offline = true; terapkanLokal({ fn: 'apiCatat', args: [o] }); simpanCache(); }
         else if (hc.dihubungi) { S.data.dihubungi = hc.dihubungi; terapkanLokalSemua(); simpanCache(); }
         if (!(l && geo)) return offline;
@@ -22117,16 +22354,17 @@ var AKSI = {
   },
   jadwalselesai: function (v, btn) {
     var p = S.panel[S.panel.length - 1], j = S.data.jadwal.filter(function (x) { return x.id === p.v; })[0];
-    var alasan = nilai('jalasan'), janji = nilai('jjanji'), tglJ = nilai('jjtgl'), titik = nilai('jtitik'), npp = String(j.npp || '').split(/[,;\s]+/)[0];
-    var hasil = [nilai('hasil'), alasan ? 'Alasan: ' + alasan : '', janji ? 'Janji bayar: ' + janji + (tglJ ? ' (' + tglPendek(tglJ) + ')' : '') : ''].filter(Boolean).join(' · ');
+    var alasan = nilai('jalasan'), tglJ = nilai('jjtgl'), janji = nilai('jjanji') || (tglJ ? 'Janji bayar' : ''), titik = nilai('jtitik'), npp = String(j.npp || '').split(/[,;\s]+/)[0];
+    var hasil = [nilai('hasil'), alasan ? 'Alasan: ' + alasan : '', janji ? 'Janji bayar ' + tglPendek(tglJ) + (janji === 'Janji bayar' ? '' : ': ' + janji) : ''].filter(Boolean).join(' · ');
+    if (janji && !tglJ) return toast('Isi tanggal janjinya', true);
     var o = { id: j.id, status: 'Selesai', hasil: hasil, alasan: alasan, komitmen: janji, tglTindakLanjut: janji ? tglJ : '' }, pakai = nilai('pakaiLokasi') || titik, lok = null;
     sibuk(btn, true);
     (pakai ? ambilLokasi().catch(function () { return null; }) : Promise.resolve(null)).then(function (l) {
       lok = l;
       if (l && nilai('pakaiLokasi')) { o.lat = l.lat; o.lng = l.lng; }
       return panggil('apiSimpanJadwal', o);
-    }).then(function () {
-      j.status = 'Selesai'; j.hasil = o.hasil;
+    }).then(function (h) {
+      j.status = 'Selesai'; j.hasil = o.hasil; pakaiAgendaJanji(h); // 2.32
       if (j.jenis === 'Kunjungan' && npp) catatTindakLokal({ npp: npp, jenis: 'Kunjungan', alasan: alasan, komitmen: janji, tglTindakLanjut: o.tglTindakLanjut }); // 2.25: tangga ikut
       simpanCache(); tutup(); toast(j.jenis === 'Kunjungan' ? 'Kunjungan tercatat' : 'Agenda selesai dan tercatat');
       if (titik && lok && npp && PK[npp] && !PK[npp].lat) {
@@ -22758,8 +22996,8 @@ function npsAntrean(v) {
 /* ---------- panel daftar PK (dari dasbor) ---------- */
 function panelDaftarPk(p) {
   var pks = p.npps.map(function (n) { return PK[n] || S.data.pk.filter(function (x) { return String(x.npp) === String(n); })[0]; }).filter(Boolean);
-  var tot = pks.reduce(function (s, x) { return s + (+x.tunggakan || 0); }, 0), nWa = kontakBlast(pks.map(function (x) { return x.npp; })).kontak.length;
-  return { judul: p.judul, sub: nPk(pks.length) + (tot ? ', tunggakan ' + rp(tot) : ''),
+  var tot = jumlahTagihan(pks), nWa = kontakBlast(pks.map(function (x) { return x.npp; })).kontak.length;
+  return { judul: p.judul, sub: nPk(pks.length) + (tot ? ', tagihan ' + rp(tot) : ''),
     isi: (p.sub ? '<p class="kecil" style="margin:0 4px 10px">' + e(p.sub) + '</p>' : '') + (pks.length ? '<div class="daftar">' + pks.slice(0, 500).map(function (x) { return itemPk(x, false); }).join('') + '</div>' : '<div class="kartu kosong">Tidak ada PK.</div>'),
     bawah: nWa ? '<button class="btn utama" data-a="blastdaftar">' + IKON.kirim + ' Masukkan ke Kirim WA, ' + nWa + ' kontak</button>' : '' };
 }
@@ -22807,7 +23045,7 @@ window.__lensaApp = {
   data: function () { return S.data; },
   gambarUlang: function () { render(); }, // 2.30: keadaan perangkat (PIN, tema, sinkron) berubah
   bukaDaftar: function (judul, npps, sub) { if (lebar()) S.panel = []; buka({ j: 'daftarpk', judul: judul, npps: npps, sub: sub || '' }); },
-  sibuk: function () { var p = S.panel[S.panel.length - 1]; return !!p && /^(form|alamat|kontak|catat|kelompok|gabungpk|penerima|geomanual|info|gantikel|pilihorang|blast|saring|jadwalform)/.test(p.j); },
+  sibuk: function () { var p = S.panel[S.panel.length - 1]; return !!p && /^(form|alamat|kontak|catat|kelompok|gabungpk|penerima|geomanual|info|gantikel|pilihorang|blast|saring|jadwalform|janjibayar)/.test(p.j); },
   segarkanStatus: function () { Array.prototype.forEach.call(document.querySelectorAll('.status-lebar'), function (x) { x.innerHTML = window.__lensa2 ? window.__lensa2.statusSamping() : ''; }); }
 };
 
@@ -23932,6 +24170,175 @@ document.addEventListener('input', function (ev) {
   var B = dataBulanan(), u = {}; if (!B) return; if (k === 'catatan' || k === 'rencana') { u[k] = Object.assign({}, lapBaca('bulanan')[k]); u[k][kunciCatatan(B)] = el.value; } else u[k] = el.value; lapSimpan('bulanan', u);
   clearTimeout(_tundaPdf); _tundaPdf = setTimeout(function () { var w = document.getElementById('lembarpdf'); if (w) w.innerHTML = pratinjauBulanan(B, layarLebar() ? 1.8 : 1.6); }, 500); // pratinjau ikut berubah tanpa mengganggu ketikan
 });
+
+/* =====================================================================
+ *  2.32 (29 Des 2026, permintaan Hafidz) — JANJI BAYAR
+ *  PK yang berjanji membayar di tanggal tertentu. Dicatat dari kartu PK, halaman kontak, atau tagihan grup; daftarnya di Hari ini (tombol Janji);
+ *  tombol Ingatkan membuka WA dengan pesan pengingat (templat "Pengingat janji bayar" / "Janji bayar terlewat" di Redaksi WA, lengkap dengan
+ *  rincian, kode iuran, dan cara bayar). Data: LOG_INTERAKSI (komitmen + tgl_tindak_lanjut) lewat apiCatat; janji yang berlaku = tindak[npp].jb (mesin 1.47).
+ * ===================================================================== */
+var GOL_JANJI = [['lewat', 'Terlewat'], ['kini', 'Hari ini'], ['besok', 'Besok'], ['nanti', 'Nanti'], ['lunas', 'Sudah bayar']];
+/** Janji yang berlaku untuk satu PK, atau null. k = lewat | kini | besok | nanti | lunas; sel = berapa hari lagi. Yang lewat lebih dari 60 hari dan yang sudah dibayar lebih dari 14 hari tidak tampil. */
+function janjiBayarPk(p) {
+  var x = tindakPk(p.npp), j = x && x.jb, hi = S.data.hariIni;
+  if (!j || !j.tgl) return null;
+  var lunas = !!j.bayar || st(p).k === 'sudah', sel = selisihHr(hi, j.tgl);
+  if (lunas ? selisihHr(j.bayar || j.tgl, hi) > 14 : sel < -60) return null;
+  return { tgl: j.tgl, dicatat: j.dicatat || '', ket: j.ket && j.ket !== 'Janji bayar' ? j.ket : '', id: j.id || '', bayar: j.bayar || '', sel: sel, k: lunas ? 'lunas' : sel < 0 ? 'lewat' : sel === 0 ? 'kini' : sel === 1 ? 'besok' : 'nanti' };
+}
+function adaJanji(p) { var j = janjiBayarPk(p); return !!j && j.k !== 'lunas'; }
+function labelJanji(j) { return j.k === 'lewat' ? 'Janji ' + tglPendek(j.tgl) + ' lewat' : j.k === 'kini' ? 'Janji hari ini' : j.k === 'besok' ? 'Janji besok' : 'Janji ' + tglPendek(j.tgl); }
+function sisaJanji(j) { return j.k === 'lewat' ? 'lewat ' + (-j.sel) + ' hari' : j.k === 'kini' ? 'hari ini' : j.k === 'besok' ? 'besok' : j.k === 'nanti' ? j.sel + ' hari lagi' : 'sudah bayar' + (j.bayar ? ' ' + tglPendek(j.bayar) : ''); }
+function lencanaJanji(p) { var j = janjiBayarPk(p); return j && j.k !== 'lunas' ? '<span class="tg-b b-janji' + (j.k === 'lewat' ? ' lewat' : '') + '">' + e(labelJanji(j)) + '</span>' : ''; }
+/** Penerima pengingat: orang yang berjanji (bila ber-WA), selain itu penerima tagihan PK-nya. */
+function kontakJanji(p, j) {
+  var o = j && j.id ? kontakId(j.id) : null;
+  return o && o.wa ? o : kontakTagih(p) || o || kontakUtama(p);
+}
+/** Satu baris per orang dan tanggal, urut tanggal lalu tagihan terbesar. */
+function daftarJanji() {
+  var per = {}, a = [];
+  S.data.pk.forEach(function (p) {
+    var j = janjiBayarPk(p); if (!j) return;
+    var k = kontakJanji(p, j), id = j.k + '|' + j.tgl + '|' + (k ? k.id : 'x' + p.npp), g = per[id];
+    if (!g) { g = per[id] = { id: id, k: j.k, j: j, tgl: j.tgl, kontak: k, pk: [], ket: '', dicatat: '' }; a.push(g); }
+    g.pk.push(p); if (j.ket && !g.ket) g.ket = j.ket; if (j.dicatat > g.dicatat) g.dicatat = j.dicatat;
+  });
+  a.forEach(function (g) { g.pk.sort(function (x, y) { return tagihanPk(y) - tagihanPk(x); }); });
+  return a.sort(function (x, y) { return x.tgl < y.tgl ? -1 : x.tgl > y.tgl ? 1 : jumlahTagihan(y.pk) - jumlahTagihan(x.pk); });
+}
+function hitungJanji() {
+  var h = { lewat: 0, kini: 0, besok: 0, nanti: 0, lunas: 0 };
+  S.data.pk.forEach(function (p) { var j = janjiBayarPk(p); if (j) h[j.k]++; });
+  h.aktif = h.lewat + h.kini + h.besok + h.nanti; return h;
+}
+function pesanJanji(k, daftar, tgl) {
+  var n = nilaiTagihan(daftar), hi = S.data.hariIni; n.tanggal_janji = KR.tanggalJanji(tgl, hi);
+  return pesanKunci(tgl < hi ? 'janji_lewat' : 'janji', k, n);
+}
+/** Tombol Ingatkan satu baris janji: WA berisi semua PK orang itu di tanggal yang sama; tanpa WA → telepon; tanpa kontak → isi kontak dulu. */
+function tombolIngatkan(g, kelas) {
+  var k = g.kontak, daftar = g.pk.map(function (p) { return { p: p, r: rincian(p) }; }).filter(function (z) { return z.r; });
+  if (!daftar.length) return '';
+  if (k && k.wa) return '<a class="btn ' + kelas + '"' + attrWa(daftar.map(function (z) { return z.p.npp; }), k, 'Pengingat janji bayar ' + tglPendek(g.tgl), true) + ' href="' + e(urlWa(k.wa, pesanJanji(k, daftar, g.tgl))) + '" target="_blank" rel="noopener">' + IKON.wa + ' Ingatkan</a>';
+  if (k && k.hp) return '<a class="btn" href="' + e(urlTel(k.hp)) + '">' + IKON.tel + ' Telepon</a>';
+  return '<button class="btn" data-a="janjikontak" data-v="' + e(g.pk[0].npp) + '">' + IKON.tambah + ' Isi kontak</button>';
+}
+/** Sudah dihubungi hari ini sesudah janjinya dicatat (mencatat janji hari ini tidak dianggap mengingatkan). */
+function sudahDiingatkan(g) { return g.dicatat < S.data.hariIni && g.pk.every(function (p) { return statusDihubungi(p.npp).hariIni; }); }
+function kartuJanji(g) {
+  var k = g.kontak, npps = g.pk.map(function (p) { return p.npp; }), sdh = sudahDiingatkan(g), kapan = g.k === 'lewat' || g.k === 'nanti' ? hariPendek(g.tgl) + ', ' + sisaJanji(g.j) : '';
+  return '<div class="kartu jb k-' + g.k + (sdh ? ' selesai' : '') + '" data-k="jb:' + e(g.id) + '"><div class="tgs-atas jb-atas"><div class="tengah' + (k ? ' ketuk" data-a="orang" data-v="' + e(k.id) : '') + '"><b class="jb-nama">' + e(k ? k.nama : 'Belum ada kontak') + '</b>' +
+    (kapan ? '<div class="kecil jb-kapan">' + e(kapan) + '</div>' : '') + (sdh ? '<div class="kecil"><span class="tg-ok">Sudah diingatkan hari ini</span></div>' : '') + '</div><b class="tgs-rp">' + rp(jumlahTagihan(g.pk)) + '</b></div>' +
+    '<ul class="tgs-pk">' + g.pk.map(function (p) { var s = st(p); return '<li class="tg-pk"><button data-a="pk" data-v="' + e(p.npp) + '"><span class="nm">' + e(np(p)) + '</span>' + tandaPk(p) + '<em>' + e(g.pk.length > 1 ? rpRingkas(tagihanPk(p)) : s.l) + '</em></button></li>'; }).join('') + '</ul>' +
+    (g.ket ? '<div class="kecil jb-ket">' + e(g.ket) + '</div>' : '') +
+    '<div class="tgs-bawah jb-bawah">' + tombolIngatkan(g, 'wa-tepi') + '<button class="btn" data-a="janjibayar" data-v="' + e(npps.join(',')) + '">Ubah</button></div></div>';
+}
+function hariPendek(t) { var d = tglObj(t); return d ? HARI[d.getDay()] + ', ' + tglPendek(t) : ''; }
+function isiDaftarJanji() {
+  var d = daftarJanji(), out = '';
+  GOL_JANJI.forEach(function (gol) {
+    var a = d.filter(function (g) { return g.k === gol[0]; }), pks = a.reduce(function (s, g) { return s.concat(g.pk); }, []); if (!a.length) return;
+    if (gol[0] === 'lunas') { // cukup barisnya, dilipat
+      out += '<details class="lipat-ag jb-lunas"><summary>Sudah bayar, ' + nPk(pks.length) + '</summary><div class="daftar">' + a.reverse().map(function (g) { return g.pk.map(function (p) {
+        return '<div class="item" data-a="pk" data-v="' + e(p.npp) + '"><div class="tengah"><div class="t1"><span class="nm">' + e(np(p)) + '</span>' + tandaPk(p) + '</div><div class="t2">Janji ' + e(tglPendek(g.tgl)) + (g.j.bayar ? ', bayar ' + e(tglPendek(g.j.bayar)) : '') + '</div></div><span class="pill s-sudah">Sudah bayar</span></div>'; }).join(''); }).join('') + '</div></details>';
+      return;
+    }
+    out += '<div class="judul-bagian jb-gol' + (gol[0] === 'lewat' ? ' lewat' : '') + '"><h2>' + gol[1] + '</h2><span class="ket">' + (gol[0] === 'kini' || gol[0] === 'besok' ? e(hariPendek(a[0].tgl)) + ', ' : '') + nPk(pks.length) + ', ' + rp(jumlahTagihan(pks)) + '</span></div><div class="kisi-tagih">' + a.map(kartuJanji).join('') + '</div>';
+  });
+  return out || '<div class="kartu kosong">Belum ada janji bayar. Buka kartu PK, lalu ketuk Catat janji.</div>';
+}
+function panelJanji() { var h = hitungJanji(); return { judul: 'Janji bayar', sub: h.aktif ? nPk(h.aktif) + (h.lewat ? ', ' + h.lewat + ' terlewat' : '') : '', isi: isiDaftarJanji() }; }
+/** Hari ini: satu baris bila ada janji hari ini, besok, atau yang terlewat. */
+function barisJanji() {
+  var h = hitungJanji(), t = [h.kini ? h.kini + ' hari ini' : '', h.besok ? h.besok + ' besok' : '', h.lewat ? h.lewat + ' terlewat' : ''].filter(Boolean).join(', ');
+  return t ? '<div class="baris-laporan baris-janji"><button data-a="lihatjanji"><span class="bb-ikon">' + IK.janji + '</span><span class="tb-teks"><b>Janji bayar</b><small>' + t + '</small></span>' + IKON.panah + '</button></div>' : '';
+}
+/** Kartu PK: janji yang berlaku (Ingatkan, Ubah), atau tombol untuk mencatatnya bila masih ada tagihan. */
+function kartuJanjiPk(x) {
+  var g = daftarJanji().filter(function (y) { return y.k !== 'lunas' && y.pk.indexOf(x) >= 0; })[0], ada = !!g;
+  if (!ada && !rincian(x)) return '';
+  var j = ada ? g.j : null, lain = ada ? g.pk.length - 1 : 0, ket = ada ? [sisaJanji(j), lain ? 'bersama ' + lain + ' PK lain' : '', g.kontak ? g.kontak.nama : ''].filter(Boolean).join(', ') : 'Belum ada';
+  return '<div class="kartu kartu-janji' + (ada ? ' k-' + j.k : '') + '"><div class="kg-baris"><span class="kg-ikon">' + IK.janji + '</span><div class="tengah"><b>' + (ada ? 'Janji bayar ' + e(hariPendek(j.tgl)) : 'Janji bayar') + '</b><div class="kecil">' + e(ket.charAt(0).toUpperCase() + ket.slice(1)) + '</div>' +
+    (ada && sudahDiingatkan(g) ? '<div class="kecil"><span class="tg-ok">Sudah diingatkan hari ini</span></div>' : '') + (ada && g.ket ? '<div class="kecil">' + e(g.ket) + '</div>' : '') + '</div>' + (ada ? '' : '<button class="btn tipis" data-a="janjibayar" data-v="' + e(x.npp) + '">Catat janji</button>') + '</div>' +
+    (ada ? '<div class="baris-btn">' + tombolIngatkan(g, 'wa-tepi') + '<button class="btn" data-a="janjibayar" data-v="' + e(g.pk.map(function (p) { return p.npp; }).join(',')) + '">Ubah</button></div>' : '') + '</div>';
+}
+
+/* ---------- lembar isian ---------- */
+/** p = { npps (yang ditawarkan), pilih: { npp: 1 }, tgl, kid, cat, ubah: tanggal janji sekarang } */
+function bukaJanji(npps) {
+  var pks = npps.map(function (n) { return PK[n]; }).filter(Boolean), j = null, pilih = {}, lain = []; if (!pks.length) return;
+  pks.some(function (p) { var q = janjiBayarPk(p); if (q && q.k !== 'lunas') j = q; return !!j; });
+  pks.forEach(function (p) { pilih[p.npp] = 1; });
+  var k = kontakJanji(pks[0], j);
+  if (k) S.data.pk.forEach(function (q) { if (pilih[q.npp] || !tagihanPk(q)) return; var kq = kontakTagih(q); if (kq && kq.id === k.id) lain.push(q); });
+  lain.sort(function (a, b) { return tagihanPk(b) - tagihanPk(a); });
+  buka({ j: 'janjibayar', npps: pks.concat(lain).map(function (p) { return p.npp; }), pilih: pilih, tgl: j && j.k !== 'lewat' ? j.tgl : '', kid: k ? k.id : '', cat: j ? j.ket : '', ubah: j ? j.tgl : '' });
+}
+/** Hari ini, besok, lusa, akhir bulan, dan batas bayar tanggal 15 berikutnya (tanggal yang sama ditulis sekali). */
+function pilihanTanggalJanji() {
+  var hi = hariLokal(), d = tglObj(hi), iso = function (x) { return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); }, ada = {};
+  return [[hi, 'Hari ini'], [tambahHari(hi, 1), 'Besok'], [tambahHari(hi, 2), 'Lusa'], [iso(new Date(d.getFullYear(), d.getMonth() + 1, 0)), 'Akhir bulan'], [iso(new Date(d.getFullYear(), d.getMonth() + (d.getDate() >= 15 ? 1 : 0), 15)), 'Batas bayar']]
+    .filter(function (x) { if (ada[x[0]]) return false; ada[x[0]] = 1; return true; });
+}
+function formJanji(p) {
+  var pks = p.npps.map(function (n) { return PK[n]; }).filter(Boolean), dipilih = pks.filter(function (x) { return p.pilih[x.npp]; }), hi = hariLokal(), orang = {}, kontak = [];
+  pks.forEach(function (x) { [kontakTagih(x)].concat(x.kontak || []).forEach(function (c) { if (c && !orang[c.id] && (c.id === p.kid || p.pilih[x.npp])) { orang[c.id] = 1; kontak.push(c); } }); });
+  var ketTgl = p.tgl ? hariPendek(p.tgl) + (p.tgl.slice(0, 4) !== hi.slice(0, 4) ? ' ' + p.tgl.slice(0, 4) : '') + (p.tgl >= hi ? ', ' + (p.tgl === hi ? 'hari ini' : p.tgl === tambahHari(hi, 1) ? 'besok' : selisihHr(hi, p.tgl) + ' hari lagi') : '. Tanggalnya sudah lewat') : '';
+  var lewatBulan = p.tgl && p.tgl.slice(0, 7) > hi.slice(0, 7) && dipilih.some(function (x) { return st(x).k !== 'sudah'; });
+  var isi = '<div class="kartu"><label class="f" style="margin-top:0">Akan dibayar</label><div class="pilihan">' + pilihanTanggalJanji().map(function (x) {
+      return '<button class="chip' + (p.tgl === x[0] ? ' on' : '') + '" data-a="janjitgl" data-v="' + x[0] + '" aria-pressed="' + (p.tgl === x[0]) + '">' + x[1] + ' <span class="jml">' + e(tglPendek(x[0])) + '</span></button>'; }).join('') + '</div>' +
+    '<label class="f" for="jbtgl">Atau tanggal lain</label><input class="inp" type="date" id="jbtgl" min="' + hi + '" value="' + e(p.tgl) + '">' + (ketTgl ? '<div class="kecil jb-tgl' + (p.tgl < hi ? ' kuning' : '') + '">' + e(ketTgl) + (lewatBulan ? '. Tidak masuk ITB ' + e(blnTeks(hi.slice(0, 7)).split(' ')[0]) : '') + '</div>' : '') + '</div>';
+  var isiPk = (pks.length > 1 ? '<div class="judul-bagian"><h2>Yang akan dibayar</h2>' + (dipilih.length < pks.length ? '<button class="tautan" data-a="janjisemua">Pilih semua</button>' : '') + '</div>' : '') + '<div class="kotak-pilih tagih-pk">' + pks.map(function (x) {
+      var on = !!p.pilih[x.npp], r = rincian(x), teks = '<span class="tengah"><b><span class="nm">' + e(np(x)) + '</span>' + tandaPk(x) + '</b><small>' + (r ? e(bulanTagihan(r)) : 'Sudah bayar') + '</small></span><em>' + (r ? 'Rp ' + angRingkas(r.totalTagihan) : '') + '</em>';
+      return pks.length > 1 ? '<button class="baris-pilih' + (on ? ' on' : '') + '" data-a="janjipk" data-v="' + e(x.npp) + '" role="checkbox" aria-checked="' + on + '">' + kotakCek(on) + teks + '</button>' : '<div class="baris-pilih satu">' + teks + '</div>'; }).join('') + '</div>' +
+    (pks.length > 1 ? '<div class="total-grup"><span>Total ' + dipilih.length + ' PK</span><b>Rp ' + angRingkas(jumlahTagihan(dipilih)) + '</b></div>' : '');
+  isi += (pks.length > 1 ? '' : isiPk) + '<div class="kartu"><label class="f" for="jbkid" style="margin-top:0">Yang berjanji</label>' + (kontak.length ? '<select class="inp" id="jbkid">' + kontak.map(function (c) { return '<option value="' + e(c.id) + '"' + (c.id === p.kid ? ' selected' : '') + '>' + e(c.nama + (c.wa ? '' : c.hp ? ' (tanpa WA)' : ' (belum ada nomor)')) + '</option>'; }).join('') + '</select>' : '<div class="kecil">Belum ada kontak. Isi kontaknya supaya bisa diingatkan lewat WA.</div>') +
+    '<label class="f" for="jbcat">Catatan, tidak ikut dikirim</label><input class="inp" id="jbcat" maxlength="120" placeholder="Mis. menunggu dana cair" value="' + e(p.cat || '') + '"></div>' + (pks.length > 1 ? isiPk : '');
+  return { judul: p.ubah ? 'Ubah janji bayar' : 'Janji bayar', sub: p.ubah ? 'Sekarang ' + hariPendek(p.ubah) : dipilih.length === 1 ? npTeks(dipilih[0]) : nPk(dipilih.length), isi: isi,
+    bawah: (p.ubah ? '<button class="btn bahaya" data-a="janjihapus">Hapus janji</button>' : '<button class="btn" data-a="tutup">Batal</button>') + '<button class="btn utama" data-a="janjisimpan">Simpan</button>' };
+}
+function ingatJanji() {
+  var p = S.panel[S.panel.length - 1]; if (!p || p.j !== 'janjibayar') return null;
+  if (document.getElementById('jbtgl')) p.tgl = nilai('jbtgl'); if (document.getElementById('jbkid')) p.kid = nilai('jbkid'); p.cat = nilai('jbcat'); return p;
+}
+/** Agenda "Cek janji bayar" terbaru dari mesin dipakai di Jadwal; agenda lain tidak disentuh. */
+function pakaiAgendaJanji(h) { if (h && h.agendaJanji) S.data.jadwal = (S.data.jadwal || []).filter(function (j) { return j.sumber !== 'Janji bayar'; }).concat(h.agendaJanji); }
+/** Simpan (tgl terisi) atau hapus (tgl kosong) janji untuk beberapa PK sekaligus: satu catatan di LOG_INTERAKSI, daftar dan agenda langsung ikut. */
+function simpanJanji(npps, o) {
+  var hi = hariLokal(), dh = statusDihubungi(npps[0]), lewat = dh.t && selisihHr(dh.t, hi) <= 7 && /^(WA|Telepon|Kunjungan)$/.test(dh.j) ? dh.j : 'WA'; // jalur kontak terakhirnya
+  var c = { npp: npps.join(','), jenis: lewat, idPengurus: o.kid || '', ringkasan: o.tgl ? 'Janji bayar ' + tglIndo(o.tgl) : 'Janji bayar dibatalkan', komitmen: o.tgl ? o.cat || 'Janji bayar' : 'Dibatalkan', tglTindakLanjut: o.tgl || '', tanggal: hi, cid: idUnik(), tanpaPosting: true };
+  catatTindakLokal(c); terapkanLokal({ fn: 'apiCatat', args: [c] }); npps.forEach(function (n) { delete S.riwayat[n]; }); simpanCache();
+  var nama = npps.length > 1 ? npps.length + ' PK' : npTeks(PK[npps[0]] || { nama: npps[0] }), pesan = o.tgl ? 'Janji bayar ' + nama + ' dicatat, ' + hariPendek(o.tgl) : 'Janji bayar ' + nama + ' dihapus';
+  tutup();
+  return kirim('apiCatat', [c], (o.tgl ? 'Janji bayar ' : 'Hapus janji bayar ') + nama).then(function (h) {
+    if (h && h.antre) return toast(pesan + '. Dikirim saat ada sinyal');
+    if (h && h.dihubungi) { S.data.dihubungi = h.dihubungi; terapkanLokalSemua(); }
+    pakaiAgendaJanji(h);
+    simpanCache(); render(); if (S.panel.length) renderPanel(); toast(pesan);
+  }).catch(function (er) { toast('Tercatat di HP, tetapi gagal dikirim ke spreadsheet: ' + er.message, true); });
+}
+AKSI.lihatjanji = function () { buka({ j: 'janji' }); };
+AKSI.janjibayar = function (v) { bukaJanji(String(v).split(',')); };
+AKSI.janjikontak = function (v) { buka({ j: 'pk', v: String(v), tab: 'kontak' }); };
+AKSI.janjitgl = function (v) { var p = ingatJanji(); if (!p) return; p.tgl = v; renderPanel(); };
+AKSI.janjipk = function (v) { var p = ingatJanji(); if (!p) return; if (p.pilih[v]) delete p.pilih[v]; else p.pilih[v] = 1; renderPanel(); };
+AKSI.janjisemua = function () { var p = ingatJanji(); if (!p) return; p.npps.forEach(function (n) { p.pilih[n] = 1; }); renderPanel(); };
+AKSI.janjisimpan = function () {
+  var p = ingatJanji(); if (!p) return;
+  var npps = p.npps.filter(function (n) { return p.pilih[n]; });
+  if (!npps.length) return toast('Pilih PK yang akan dibayar', true);
+  if (!p.tgl) return toast('Pilih tanggal bayarnya dulu', true);
+  if (p.tgl < hariLokal()) return toast('Tanggalnya sudah lewat, pilih tanggal lain', true);
+  simpanJanji(npps, { tgl: p.tgl, kid: p.kid, cat: p.cat });
+};
+AKSI.janjihapus = function (v, btn) {
+  var p = ingatJanji(); if (!p) return;
+  var npps = p.npps.filter(function (n) { return PK[n] && adaJanji(PK[n]) && p.pilih[n]; });
+  if (!npps.length) return toast('Pilih PK yang janjinya dihapus', true);
+  if (yakin(btn, 'Ketuk lagi untuk menghapus')) simpanJanji(npps, { tgl: '', kid: p.kid });
+};
+document.addEventListener('change', function (ev) { if (ev.target && ev.target.id === 'jbtgl' && ingatJanji()) renderPanel(); });
 
 /* ======================================================================
  *  LENSA 2.27 (Paket 2) · MODE MALAM
